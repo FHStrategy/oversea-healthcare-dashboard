@@ -2,7 +2,7 @@ name: 每日运行
 
 on:
   schedule:
-    - cron: '0 1 * * *'       # 北京时间 09:00（每天一次）
+    - cron: '30 1 * * *'      # 北京时间 09:30（每天一次）
   workflow_dispatch:          # 支持手动触发
 
 concurrency:
@@ -38,6 +38,7 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_BASE_TOKEN: ${{ secrets.FEISHU_BASE_TOKEN }}
           FEISHU_TABLE_ID:   ${{ secrets.FEISHU_TABLE_ID }}
+          HEAT_REQUIRED:     "1"
         run: python src/run.py
 
       # 把 7 天窗口数据 + 审计日志 commit 回仓
@@ -119,6 +120,7 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_BASE_TOKEN: ${{ secrets.FEISHU_BASE_TOKEN }}
           FEISHU_TABLE_ID:   ${{ secrets.FEISHU_TABLE_ID }}
+          HEAT_REQUIRED:     "1"
         run: python src/run.py
 
       - name: 提交数据
@@ -190,6 +192,7 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_BASE_TOKEN: ${{ secrets.FEISHU_BASE_TOKEN }}
           FEISHU_TABLE_ID:   ${{ secrets.FEISHU_TABLE_ID }}
+          HEAT_REQUIRED:     "1"
         run: python src/run.py
 
       - name: 提交数据
