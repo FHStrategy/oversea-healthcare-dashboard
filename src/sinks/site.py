@@ -1,12 +1,11 @@
 """
-网页 sink（二代）。
+网页 sink（二代 v2）。
 
-在初代基础上新增三个板块：
-  1. 每日要点总结（按国家/集团切分）
-  2. 每家医疗集团的当日搜索热度
-  3. 新闻表格视图（日期/事件类型/集团/事件要点/分析判断/来源/链接）
-
-保留初代的全部功能：三个 tab、地图视图、排行榜、数据概览。
+改动：
+  1. 删除排行榜，热度看板替代（移到数据概览区）
+  2. 表格拆列：事件标题 + 事件摘要（原"事件要点"一列太挤）
+  3. 分析判断改为战略分析（LLM 生成，针对集团战略和未来发展）
+  4. 来源列用中文媒体名（域名→中文名映射）
 """
 
 import html
@@ -15,12 +14,83 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
+from urllib.parse import urlparse
 
 UTC = timezone.utc
 CST = timezone(timedelta(hours=8))
 TPL_DIR = Path(__file__).resolve().parent.parent.parent / "templates"
 
 TABS = [("today", "📅 今天", 1), ("last3days", "📆 近3天", 3), ("lastweek", "📋 近1周", 7)]
+
+# ---------------------------------------------------------------------------
+# 域名 → 中文媒体名映射
+# ---------------------------------------------------------------------------
+DOMAIN_CN_MAP = {
+    # 新闻媒体
+    "channelnewsasia.com": "亚洲新闻台",
+    "straitstimes.com": "海峡时报",
+    "bangkokpost.com": "曼谷邮报",
+    "nationthailand.com": "国家报（泰国）",
+    "thestar.com.my": "星报（马来西亚）",
+    "malaymail.com": "马来邮报",
+    "thejakartapost.com": "雅加达邮报",
+    "kompas.com": "罗盘报（印尼）",
+    "vnexpress.net": "越南快讯",
+    "tuoitrenews.vn": "青年报（越南）",
+    "inquirer.net": "询问报（菲律宾）",
+    "rappler.com": "拉普勒（菲律宾）",
+    "hindustantimes.com": "印度斯坦时报",
+    "economictimes.indiatimes.com": "经济时报（印度）",
+    "health.economictimes.indiatimes.com": "经济时报医疗版",
+    "thehindubusinessline.com": "印度教徒报商业版",
+    "moneycontrol.com": "Moneycontrol",
+    "business-standard.com": "商业标准报（印度）",
+    "livemint.com": "Mint（印度）",
+    "ndtv.com": "NDTV",
+    "timesofindia.indiatimes.com": "印度时报",
+    # 医疗行业媒体
+    "healthcareasia.asia": "亚洲医疗",
+    "hospitalmanagement.net": "医院管理网",
+    "healthcareglobal.com": "全球医疗",
+    "medicaltourismassociation.com": "医疗旅游协会",
+    # 财经媒体
+    "reuters.com": "路透社",
+    "bloomberg.com": "彭博社",
+    "finance.yahoo.com": "雅虎财经",
+    "news.yahoo.com": "雅虎新闻",
+    "msn.com": "MSN",
+    "news.google.com": "谷歌新闻",
+    "investing.com": "英为财情",
+    "marketscreener.com": "市场观察",
+    # 综合
+    "abc.net.au": "澳洲广播公司",
+    "bbc.com": "BBC",
+    "scmp.com": "南华早报",
+    "asiaone.com": "亚洲第一",
+    "todayonline.com": "今日报（新加坡）",
+    "indonesiaexpat.id": "印尼侨民网",
+    "thenewsmill.com": "新闻磨坊（印度）",
+    "cnbctv18.com": "CNBC TV18",
+    "healthcareradius.in": "医疗半径（印度）",
+    "expresshealthcare.in": "快递医疗（印度）",
+}
+
+
+def _domain_to_cn(url: str) -> str:
+    """把 URL 的域名转成中文媒体名。"""
+    try:
+        d = urlparse(url).netloc.lower().replace("www.", "")
+        # 先精确匹配
+        if d in DOMAIN_CN_MAP:
+            return DOMAIN_CN_MAP[d]
+        # 再后缀匹配（子域名）
+        for domain, cn in DOMAIN_CN_MAP.items():
+            if d.endswith("." + domain):
+                return cn
+        # 没匹配上的，取主域名返回
+        return d
+    except Exception:
+        return ""
 
 
 def _e(s: Any) -> str:
@@ -109,39 +179,11 @@ def _groups(items: List[Dict], boards: List[Dict], emap: Dict, now: datetime) ->
     <div class="empty-state"><div class="icon">📭</div><div>该时间段暂无动态</div></div>"""
 
 
-def _ranking(items: List[Dict], title: str) -> str:
-    cnt = Counter(i["matched_entity"] for i in items if i.get("matched_entity"))
-    if not cnt:
-        return f"""
-            <div class="ranking-section">
-                <div class="ranking-title">{title}</div>
-                <div class="ranking-empty">暂无机构动态</div>
-            </div>"""
-    top = cnt.most_common(8)
-    mx = top[0][1]
-    rows = "".join(f"""
-                    <div class="ranking-item">
-                        <span class="rank">{i}</span>
-                        <span class="entity-name">{_e(n)}</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: {int(c / mx * 100)}%"></div>
-                        </div>
-                        <span class="bar-count">{c} 条</span>
-                    </div>""" for i, (n, c) in enumerate(top, 1))
-    return f"""
-            <div class="ranking-section">
-                <div class="ranking-title">{title}</div>
-                <div class="ranking-list">{rows}
-                </div>
-            </div>"""
-
-
 # ---------------------------------------------------------------------------
-# 新增板块 1：每日要点总结
+# 板块 1：每日要点总结
 # ---------------------------------------------------------------------------
 
 def _summary_section(summary_data: Dict[str, Any]) -> str:
-    """渲染每日要点总结板块。"""
     if not summary_data or not summary_data.get("boards"):
         return ""
 
@@ -165,18 +207,16 @@ def _summary_section(summary_data: Dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 新增板块 2：热度看板
+# 板块 2：热度看板（替代原排行榜）
 # ---------------------------------------------------------------------------
 
 def _heat_section(heat_data: Dict[str, Any]) -> str:
-    """渲染热度看板板块。"""
     if not heat_data or not heat_data.get("entities"):
         return ""
 
     entities = heat_data["entities"]
     date = heat_data.get("date", "")
 
-    # 只显示有新闻的机构
     active = [e for e in entities if e["news_count"] > 0]
     if not active:
         return f"""
@@ -210,15 +250,14 @@ def _heat_section(heat_data: Dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 新增板块 3：新闻表格视图
+# 板块 3：新闻表格视图（改进版）
 # ---------------------------------------------------------------------------
 
 def _table_section(items: List[Dict[str, Any]], emap: Dict[str, Any],
                    now: datetime, max_rows: int = 100) -> str:
-    """渲染新闻表格视图。"""
+    """渲染新闻表格视图。列：日期/事件类型/集团/事件标题/事件摘要/战略分析/来源/链接"""
     today_midnight = now.astimezone(CST).replace(hour=0, minute=0, second=0, microsecond=0)
 
-    # 取今日新闻
     today_items = []
     for it in items:
         pa = it.get("published_at")
@@ -246,32 +285,26 @@ def _table_section(items: List[Dict[str, Any]], emap: Dict[str, Any],
         date_str = dt.strftime("%Y-%m-%d %H:%M")
         evt_type = it.get("event_type", "")
         entity = it.get("matched_entity") or "行业动态"
-        # 事件要点 = 中文标题 + 中文摘要
-        key_point = it.get("title_zh") or it.get("title", "")
-        summary = it.get("summary_zh", "")
-        if summary:
-            key_point = f"{key_point}（{summary}）"
-        # 分析判断 = 模型判断理由
-        analysis = it.get("_model_reason", "")
-        # 来源 = 域名
-        from urllib.parse import urlparse
-        domain = ""
-        try:
-            domain = urlparse(it.get("url", "")).netloc.replace("www.", "")
-        except Exception:
-            pass
+        # 事件标题 = 中文标题（独立一列，简洁）
+        event_title = it.get("title_zh") or it.get("title", "")
+        # 事件摘要 = 中文摘要（独立一列）
+        event_summary = it.get("summary_zh", "")
+        # 战略分析 = LLM 生成的战略判断（新字段 strategic_analysis）
+        analysis = it.get("strategic_analysis", "")
+        # 来源 = 中文媒体名
+        source_cn = _domain_to_cn(it.get("url", ""))
         url = it.get("url", "")
-        # 原文标题作为来源名称
-        source_name = it.get("title", "")[:50]
+        link_text = "查看原文"
         rows_html.append(f"""
             <tr>
                 <td>{_e(date_str)}</td>
                 <td>{_e(evt_type)}</td>
                 <td>{_e(entity)}</td>
-                <td>{_e(key_point)}</td>
+                <td>{_e(event_title)}</td>
+                <td>{_e(event_summary)}</td>
                 <td>{_e(analysis)}</td>
-                <td>{_e(domain)}</td>
-                <td><a href="{_e(url)}" target="_blank">{_e(source_name)}</a></td>
+                <td>{_e(source_cn)}</td>
+                <td><a href="{_e(url)}" target="_blank">{link_text}</a></td>
             </tr>""")
 
     return f"""
@@ -284,8 +317,9 @@ def _table_section(items: List[Dict[str, Any]], emap: Dict[str, Any],
                         <th>日期</th>
                         <th>事件类型</th>
                         <th>集团</th>
-                        <th>事件要点</th>
-                        <th>分析判断</th>
+                        <th>事件标题</th>
+                        <th>事件摘要</th>
+                        <th>战略分析</th>
                         <th>来源</th>
                         <th>链接</th>
                     </tr>
@@ -319,8 +353,6 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
     for v in buckets.values():
         v.sort(key=lambda i: i["published_at"], reverse=True)
 
-    rank_titles = {"today": "📈 今日机构动态排行", "last3days": "📈 近3天机构动态排行",
-                   "lastweek": "📈 近1周机构动态排行"}
     labels = {"today": "今日动态", "last3days": "近3天动态", "lastweek": "近1周动态"}
 
     loc_counts = {}
@@ -358,10 +390,6 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
     <div id="tab-{k}" class="tab-content{' active' if i == 0 else ''}">
 {_groups(buckets[k], boards, emap, now)}
     </div>""" for i, (k, _, _) in enumerate(TABS))
-
-    hidden = "".join(f"""
-        <div id="ranking-{k}-data" style="display:none;">{_ranking(buckets[k], rank_titles[k])}
-        </div>""" for k in buckets)
 
     # 新增板块
     summary_html = _summary_section(summary_data)
@@ -490,6 +518,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
             padding: 8px 12px;
             border-bottom: 1px solid #e3f2fd;
             vertical-align: top;
+            max-width: 250px;
         }}
         .news-table tr:nth-child(even) {{
             background: #f8fbff;
@@ -524,16 +553,12 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
                 <span class="stat-value" id="stat-value">{len(buckets['today'])} 条新闻</span>
             </div>
         </div>
-
-        <div id="ranking-container">{_ranking(buckets['today'], rank_titles['today'])}
-        </div>
-{hidden}
     </div>
 
-    <!-- 二代新增：每日要点总结 -->
+    <!-- 每日要点总结 -->
 {summary_html}
 
-    <!-- 二代新增：热度看板 -->
+    <!-- 热度看板（替代原排行榜）-->
 {heat_html}
 
 {view_toggle}
@@ -555,7 +580,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
     </div>
 {contents}
 
-    <!-- 二代新增：表格视图 -->
+    <!-- 表格视图 -->
 {table_view}
 
     <script>
@@ -567,16 +592,13 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
         }};
 {js}
 
-        // 二代新增：表格视图切换
         function switchView(view, btn) {{
             document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            const listView = document.querySelector('.tabs').parentElement.querySelector('.tab-content');
             const mapView = document.getElementById('map-view');
             const tableView = document.getElementById('table-view');
 
-            // 隐藏所有 tab-content
             document.querySelectorAll('[id^="tab-"]').forEach(el => {{
                 if (view !== 'table') {{
                     el.style.display = el.classList.contains('active') ? 'block' : 'none';
