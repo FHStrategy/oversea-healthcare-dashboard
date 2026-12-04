@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-04",
+  "entities": [
+    {
+      "name": "Fortis Healthcare",
+      "country": "印度",
+      "group": "IHH Healthcare",
+      "news_count": 3,
+      "heat_level": "🔥🔥",
+      "heat_note": "涉及控制权与债务重组"
+    },
+    {
+      "name": "IHH Healthcare",
+      "country": "新加坡",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Mount Elizabeth Hospital",
+      "country": "新加坡",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Parkway East Hospital",
+      "country": "新加坡",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Parkway Pantai",
+      "country": "新加坡",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Pantai Hospitals",
+      "country": "马来西亚",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Gleneagles Kuala Lumpur",
+      "country": "马来西亚",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Subang Jaya Medical Centre",
+      "country": "马来西亚",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Island Hospital",
+      "country": "马来西亚",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Prince Court Medical Centre",
+      "country": "马来西亚",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Acibadem Healthcare Group",
+      "country": "土耳其",
+      "group": "IHH Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Bumrungrad International Hospital",
+      "country": "泰国",
+      "group": "",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Samitivej Hospitals",
+      "country": "泰国",
+      "group": "",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Bangkok Hospital Group",
+      "country": "泰国",
+      "group": "BDMS",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "MedPark Hospital",
+      "country": "泰国",
+      "group": "BDMS",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "BDMS (Bangkok Dusit Medical Services)",
+      "country": "泰国",
+      "group": "BDMS",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Thonburi Hospital",
+      "country": "泰国",
+      "group": "Thonburi Healthcare Group",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Praram 9 Hospital",
+      "country": "泰国",
+      "group": "",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Phyathai Hospital Group",
+      "country": "泰国",
+      "group": "Phyathai-Paolo Group",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Sunway Medical Centre",
+      "country": "马来西亚",
+      "group": "Sunway Healthcare",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "KPJ Healthcare",
+      "country": "马来西亚",
+      "group": "KPJ",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Mahkota Medical Centre",
+      "country": "马来西亚",
+      "group": "HMI Medical",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Raffles Medical Group",
+      "country": "新加坡",
+      "group": "",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Singapore General Hospital",
+      "country": "新加坡",
+      "group": "",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Apollo Hospitals",
+      "country": "印度",
+      "group": "Apollo",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    },
+    {
+      "name": "Aster DM Healthcare",
+      "country": "印度",
+      "group": "Aster",
+      "news_count": 0,
+      "heat_level": "—",
+      "heat_note": ""
+    }
+  ]
+}

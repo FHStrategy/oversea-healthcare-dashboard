@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海外医疗集团动态监测</title>
+    <title>海外医疗集团动态分析看板</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
@@ -475,16 +475,130 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
+        /* 二代新增样式 */
+        .dashboard-section {
+            background: rgba(255,255,255,0.95);
+            padding: 22px 28px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #003B83;
+        }
+        .section-title {
+            color: #003B83;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        /* 要点总结卡片 */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .summary-card {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid #d0e3ff;
+        }
+        .summary-card-title {
+            color: #003B83;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .summary-card-text {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        /* 热度看板 */
+        .heat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .heat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #f0f7ff;
+            border-radius: 8px;
+            border: 1px solid #d0e3ff;
+        }
+        .heat-level {
+            font-size: 18px;
+            min-width: 60px;
+        }
+        .heat-entity {
+            color: #003B83;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 180px;
+        }
+        .heat-country {
+            color: #666;
+            font-size: 13px;
+            min-width: 80px;
+        }
+        .heat-count {
+            color: #0052B8;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 50px;
+        }
+        .heat-note {
+            color: #555;
+            font-size: 13px;
+        }
+        /* 新闻表格 */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .news-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .news-table th {
+            background: #003B83;
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+        .news-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e3f2fd;
+            vertical-align: top;
+        }
+        .news-table tr:nth-child(even) {
+            background: #f8fbff;
+        }
+        .news-table tr:hover {
+            background: #e3f2fd;
+        }
+        .news-table a {
+            color: #0052B8;
+            text-decoration: none;
+        }
+        .news-table a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <h1>🏥 海外医疗集团动态监测</h1>
+    <h1>🏥 海外医疗集团动态分析看板</h1>
     <div class="summary">
         <div class="summary-title">📊 数据概览</div>
         <div class="summary-stats">
             <div class="stat-item">
                 <span class="stat-label">更新时间</span>
-                <span class="stat-value">2026年11月10日 17:49</span>
+                <span class="stat-value">2026年12月04日 10:19</span>
             </div>
             <div class="stat-item">
                 <span class="stat-label">监测范围</span>
@@ -492,7 +606,7 @@
             </div>
             <div class="stat-item" id="stat-active">
                 <span class="stat-label" id="stat-label">今日动态</span>
-                <span class="stat-value" id="stat-value">19 条新闻</span>
+                <span class="stat-value" id="stat-value">8 条新闻</span>
             </div>
         </div>
 
@@ -502,51 +616,11 @@
                 <div class="ranking-list">
                     <div class="ranking-item">
                         <span class="rank">1</span>
-                        <span class="entity-name">Apollo Hospitals</span>
+                        <span class="entity-name">Fortis Healthcare</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 100%"></div>
                         </div>
-                        <span class="bar-count">6 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">2</span>
-                        <span class="entity-name">Aster DM Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 50%"></div>
-                        </div>
                         <span class="bar-count">3 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">3</span>
-                        <span class="entity-name">Singapore General Hospital</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
-                        </div>
-                        <span class="bar-count">2 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">4</span>
-                        <span class="entity-name">Fortis Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
-                        </div>
-                        <span class="bar-count">2 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">5</span>
-                        <span class="entity-name">KPJ Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
-                        </div>
-                        <span class="bar-count">1 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">6</span>
-                        <span class="entity-name">IHH Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
-                        </div>
-                        <span class="bar-count">1 条</span>
                     </div>
                 </div>
             </div>
@@ -558,51 +632,11 @@
                 <div class="ranking-list">
                     <div class="ranking-item">
                         <span class="rank">1</span>
-                        <span class="entity-name">Apollo Hospitals</span>
+                        <span class="entity-name">Fortis Healthcare</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 100%"></div>
                         </div>
-                        <span class="bar-count">6 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">2</span>
-                        <span class="entity-name">Aster DM Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 50%"></div>
-                        </div>
                         <span class="bar-count">3 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">3</span>
-                        <span class="entity-name">Singapore General Hospital</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
-                        </div>
-                        <span class="bar-count">2 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">4</span>
-                        <span class="entity-name">Fortis Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
-                        </div>
-                        <span class="bar-count">2 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">5</span>
-                        <span class="entity-name">KPJ Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
-                        </div>
-                        <span class="bar-count">1 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">6</span>
-                        <span class="entity-name">IHH Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
-                        </div>
-                        <span class="bar-count">1 条</span>
                     </div>
                 </div>
             </div>
@@ -613,49 +647,49 @@
                 <div class="ranking-list">
                     <div class="ranking-item">
                         <span class="rank">1</span>
-                        <span class="entity-name">Apollo Hospitals</span>
+                        <span class="entity-name">Fortis Healthcare</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 100%"></div>
-                        </div>
-                        <span class="bar-count">6 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">2</span>
-                        <span class="entity-name">Aster DM Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 50%"></div>
                         </div>
                         <span class="bar-count">3 条</span>
                     </div>
                     <div class="ranking-item">
-                        <span class="rank">3</span>
-                        <span class="entity-name">Singapore General Hospital</span>
+                        <span class="rank">2</span>
+                        <span class="entity-name">KPJ Healthcare</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
+                            <div class="bar" style="width: 66%"></div>
+                        </div>
+                        <span class="bar-count">2 条</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">3</span>
+                        <span class="entity-name">Mahkota Medical Centre</span>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 66%"></div>
                         </div>
                         <span class="bar-count">2 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">4</span>
-                        <span class="entity-name">Fortis Healthcare</span>
+                        <span class="entity-name">Sunway Medical Centre</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 33%"></div>
                         </div>
-                        <span class="bar-count">2 条</span>
+                        <span class="bar-count">1 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">5</span>
-                        <span class="entity-name">KPJ Healthcare</span>
+                        <span class="entity-name">IHH Healthcare</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
+                            <div class="bar" style="width: 33%"></div>
                         </div>
                         <span class="bar-count">1 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">6</span>
-                        <span class="entity-name">IHH Healthcare</span>
+                        <span class="entity-name">Bumrungrad International Hospital</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
+                            <div class="bar" style="width: 33%"></div>
                         </div>
                         <span class="bar-count">1 条</span>
                     </div>
@@ -668,49 +702,49 @@
                 <div class="ranking-list">
                     <div class="ranking-item">
                         <span class="rank">1</span>
-                        <span class="entity-name">Apollo Hospitals</span>
+                        <span class="entity-name">Fortis Healthcare</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 100%"></div>
-                        </div>
-                        <span class="bar-count">6 条</span>
-                    </div>
-                    <div class="ranking-item">
-                        <span class="rank">2</span>
-                        <span class="entity-name">Aster DM Healthcare</span>
-                        <div class="bar-container">
-                            <div class="bar" style="width: 50%"></div>
                         </div>
                         <span class="bar-count">3 条</span>
                     </div>
                     <div class="ranking-item">
-                        <span class="rank">3</span>
-                        <span class="entity-name">Singapore General Hospital</span>
+                        <span class="rank">2</span>
+                        <span class="entity-name">KPJ Healthcare</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 33%"></div>
+                            <div class="bar" style="width: 66%"></div>
+                        </div>
+                        <span class="bar-count">2 条</span>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">3</span>
+                        <span class="entity-name">Mahkota Medical Centre</span>
+                        <div class="bar-container">
+                            <div class="bar" style="width: 66%"></div>
                         </div>
                         <span class="bar-count">2 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">4</span>
-                        <span class="entity-name">Fortis Healthcare</span>
+                        <span class="entity-name">Sunway Medical Centre</span>
                         <div class="bar-container">
                             <div class="bar" style="width: 33%"></div>
                         </div>
-                        <span class="bar-count">2 条</span>
+                        <span class="bar-count">1 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">5</span>
-                        <span class="entity-name">KPJ Healthcare</span>
+                        <span class="entity-name">IHH Healthcare</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
+                            <div class="bar" style="width: 33%"></div>
                         </div>
                         <span class="bar-count">1 条</span>
                     </div>
                     <div class="ranking-item">
                         <span class="rank">6</span>
-                        <span class="entity-name">IHH Healthcare</span>
+                        <span class="entity-name">Bumrungrad International Hospital</span>
                         <div class="bar-container">
-                            <div class="bar" style="width: 16%"></div>
+                            <div class="bar" style="width: 33%"></div>
                         </div>
                         <span class="bar-count">1 条</span>
                     </div>
@@ -719,22 +753,55 @@
         </div>
     </div>
 
+    <!-- 二代新增：每日要点总结 -->
+
+    <div class="dashboard-section">
+        <h2 class="section-title">📝 每日要点总结（2026-12-04）</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-card-title">IHH集团</div>
+                <div class="summary-card-text">Fortis Healthcare连续两则新闻显示其正向印度国家公司法法庭申请驳回Shivinder Mohan Singh的破产申请，此举关乎其控制权稳定与债务重组进程。同期出现对比Fortis Healthcare与Aster DM在印度医疗保健业受益潜力的分析，凸显市场对其行业地位与股价走势的关注。</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-card-title">行业动态</div>
+                <div class="summary-card-text">医疗行业加速绿色转型与本地化服务升级：某医院获12亿新元可持续贷款推进低碳运营；格林县综合医院开放My Pharmacy药房提升用药可及性。同时，汤姆森医疗强化新加坡 leadership，沃伦综合医院携手伊利妇产科协会加强专科能力建设，印度HealthNext峰会表彰医疗卓越实践。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二代新增：热度看板 -->
+
+    <div class="dashboard-section">
+        <h2 class="section-title">🔥 今日搜索热度（2026-12-04）</h2>
+        <div class="heat-list">
+            <div class="heat-item">
+                <span class="heat-level">🔥🔥</span>
+                <span class="heat-entity">Fortis Healthcare</span>
+                <span class="heat-country">印度</span>
+                <span class="heat-count">3 条</span>
+                <span class="heat-note">涉及控制权与债务重组</span>
+            </div>
+        </div>
+    </div>
+
+
     <div class="view-toggle">
         <button class="view-btn active" onclick="switchView('list', this)">📋 列表视图</button>
         <button class="view-btn" onclick="switchView('map', this)">🗺️ 地图视图</button>
+        <button class="view-btn" onclick="switchView('table', this)">📊 表格视图</button>
     </div>
 
     <div id="map-view" class="map-container">
         <div class="map-title">🌏 选择国家/地区查看动态</div>
         <div class="map-tabs">
             <button class="map-tab active" onclick="selectMapTime('today', this)">
-                📅 今天 <span class="count">19</span>
+                📅 今天 <span class="count">8</span>
             </button>
             <button class="map-tab" onclick="selectMapTime('last3days', this)">
-                📆 近3天 <span class="count">19</span>
+                📆 近3天 <span class="count">18</span>
             </button>
             <button class="map-tab" onclick="selectMapTime('lastweek', this)">
-                📋 近1周 <span class="count">19</span>
+                📋 近1周 <span class="count">18</span>
             </button>
         </div>
         <div class="region-grid" id="region-grid">
@@ -743,15 +810,15 @@
                 <div class="region-name">IHH集团</div>
                 <div class="region-count"><span class="count-num">3</span> 条动态</div>
             </div>
-            <div class="region-card has-news" data-location="新加坡" onclick="filterByLocation('新加坡')">
+            <div class="region-card no-news" data-location="新加坡" onclick="filterByLocation('新加坡')">
                 <div class="region-flag">🇸🇬</div>
                 <div class="region-name">新加坡</div>
-                <div class="region-count"><span class="count-num">2</span> 条动态</div>
+                <div class="region-count"><span class="count-num">0</span> 条动态</div>
             </div>
-            <div class="region-card has-news" data-location="马来西亚" onclick="filterByLocation('马来西亚')">
+            <div class="region-card no-news" data-location="马来西亚" onclick="filterByLocation('马来西亚')">
                 <div class="region-flag">🇲🇾</div>
                 <div class="region-name">马来西亚</div>
-                <div class="region-count"><span class="count-num">1</span> 条动态</div>
+                <div class="region-count"><span class="count-num">0</span> 条动态</div>
             </div>
             <div class="region-card no-news" data-location="泰国" onclick="filterByLocation('泰国')">
                 <div class="region-flag">🇹🇭</div>
@@ -773,15 +840,15 @@
                 <div class="region-name">菲律宾</div>
                 <div class="region-count"><span class="count-num">0</span> 条动态</div>
             </div>
-            <div class="region-card has-news" data-location="印度" onclick="filterByLocation('印度')">
+            <div class="region-card no-news" data-location="印度" onclick="filterByLocation('印度')">
                 <div class="region-flag">🇮🇳</div>
                 <div class="region-name">印度</div>
-                <div class="region-count"><span class="count-num">9</span> 条动态</div>
+                <div class="region-count"><span class="count-num">0</span> 条动态</div>
             </div>
             <div class="region-card has-news" data-location="行业动态" onclick="filterByLocation('行业动态')">
                 <div class="region-flag">📊</div>
                 <div class="region-name">行业动态</div>
-                <div class="region-count"><span class="count-num">4</span> 条动态</div>
+                <div class="region-count"><span class="count-num">5</span> 条动态</div>
             </div>
             <div class="region-card no-news" data-location="其他" onclick="filterByLocation('其他')">
                 <div class="region-flag">🌏</div>
@@ -798,13 +865,13 @@
 
     <div class="tabs">
         <button class="tab-btn active" onclick="showTab('today', this)">
-            📅 今天 <span class="count">19</span>
+            📅 今天 <span class="count">8</span>
         </button>
         <button class="tab-btn" onclick="showTab('last3days', this)">
-            📆 近3天 <span class="count">19</span>
+            📆 近3天 <span class="count">18</span>
         </button>
         <button class="tab-btn" onclick="showTab('lastweek', this)">
-            📋 近1周 <span class="count">19</span>
+            📋 近1周 <span class="count">18</span>
         </button>
     </div>
 
@@ -818,243 +885,93 @@
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 Fortis Healthcare (2 条)</h3>
+                <h3>📍 Fortis Healthcare (3 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">6小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.gurufocus.com/news/9186848/fortis-healthcare-ltd-bom532843-q2-2027-earnings-call-highlights-revenue-jumps-173-as-occupancy-and-arpob-climb" target="_blank">Fortis Healthcare有限公司（2027财年第二季度）业绩电话会议要点</a></h4>
-                <div class="news-summary">Fortis Healthcare于2026年11月6日发布2027财年第二季度业绩电话会议摘要，提及多项积极进展。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare Ltd (BOM:532843) (Q2 2027) Earnings Call Highl</span></div>
+                <h4 class="news-title"><a href="https://legal.economictimes.indiatimes.com/news/litigation/fortis-healthcare-moves-nclt-seeking-rejection-of-shivinder-singhs-insolvency-plea/136425808" target="_blank">Fortis Healthcare向NCLT申请驳回Shivinder Singh破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare向印度国家公司法法庭（NCLT）提出申请，要求驳回Shivinder Singh的破产申请。此举可能影响其债务重组进程及公司治理稳定性。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Fortis Healthcare moves NCLT seeking rejection of Shivinder Singh&#x27;s insolvency plea</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://investmentguruindia.com/newsdetail/buy-fortis-healthcare-ltd-for-target-rs-845-by-axis-direct140285" target="_blank">Axis Direct建议买入Fortis Healthcare Ltd，目标价845卢比</a></h4>
-                <div class="news-summary">Axis Direct发布研报，建议买入Fortis Healthcare Ltd，目标股价为845卢比。该建议基于其对该公司季度业绩及医疗行业前景的评估。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Buy Fortis Healthcare Ltd for Target Rs.845 by Axis Direct</span></div>
-            </div>
-        </div>
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 IHH Healthcare (1 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">IHH Healthcare</span>
-                    <span class="date-tag">6小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://hrsea.economictimes.indiatimes.com/amp/news/industry/ihh-healthcare-consolidates-support-services-about-0-5-of-workforce-to-exit/135698791" target="_blank">IHH Healthcare整合新马港业务支持服务</a></h4>
-                <div class="news-summary">IHH Healthcare将整合新加坡、香港和马来西亚的业务支持服务，约0.5%的7.6万名员工将离职。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">IHH healthcare consolidates support services, about 0.5% of workforce to exit</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="group-section">
-        <div class="group-header">
-            <h2>🇸🇬 新加坡</h2>
-            <span class="count">2 条动态</span>
-        </div>
-
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Singapore General Hospital (2 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
-                    <span class="date-tag">5小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.straitstimes.com/opinion/there-must-be-room-for-a-normal-life-after-singapore-politics" target="_blank">柯宝坤重返新加坡中央医院担任结直肠外科医生</a></h4>
-                <div class="news-summary">前高级政务部长柯宝坤已重返新加坡中央医院担任结直肠外科医生。此举标志着其从政界回归临床医疗岗位。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Koh Poh Koon and the importance of giving room for a normal life after politics</span></div>
+                <h4 class="news-title"><a href="https://www.indiaipo.in/news/detail/fortis-healthcare-moves-nclt-to-oppose-shivinder-mohan-singhs-insolvency-plea-seeks-rejection" target="_blank">Fortis Healthcare 向国家公司法法庭申请驳回 Shivinder Mohan Singh 的破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare 向印度国家公司法法庭（NCLT）提出反对，要求驳回 Shivinder Mohan Singh 的破产申请。此举可能影响其对 Fortis 控制权及债务重组进程。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Fortis Healthcare moves NCLT to oppose Shivinder Mohan Singh&#x27;s insolvency plea, seeks rejection</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
+                    <span class="entity-tag">Fortis Healthcare</span>
                     <span class="date-tag">10小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://bioengineer.org/study-compares-end-of-life-internal-medicine-care-practices-between-2014-and-2023/" target="_blank">新加坡综合医院比较2014年与2023年内科临终照护实践</a></h4>
-                <div class="news-summary">新加坡综合医院开展回顾性对比研究，发现患者发病前功能状态及特定临终照护措施存在差异。该结果有助于优化内科临终照护策略。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Study Compares End-of-Life Internal Medicine Care Practices Between 2014 and 2023</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="group-section">
-        <div class="group-header">
-            <h2>🇲🇾 马来西亚</h2>
-            <span class="count">1 条动态</span>
-        </div>
-
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 KPJ Healthcare (1 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">KPJ Healthcare</span>
-                    <span class="date-tag">5小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://en.antaranews.com/amp/news/441471/kpj-healthcare-sets-southeast-asian-record-in-robotic-cardiac-surgery" target="_blank">KPJ医疗集团创东南亚机器人心脏手术纪录</a></h4>
-                <div class="news-summary">马来西亚KPJ医疗集团下属丹绒加拉专科医院2号院90天内完成35例机器人辅助微创心脏手术，创东南亚地区首例。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">KPJ Healthcare Sets Southeast Asian Record in Robotic Cardiac Surgery</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="group-section">
-        <div class="group-header">
-            <h2>🇮🇳 印度</h2>
-            <span class="count">9 条动态</span>
-        </div>
-
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Apollo Hospitals (6 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">1小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/ahel-makes-strong-recovery-in-mvt-from-bangladesh-revenue-to-hit-%E2%82%B9450cr/" target="_blank">阿波罗医院集团从孟加拉国医疗旅游业务强劲复苏</a></h4>
-                <div class="news-summary">阿波罗医院集团来自孟加拉国的医疗旅游业务显著复苏，预计该国相关收入将达45亿印度卢比。</div>
-                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">AHEL makes strong recovery in MVT from Bangladesh, revenue to hit ₹450cr</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.business-standard.com/amp/markets/news/apollo-hospitals-q2-fy27-results-capacity-expansion-healthco-stock-outlook-126111000308_1.html" target="_blank">阿波罗医院股价受扩张及价值释放推动</a></h4>
-                <div class="news-summary">阿波罗医院2027财年第二季度营收增长23%；床位增加、入住率提升及HealthCo业务改善将支撑增长与利润率。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Apollo Hospitals stock supported by expansion, value unlocking triggers</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-chennai-launches-multidisciplinary-centre-for-memory-care-and-healthy-ageing" target="_blank">阿波罗医院金奈院区启动记忆照护与健康老龄化多学科中心</a></h4>
-                <div class="news-summary">阿波罗医院金奈格里姆斯路院区启动记忆照护与健康老龄化中心，整合神经病学等多学科力量。此举提升了当地老年认知障碍综合诊疗能力。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Apollo Hospitals Chennai Launches Multidisciplinary Centre for Memory Care and Healthy Ageing</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-womens-and-childrens-hospitals-win-honours-at-cii-tamil-nadu-medclave-2026" target="_blank">阿波罗妇女儿童医院获印度工商联合会泰米尔纳德邦MedClave 2026荣誉</a></h4>
-                <div class="news-summary">阿波罗妇女医院与阿波罗儿童医院于2026年10月24日在金奈举行的印度工商联合会泰米尔纳德邦MedClave 2026上荣获表彰。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Apollo Women’s and Children’s Hospitals Win Honours at CII Tamil Nadu MedClave 2026</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.bwpeople.in/article/apollo-hospitals-appoints-ritu-mittal-garg-to-lead-multi-regional-operations-as-ceo-632869" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversee 四个区域及合作伙伴医院网络。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Ritu Mittal Garg To Lead Multi-regional Operations As CEO</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://hrtoday.in/apollo-hospitals-appoints-dr-ritu-mittal-garg-as-chief-executive-officer-multi-regions/" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversight 四个印度区域及合作医院；此前她曾在Fortis担任高级职务。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Dr Ritu Mittal Garg as Chief Executive Officer – Multi Regions</span></div>
-            </div>
-        </div>
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Aster DM Healthcare (3 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">6小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/aster-dm-quality-care-invests-%E2%82%B9600cr-in-medical-technology-in-18-months/" target="_blank">Aster DM医疗保健公司18个月内投资600亿卢比升级医疗技术</a></h4>
-                <div class="news-summary">Aster DM医疗保健公司在截至2026年9月30日的18个月内投资超600亿卢比用于医疗技术，第二季度新增8台设备。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Aster DM Quality Care invests ₹600cr in medical technology in 18 months</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">19小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.arnnewscentre.ae/news/uae/nominations-open-for-aster-guardians-global-nursing-award/" target="_blank">Aster Guardians全球护理奖提名启动</a></h4>
-                <div class="news-summary">Aster DM Healthcare启动第六届Aster Guardians全球护理奖提名，面向全球注册护士开放。该奖项旨在表彰杰出护理人员，提升护理职业影响力。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Nominations open for Aster Guardians Global Nursing Award</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">23小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.tipranks.com/news/company-announcements/aster-certifies-fractional-share-payments-after-quality-care-merger" target="_blank">Aster认证分额支付方案，完成与Quality Care合并</a></h4>
-                <div class="news-summary">Aster DM Healthcare旗下Aster DM Quality Care Limited宣布其审计委员会及独立董事已批准分额支付方案。此举标志着与Quality Care的合并进入新阶段，将支持更灵活的医疗费用支付模式。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Aster Certifies Fractional-Share Payments After Quality Care Merger</span></div>
+                <h4 class="news-title"><a href="https://flipit.money/flips/fortis-healthcare-or-aster-dm-which-stock-will-gain-more-from-indias-healthcare" target="_blank">Fortis Healthcare还是Aster DM：哪家公司将从印度医疗保健业获益更多</a></h4>
+                <div class="news-summary">Fortis Healthcare作为印度主要医疗机构，其股价走势将受印度医疗保健行业发展影响。</div>
+                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare or Aster DM: Which Stock Will Gain More from India&#x27;s Healthcare</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
             <h2>📊 行业动态</h2>
-            <span class="count">4 条动态</span>
+            <span class="count">5 条动态</span>
         </div>
 
         <div class="entity-section sea-health-section">
             <div class="entity-header">
-                <h3>🌏 行业/卫生动态 (4 条)</h3>
+                <h3>🌏 行业/卫生动态 (5 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">技术/创新</span>
-                    <span class="date-tag">24分钟前</span>
+                    <span class="entity-tag sea-tag">人事变动</span>
+                    <span class="date-tag">36分钟前</span>
                 </div>
-                <h4 class="news-title"><a href="https://indonesiaexpat.id/lifestyle/sports-health/mayapada-healthcare-brings-global-advances-in-cancer-care-to-indonesia/" target="_blank">玛雅帕达医疗将全球癌症诊疗前沿技术引入印尼</a></h4>
-                <div class="news-summary">玛雅帕达HOPE 2026展示机器人手术、精准肿瘤学和核医学进展，以提升印尼癌症诊疗水平。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Mayapada Healthcare Brings Global Advances in Cancer Care to Indonesia</span></div>
+                <h4 class="news-title"><a href="https://healthcareasiamagazine.com/healthcare/news/thomson-medical-names-cassandra-loh-ceo-its-singapore-operations" target="_blank">汤姆森医疗任命Cassandra Loh为新加坡业务首席执行官</a></h4>
+                <div class="news-summary">汤姆森医疗任命Cassandra Loh担任其新加坡业务首席执行官。此举旨在加强其在新加坡的领导力与运营管理。</div>
+                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Thomson Medical names Cassandra Loh as CEO of its Singapore operations</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">资本运作</span>
+                    <span class="date-tag">4小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.bangkokpost.com/business/general/3366090/hospital-gets-b12bn-sustainable-loan" target="_blank">医院获得12亿新元可持续贷款</a></h4>
+                <div class="news-summary">某医院获得12亿新元可持续发展贷款，用于支持其绿色医疗基础设施升级与低碳运营转型。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Hospital gets B1.2bn sustainable loan</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">5小时前</span>
+                    <span class="date-tag">4小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://english.pravda.ru/news/world/172122-singapore-imh-national-centre-mental-health/" target="_blank">新加坡心理卫生学院将于2027年升级为国家心理健康中心</a></h4>
-                <div class="news-summary">新加坡心理卫生学院将于2027年4月更名为国家心理健康中心，统筹四级心理健康照护体系。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Singapore&#x27;s IMH to become National Centre for Mental Health in 2027</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/videos/pharmacy-greene-county-general-hospital-221306647.html" target="_blank">格林县综合医院My Pharmacy药房向公众开放</a></h4>
+                <div class="news-summary">格林县综合医院开设My Pharmacy药房并面向公众开放，提升本地患者用药可及性。</div>
+                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">My Pharmacy at Greene County General Hospital opens to the public</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">9小时前</span>
+                    <span class="entity-tag sea-tag">合作/合资</span>
+                    <span class="date-tag">6小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.thestar.com.my/metro/metro-news/2026/11/10/haze-fails-to-block-out-rays-of-wellness-in-subang-jaya" target="_blank">雪兰莪州梳邦再也一家私立医院</a></h4>
-                <div class="news-summary">雪兰莪州梳邦再也一家私立医院正扩大社区 outreach，倡导预防性健康。此举有助于提升当地居民的疾病预防意识。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Haze fails to block out rays of wellness in Subang Jaya</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/articles/warren-general-hospital-partners-ob-195136712.html" target="_blank">沃伦综合医院与伊利妇产科协会合作</a></h4>
+                <div class="news-summary">沃伦综合医院与伊利妇产科协会建立合作关系，旨在提升当地妇产科医疗服务能力。</div>
+                <div class="news-meta"><span class="date-tag">合作/合资</span><span class="date-tag">Warren General Hospital partners with OB/GYN Associates of Erie</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">认证/荣誉</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">9小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.bhpioneer.com/national_news/aster-dm-healthcare/image_aaf5bac5-1821-5a14-865c-9a3d9d253082.html" target="_blank">ASTER全球护理奖</a></h4>
-                <div class="news-summary">ASTER守护者全球护理奖揭晓，一名护士将获得25万美元奖金及奖杯。该奖项旨在表彰杰出护理人员。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">ASTER-DM-HEALTHCARE</span></div>
+                <h4 class="news-title"><a href="https://www.bwhealthcareworld.com/article/bw-businessworld-healthnext-india-summit-and-awards-2026-recognises-healthcare-excellence-636522" target="_blank">BW商业周刊HealthNext印度峰会暨2026年度医疗大奖表彰医疗卓越成就</a></h4>
+                <div class="news-summary">BW商业周刊主办HealthNext印度峰会暨2026年度医疗大奖，表彰印度医疗领域的卓越成就。此举旨在推动行业标杆建设与最佳实践传播。</div>
+                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">BW BusinessWorld HealthNext India Summit and Awards 2026 Recognises Healthcare Excellence</span></div>
             </div>
         </div>
     </div>
@@ -1064,31 +981,40 @@
     <div class="group-section">
         <div class="group-header">
             <h2>🌐 IHH集团</h2>
-            <span class="count">3 条动态</span>
+            <span class="count">4 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 Fortis Healthcare (2 条)</h3>
+                <h3>📍 Fortis Healthcare (3 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">6小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.gurufocus.com/news/9186848/fortis-healthcare-ltd-bom532843-q2-2027-earnings-call-highlights-revenue-jumps-173-as-occupancy-and-arpob-climb" target="_blank">Fortis Healthcare有限公司（2027财年第二季度）业绩电话会议要点</a></h4>
-                <div class="news-summary">Fortis Healthcare于2026年11月6日发布2027财年第二季度业绩电话会议摘要，提及多项积极进展。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare Ltd (BOM:532843) (Q2 2027) Earnings Call Highl</span></div>
+                <h4 class="news-title"><a href="https://legal.economictimes.indiatimes.com/news/litigation/fortis-healthcare-moves-nclt-seeking-rejection-of-shivinder-singhs-insolvency-plea/136425808" target="_blank">Fortis Healthcare向NCLT申请驳回Shivinder Singh破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare向印度国家公司法法庭（NCLT）提出申请，要求驳回Shivinder Singh的破产申请。此举可能影响其债务重组进程及公司治理稳定性。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Fortis Healthcare moves NCLT seeking rejection of Shivinder Singh&#x27;s insolvency plea</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://investmentguruindia.com/newsdetail/buy-fortis-healthcare-ltd-for-target-rs-845-by-axis-direct140285" target="_blank">Axis Direct建议买入Fortis Healthcare Ltd，目标价845卢比</a></h4>
-                <div class="news-summary">Axis Direct发布研报，建议买入Fortis Healthcare Ltd，目标股价为845卢比。该建议基于其对该公司季度业绩及医疗行业前景的评估。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Buy Fortis Healthcare Ltd for Target Rs.845 by Axis Direct</span></div>
+                <h4 class="news-title"><a href="https://www.indiaipo.in/news/detail/fortis-healthcare-moves-nclt-to-oppose-shivinder-mohan-singhs-insolvency-plea-seeks-rejection" target="_blank">Fortis Healthcare 向国家公司法法庭申请驳回 Shivinder Mohan Singh 的破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare 向印度国家公司法法庭（NCLT）提出反对，要求驳回 Shivinder Mohan Singh 的破产申请。此举可能影响其对 Fortis 控制权及债务重组进程。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Fortis Healthcare moves NCLT to oppose Shivinder Mohan Singh&#x27;s insolvency plea, seeks rejection</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Fortis Healthcare</span>
+                    <span class="date-tag">10小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://flipit.money/flips/fortis-healthcare-or-aster-dm-which-stock-will-gain-more-from-indias-healthcare" target="_blank">Fortis Healthcare还是Aster DM：哪家公司将从印度医疗保健业获益更多</a></h4>
+                <div class="news-summary">Fortis Healthcare作为印度主要医疗机构，其股价走势将受印度医疗保健行业发展影响。</div>
+                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare or Aster DM: Which Stock Will Gain More from India&#x27;s Healthcare</span></div>
             </div>
         </div>
         <div class="entity-section">
@@ -1099,213 +1025,188 @@
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">IHH Healthcare</span>
-                    <span class="date-tag">6小时前</span>
+                    <span class="date-tag">16小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://hrsea.economictimes.indiatimes.com/amp/news/industry/ihh-healthcare-consolidates-support-services-about-0-5-of-workforce-to-exit/135698791" target="_blank">IHH Healthcare整合新马港业务支持服务</a></h4>
-                <div class="news-summary">IHH Healthcare将整合新加坡、香港和马来西亚的业务支持服务，约0.5%的7.6万名员工将离职。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">IHH healthcare consolidates support services, about 0.5% of workforce to exit</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="group-section">
-        <div class="group-header">
-            <h2>🇸🇬 新加坡</h2>
-            <span class="count">2 条动态</span>
-        </div>
-
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Singapore General Hospital (2 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
-                    <span class="date-tag">5小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.straitstimes.com/opinion/there-must-be-room-for-a-normal-life-after-singapore-politics" target="_blank">柯宝坤重返新加坡中央医院担任结直肠外科医生</a></h4>
-                <div class="news-summary">前高级政务部长柯宝坤已重返新加坡中央医院担任结直肠外科医生。此举标志着其从政界回归临床医疗岗位。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Koh Poh Koon and the importance of giving room for a normal life after politics</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
-                    <span class="date-tag">10小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://bioengineer.org/study-compares-end-of-life-internal-medicine-care-practices-between-2014-and-2023/" target="_blank">新加坡综合医院比较2014年与2023年内科临终照护实践</a></h4>
-                <div class="news-summary">新加坡综合医院开展回顾性对比研究，发现患者发病前功能状态及特定临终照护措施存在差异。该结果有助于优化内科临终照护策略。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Study Compares End-of-Life Internal Medicine Care Practices Between 2014 and 2023</span></div>
+                <h4 class="news-title"><a href="https://www.tipranks.com/news/company-announcements/epf-reports-changes-in-ihh-healthcare-shareholding-2" target="_blank">EPF报告IHH Healthcare股权变动</a></h4>
+                <div class="news-summary">马来西亚雇员公积金局（EPF）披露其持有的IHH Healthcare股份发生变化。此举可能影响EPF对IHH Healthcare的持股比例及股东权益。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">EPF Reports Changes in IHH Healthcare Shareholding</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
             <h2>🇲🇾 马来西亚</h2>
-            <span class="count">1 条动态</span>
+            <span class="count">5 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 KPJ Healthcare (1 条)</h3>
+                <h3>📍 KPJ Healthcare (2 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">KPJ Healthcare</span>
-                    <span class="date-tag">5小时前</span>
+                    <span class="date-tag">15小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://en.antaranews.com/amp/news/441471/kpj-healthcare-sets-southeast-asian-record-in-robotic-cardiac-surgery" target="_blank">KPJ医疗集团创东南亚机器人心脏手术纪录</a></h4>
-                <div class="news-summary">马来西亚KPJ医疗集团下属丹绒加拉专科医院2号院90天内完成35例机器人辅助微创心脏手术，创东南亚地区首例。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">KPJ Healthcare Sets Southeast Asian Record in Robotic Cardiac Surgery</span></div>
+                <h4 class="news-title"><a href="https://www.malaymail.com/news/money/2026/12/03/eco-shop-kpj-healthcare-top-glove-among-20-companies-joining-expanded-bursa-malaysia-index-on-dec-21/245810" target="_blank">Eco-Shop、KPJ医疗保健、Top Glove等20家公司将于12月21日加入扩大的马来西亚交易所指数</a></h4>
+                <div class="news-summary">KPJ医疗保健等20家公司将于12月21日加入扩容后的马来西亚交易所指数，提升其市场可见度与流动性。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Eco-Shop, KPJ Healthcare, Top Glove among 20 companies joining expanded Bursa Malaysia index on Dec 21</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">KPJ Healthcare</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.businesstoday.com.my/2026/12/03/bursa-expands-fbm-klci-to-50-stocks-names-20-new-constituents-effective-dec-21/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=bursa-expands-fbm-klci-to-50-stocks-names-20-new-constituents-effective-dec-21" target="_blank">马来西亚交易所将FBM凯利指数扩容至50只股票，KPJ医疗保健公司入选</a></h4>
+                <div class="news-summary">马来西亚交易所将FBM凯利指数成分股由30只扩至50只，KPJ医疗保健公司成为新纳入的20只股票之一，自12月21日起生效。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Bursa Expands FBM KLCI To 50 Stocks, Names 20 New Constituents Effective Dec 21</span></div>
+            </div>
+        </div>
+        <div class="entity-section">
+            <div class="entity-header">
+                <h3>📍 Mahkota Medical Centre (2 条)</h3>
+            </div>
+
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Mahkota Medical Centre</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://mothership.sg/2026/12/ong-ye-kung-overseas-medisave/" target="_blank">新加坡人可在新山进行医疗扫描，MediSave海外计划扩大</a></h4>
+                <div class="news-summary">新加坡人可通过扩大的海外MediSave计划在马来西亚马哈科塔医疗中心等机构进行医疗扫描；此举便利跨境就医，或与旅游结合。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">S&#x27;poreans can do medical scans in JB with expanded overseas Medisave scheme, &#x27;package it with sightseeing&#x27;: On</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Mahkota Medical Centre</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.straitstimes.com/singapore/health/overseas-use-of-medisave-to-be-expanded-to-diagnostic-scans-by-mid-2027" target="_blank">新加坡医保储蓄账户海外使用范围将扩展至马来西亚诊断扫描服务</a></h4>
+                <div class="news-summary">新加坡医保储蓄账户（MediSave）将于2027年中起覆盖马来西亚两家医院的诊断扫描服务，包括马六甲马哈科塔医疗中心和新山丽盛专科医院，由HMI Medical运营。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">Overseas use of MediSave to be expanded to diagnostic scans in Malaysia by mid-2027</span></div>
+            </div>
+        </div>
+        <div class="entity-section">
+            <div class="entity-header">
+                <h3>📍 Sunway Medical Centre (1 条)</h3>
+            </div>
+
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Sunway Medical Centre</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.businesstoday.com.my/2026/12/03/sunway-healthcares-sungei-way-corp-disposes-15-million-shares/" target="_blank">Sunway医疗集团Sungei Way公司减持1500万股</a></h4>
+                <div class="news-summary">Sunway医疗集团下属Sungei Way公司减持1500万股股份，涉及机构为Sunway医疗中心。此举可能影响其股权结构及资本配置。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Sunway Healthcare’s Sungei Way Corp Disposes 15 Million Shares</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
-            <h2>🇮🇳 印度</h2>
-            <span class="count">9 条动态</span>
+            <h2>🇹🇭 泰国</h2>
+            <span class="count">1 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 Apollo Hospitals (6 条)</h3>
+                <h3>📍 Bumrungrad International Hospital (1 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">1小时前</span>
+                    <span class="entity-tag">Bumrungrad International Hospital</span>
+                    <span class="date-tag">17小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/ahel-makes-strong-recovery-in-mvt-from-bangladesh-revenue-to-hit-%E2%82%B9450cr/" target="_blank">阿波罗医院集团从孟加拉国医疗旅游业务强劲复苏</a></h4>
-                <div class="news-summary">阿波罗医院集团来自孟加拉国的医疗旅游业务显著复苏，预计该国相关收入将达45亿印度卢比。</div>
-                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">AHEL makes strong recovery in MVT from Bangladesh, revenue to hit ₹450cr</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.business-standard.com/amp/markets/news/apollo-hospitals-q2-fy27-results-capacity-expansion-healthco-stock-outlook-126111000308_1.html" target="_blank">阿波罗医院股价受扩张及价值释放推动</a></h4>
-                <div class="news-summary">阿波罗医院2027财年第二季度营收增长23%；床位增加、入住率提升及HealthCo业务改善将支撑增长与利润率。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Apollo Hospitals stock supported by expansion, value unlocking triggers</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-chennai-launches-multidisciplinary-centre-for-memory-care-and-healthy-ageing" target="_blank">阿波罗医院金奈院区启动记忆照护与健康老龄化多学科中心</a></h4>
-                <div class="news-summary">阿波罗医院金奈格里姆斯路院区启动记忆照护与健康老龄化中心，整合神经病学等多学科力量。此举提升了当地老年认知障碍综合诊疗能力。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Apollo Hospitals Chennai Launches Multidisciplinary Centre for Memory Care and Healthy Ageing</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-womens-and-childrens-hospitals-win-honours-at-cii-tamil-nadu-medclave-2026" target="_blank">阿波罗妇女儿童医院获印度工商联合会泰米尔纳德邦MedClave 2026荣誉</a></h4>
-                <div class="news-summary">阿波罗妇女医院与阿波罗儿童医院于2026年10月24日在金奈举行的印度工商联合会泰米尔纳德邦MedClave 2026上荣获表彰。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Apollo Women’s and Children’s Hospitals Win Honours at CII Tamil Nadu MedClave 2026</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.bwpeople.in/article/apollo-hospitals-appoints-ritu-mittal-garg-to-lead-multi-regional-operations-as-ceo-632869" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversee 四个区域及合作伙伴医院网络。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Ritu Mittal Garg To Lead Multi-regional Operations As CEO</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://hrtoday.in/apollo-hospitals-appoints-dr-ritu-mittal-garg-as-chief-executive-officer-multi-regions/" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversight 四个印度区域及合作医院；此前她曾在Fortis担任高级职务。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Dr Ritu Mittal Garg as Chief Executive Officer – Multi Regions</span></div>
-            </div>
-        </div>
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Aster DM Healthcare (3 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">6小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/aster-dm-quality-care-invests-%E2%82%B9600cr-in-medical-technology-in-18-months/" target="_blank">Aster DM医疗保健公司18个月内投资600亿卢比升级医疗技术</a></h4>
-                <div class="news-summary">Aster DM医疗保健公司在截至2026年9月30日的18个月内投资超600亿卢比用于医疗技术，第二季度新增8台设备。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Aster DM Quality Care invests ₹600cr in medical technology in 18 months</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">19小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.arnnewscentre.ae/news/uae/nominations-open-for-aster-guardians-global-nursing-award/" target="_blank">Aster Guardians全球护理奖提名启动</a></h4>
-                <div class="news-summary">Aster DM Healthcare启动第六届Aster Guardians全球护理奖提名，面向全球注册护士开放。该奖项旨在表彰杰出护理人员，提升护理职业影响力。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Nominations open for Aster Guardians Global Nursing Award</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">23小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.tipranks.com/news/company-announcements/aster-certifies-fractional-share-payments-after-quality-care-merger" target="_blank">Aster认证分额支付方案，完成与Quality Care合并</a></h4>
-                <div class="news-summary">Aster DM Healthcare旗下Aster DM Quality Care Limited宣布其审计委员会及独立董事已批准分额支付方案。此举标志着与Quality Care的合并进入新阶段，将支持更灵活的医疗费用支付模式。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Aster Certifies Fractional-Share Payments After Quality Care Merger</span></div>
+                <h4 class="news-title"><a href="https://www.kaohooninternational.com/markets/596023" target="_blank">德勤表彰泰国2026年度最佳管理公司，博伦格拉德国际医院上榜</a></h4>
+                <div class="news-summary">博伦格拉德国际医院入选泰国2026年度最佳管理公司榜单，彰显其在医疗领域的持续卓越经营。</div>
+                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Deloitte Celebrates Sustained Business Excellence at Thailand’s Best Managed Companies 2026</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
             <h2>📊 行业动态</h2>
-            <span class="count">4 条动态</span>
+            <span class="count">8 条动态</span>
         </div>
 
         <div class="entity-section sea-health-section">
             <div class="entity-header">
-                <h3>🌏 行业/卫生动态 (4 条)</h3>
+                <h3>🌏 行业/卫生动态 (8 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">技术/创新</span>
-                    <span class="date-tag">24分钟前</span>
+                    <span class="entity-tag sea-tag">人事变动</span>
+                    <span class="date-tag">36分钟前</span>
                 </div>
-                <h4 class="news-title"><a href="https://indonesiaexpat.id/lifestyle/sports-health/mayapada-healthcare-brings-global-advances-in-cancer-care-to-indonesia/" target="_blank">玛雅帕达医疗将全球癌症诊疗前沿技术引入印尼</a></h4>
-                <div class="news-summary">玛雅帕达HOPE 2026展示机器人手术、精准肿瘤学和核医学进展，以提升印尼癌症诊疗水平。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Mayapada Healthcare Brings Global Advances in Cancer Care to Indonesia</span></div>
+                <h4 class="news-title"><a href="https://healthcareasiamagazine.com/healthcare/news/thomson-medical-names-cassandra-loh-ceo-its-singapore-operations" target="_blank">汤姆森医疗任命Cassandra Loh为新加坡业务首席执行官</a></h4>
+                <div class="news-summary">汤姆森医疗任命Cassandra Loh担任其新加坡业务首席执行官。此举旨在加强其在新加坡的领导力与运营管理。</div>
+                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Thomson Medical names Cassandra Loh as CEO of its Singapore operations</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">资本运作</span>
+                    <span class="date-tag">4小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.bangkokpost.com/business/general/3366090/hospital-gets-b12bn-sustainable-loan" target="_blank">医院获得12亿新元可持续贷款</a></h4>
+                <div class="news-summary">某医院获得12亿新元可持续发展贷款，用于支持其绿色医疗基础设施升级与低碳运营转型。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Hospital gets B1.2bn sustainable loan</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">5小时前</span>
+                    <span class="date-tag">4小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://english.pravda.ru/news/world/172122-singapore-imh-national-centre-mental-health/" target="_blank">新加坡心理卫生学院将于2027年升级为国家心理健康中心</a></h4>
-                <div class="news-summary">新加坡心理卫生学院将于2027年4月更名为国家心理健康中心，统筹四级心理健康照护体系。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Singapore&#x27;s IMH to become National Centre for Mental Health in 2027</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/videos/pharmacy-greene-county-general-hospital-221306647.html" target="_blank">格林县综合医院My Pharmacy药房向公众开放</a></h4>
+                <div class="news-summary">格林县综合医院开设My Pharmacy药房并面向公众开放，提升本地患者用药可及性。</div>
+                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">My Pharmacy at Greene County General Hospital opens to the public</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">9小时前</span>
+                    <span class="entity-tag sea-tag">合作/合资</span>
+                    <span class="date-tag">6小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.thestar.com.my/metro/metro-news/2026/11/10/haze-fails-to-block-out-rays-of-wellness-in-subang-jaya" target="_blank">雪兰莪州梳邦再也一家私立医院</a></h4>
-                <div class="news-summary">雪兰莪州梳邦再也一家私立医院正扩大社区 outreach，倡导预防性健康。此举有助于提升当地居民的疾病预防意识。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Haze fails to block out rays of wellness in Subang Jaya</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/articles/warren-general-hospital-partners-ob-195136712.html" target="_blank">沃伦综合医院与伊利妇产科协会合作</a></h4>
+                <div class="news-summary">沃伦综合医院与伊利妇产科协会建立合作关系，旨在提升当地妇产科医疗服务能力。</div>
+                <div class="news-meta"><span class="date-tag">合作/合资</span><span class="date-tag">Warren General Hospital partners with OB/GYN Associates of Erie</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">认证/荣誉</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">9小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.bhpioneer.com/national_news/aster-dm-healthcare/image_aaf5bac5-1821-5a14-865c-9a3d9d253082.html" target="_blank">ASTER全球护理奖</a></h4>
-                <div class="news-summary">ASTER守护者全球护理奖揭晓，一名护士将获得25万美元奖金及奖杯。该奖项旨在表彰杰出护理人员。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">ASTER-DM-HEALTHCARE</span></div>
+                <h4 class="news-title"><a href="https://www.bwhealthcareworld.com/article/bw-businessworld-healthnext-india-summit-and-awards-2026-recognises-healthcare-excellence-636522" target="_blank">BW商业周刊HealthNext印度峰会暨2026年度医疗大奖表彰医疗卓越成就</a></h4>
+                <div class="news-summary">BW商业周刊主办HealthNext印度峰会暨2026年度医疗大奖，表彰印度医疗领域的卓越成就。此举旨在推动行业标杆建设与最佳实践传播。</div>
+                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">BW BusinessWorld HealthNext India Summit and Awards 2026 Recognises Healthcare Excellence</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">政策法规</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.zaobao.com.sg/en/news/singapore/healthcare-providers-and-public-welcome-overseas-medisave-expansion-raise-concerns-over-follow-care" target="_blank">医疗保健提供者和公众欢迎海外MediSave使用范围扩大，但担忧后续护理</a></h4>
+                <div class="news-summary">新加坡医疗保健提供者及公众支持MediSave用于海外医疗支出，但对其后续护理衔接表示担忧。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Healthcare providers and public welcome overseas MediSave expansion, raise concerns over follow-up care</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">医疗旅游</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.freemalaysiatoday.com/category/nation/2026/12/03/s-poreans-may-soon-use-medisave-for-scans-at-malaysian-hospitals" target="_blank">新加坡人或 soon 可使用健保储蓄金在马来西亚医院进行扫描检查</a></h4>
+                <div class="news-summary">新加坡人或将获准使用MediSave支付在马来西亚医院的医学影像检查费用，便利跨境医疗并可能降低自费负担。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">S’poreans may soon use MediSave for scans at Malaysian hospitals</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">政策法规</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.zaobao.com.sg/en/news/singapore/singapore-residents-may-use-medisave-diagnostic-scans-malaysia-early-mid-next-year" target="_blank">新加坡居民或自明年年中起可用健保储蓄账户支付马来西亚诊断扫描费用</a></h4>
+                <div class="news-summary">新加坡居民将可使用Medisave在马来西亚进行诊断扫描，预计最早于明年年中实施，有助于降低跨境医疗成本。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Singapore residents may use Medisave for diagnostic scans in Malaysia from as early as mid-next year</span></div>
             </div>
         </div>
     </div>
@@ -1315,31 +1216,40 @@
     <div class="group-section">
         <div class="group-header">
             <h2>🌐 IHH集团</h2>
-            <span class="count">3 条动态</span>
+            <span class="count">4 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 Fortis Healthcare (2 条)</h3>
+                <h3>📍 Fortis Healthcare (3 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">6小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.gurufocus.com/news/9186848/fortis-healthcare-ltd-bom532843-q2-2027-earnings-call-highlights-revenue-jumps-173-as-occupancy-and-arpob-climb" target="_blank">Fortis Healthcare有限公司（2027财年第二季度）业绩电话会议要点</a></h4>
-                <div class="news-summary">Fortis Healthcare于2026年11月6日发布2027财年第二季度业绩电话会议摘要，提及多项积极进展。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare Ltd (BOM:532843) (Q2 2027) Earnings Call Highl</span></div>
+                <h4 class="news-title"><a href="https://legal.economictimes.indiatimes.com/news/litigation/fortis-healthcare-moves-nclt-seeking-rejection-of-shivinder-singhs-insolvency-plea/136425808" target="_blank">Fortis Healthcare向NCLT申请驳回Shivinder Singh破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare向印度国家公司法法庭（NCLT）提出申请，要求驳回Shivinder Singh的破产申请。此举可能影响其债务重组进程及公司治理稳定性。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Fortis Healthcare moves NCLT seeking rejection of Shivinder Singh&#x27;s insolvency plea</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">Fortis Healthcare</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">8小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://investmentguruindia.com/newsdetail/buy-fortis-healthcare-ltd-for-target-rs-845-by-axis-direct140285" target="_blank">Axis Direct建议买入Fortis Healthcare Ltd，目标价845卢比</a></h4>
-                <div class="news-summary">Axis Direct发布研报，建议买入Fortis Healthcare Ltd，目标股价为845卢比。该建议基于其对该公司季度业绩及医疗行业前景的评估。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Buy Fortis Healthcare Ltd for Target Rs.845 by Axis Direct</span></div>
+                <h4 class="news-title"><a href="https://www.indiaipo.in/news/detail/fortis-healthcare-moves-nclt-to-oppose-shivinder-mohan-singhs-insolvency-plea-seeks-rejection" target="_blank">Fortis Healthcare 向国家公司法法庭申请驳回 Shivinder Mohan Singh 的破产申请</a></h4>
+                <div class="news-summary">Fortis Healthcare 向印度国家公司法法庭（NCLT）提出反对，要求驳回 Shivinder Mohan Singh 的破产申请。此举可能影响其对 Fortis 控制权及债务重组进程。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Fortis Healthcare moves NCLT to oppose Shivinder Mohan Singh&#x27;s insolvency plea, seeks rejection</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Fortis Healthcare</span>
+                    <span class="date-tag">10小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://flipit.money/flips/fortis-healthcare-or-aster-dm-which-stock-will-gain-more-from-indias-healthcare" target="_blank">Fortis Healthcare还是Aster DM：哪家公司将从印度医疗保健业获益更多</a></h4>
+                <div class="news-summary">Fortis Healthcare作为印度主要医疗机构，其股价走势将受印度医疗保健行业发展影响。</div>
+                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Fortis Healthcare or Aster DM: Which Stock Will Gain More from India&#x27;s Healthcare</span></div>
             </div>
         </div>
         <div class="entity-section">
@@ -1350,227 +1260,301 @@
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">IHH Healthcare</span>
-                    <span class="date-tag">6小时前</span>
+                    <span class="date-tag">16小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://hrsea.economictimes.indiatimes.com/amp/news/industry/ihh-healthcare-consolidates-support-services-about-0-5-of-workforce-to-exit/135698791" target="_blank">IHH Healthcare整合新马港业务支持服务</a></h4>
-                <div class="news-summary">IHH Healthcare将整合新加坡、香港和马来西亚的业务支持服务，约0.5%的7.6万名员工将离职。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">IHH healthcare consolidates support services, about 0.5% of workforce to exit</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="group-section">
-        <div class="group-header">
-            <h2>🇸🇬 新加坡</h2>
-            <span class="count">2 条动态</span>
-        </div>
-
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Singapore General Hospital (2 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
-                    <span class="date-tag">5小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.straitstimes.com/opinion/there-must-be-room-for-a-normal-life-after-singapore-politics" target="_blank">柯宝坤重返新加坡中央医院担任结直肠外科医生</a></h4>
-                <div class="news-summary">前高级政务部长柯宝坤已重返新加坡中央医院担任结直肠外科医生。此举标志着其从政界回归临床医疗岗位。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Koh Poh Koon and the importance of giving room for a normal life after politics</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Singapore General Hospital</span>
-                    <span class="date-tag">10小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://bioengineer.org/study-compares-end-of-life-internal-medicine-care-practices-between-2014-and-2023/" target="_blank">新加坡综合医院比较2014年与2023年内科临终照护实践</a></h4>
-                <div class="news-summary">新加坡综合医院开展回顾性对比研究，发现患者发病前功能状态及特定临终照护措施存在差异。该结果有助于优化内科临终照护策略。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Study Compares End-of-Life Internal Medicine Care Practices Between 2014 and 2023</span></div>
+                <h4 class="news-title"><a href="https://www.tipranks.com/news/company-announcements/epf-reports-changes-in-ihh-healthcare-shareholding-2" target="_blank">EPF报告IHH Healthcare股权变动</a></h4>
+                <div class="news-summary">马来西亚雇员公积金局（EPF）披露其持有的IHH Healthcare股份发生变化。此举可能影响EPF对IHH Healthcare的持股比例及股东权益。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">EPF Reports Changes in IHH Healthcare Shareholding</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
             <h2>🇲🇾 马来西亚</h2>
-            <span class="count">1 条动态</span>
+            <span class="count">5 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 KPJ Healthcare (1 条)</h3>
+                <h3>📍 KPJ Healthcare (2 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag">KPJ Healthcare</span>
-                    <span class="date-tag">5小时前</span>
+                    <span class="date-tag">15小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://en.antaranews.com/amp/news/441471/kpj-healthcare-sets-southeast-asian-record-in-robotic-cardiac-surgery" target="_blank">KPJ医疗集团创东南亚机器人心脏手术纪录</a></h4>
-                <div class="news-summary">马来西亚KPJ医疗集团下属丹绒加拉专科医院2号院90天内完成35例机器人辅助微创心脏手术，创东南亚地区首例。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">KPJ Healthcare Sets Southeast Asian Record in Robotic Cardiac Surgery</span></div>
+                <h4 class="news-title"><a href="https://www.malaymail.com/news/money/2026/12/03/eco-shop-kpj-healthcare-top-glove-among-20-companies-joining-expanded-bursa-malaysia-index-on-dec-21/245810" target="_blank">Eco-Shop、KPJ医疗保健、Top Glove等20家公司将于12月21日加入扩大的马来西亚交易所指数</a></h4>
+                <div class="news-summary">KPJ医疗保健等20家公司将于12月21日加入扩容后的马来西亚交易所指数，提升其市场可见度与流动性。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Eco-Shop, KPJ Healthcare, Top Glove among 20 companies joining expanded Bursa Malaysia index on Dec 21</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">KPJ Healthcare</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.businesstoday.com.my/2026/12/03/bursa-expands-fbm-klci-to-50-stocks-names-20-new-constituents-effective-dec-21/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=bursa-expands-fbm-klci-to-50-stocks-names-20-new-constituents-effective-dec-21" target="_blank">马来西亚交易所将FBM凯利指数扩容至50只股票，KPJ医疗保健公司入选</a></h4>
+                <div class="news-summary">马来西亚交易所将FBM凯利指数成分股由30只扩至50只，KPJ医疗保健公司成为新纳入的20只股票之一，自12月21日起生效。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Bursa Expands FBM KLCI To 50 Stocks, Names 20 New Constituents Effective Dec 21</span></div>
+            </div>
+        </div>
+        <div class="entity-section">
+            <div class="entity-header">
+                <h3>📍 Mahkota Medical Centre (2 条)</h3>
+            </div>
+
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Mahkota Medical Centre</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://mothership.sg/2026/12/ong-ye-kung-overseas-medisave/" target="_blank">新加坡人可在新山进行医疗扫描，MediSave海外计划扩大</a></h4>
+                <div class="news-summary">新加坡人可通过扩大的海外MediSave计划在马来西亚马哈科塔医疗中心等机构进行医疗扫描；此举便利跨境就医，或与旅游结合。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">S&#x27;poreans can do medical scans in JB with expanded overseas Medisave scheme, &#x27;package it with sightseeing&#x27;: On</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Mahkota Medical Centre</span>
+                    <span class="date-tag">17小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.straitstimes.com/singapore/health/overseas-use-of-medisave-to-be-expanded-to-diagnostic-scans-by-mid-2027" target="_blank">新加坡医保储蓄账户海外使用范围将扩展至马来西亚诊断扫描服务</a></h4>
+                <div class="news-summary">新加坡医保储蓄账户（MediSave）将于2027年中起覆盖马来西亚两家医院的诊断扫描服务，包括马六甲马哈科塔医疗中心和新山丽盛专科医院，由HMI Medical运营。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">Overseas use of MediSave to be expanded to diagnostic scans in Malaysia by mid-2027</span></div>
+            </div>
+        </div>
+        <div class="entity-section">
+            <div class="entity-header">
+                <h3>📍 Sunway Medical Centre (1 条)</h3>
+            </div>
+
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag">Sunway Medical Centre</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.businesstoday.com.my/2026/12/03/sunway-healthcares-sungei-way-corp-disposes-15-million-shares/" target="_blank">Sunway医疗集团Sungei Way公司减持1500万股</a></h4>
+                <div class="news-summary">Sunway医疗集团下属Sungei Way公司减持1500万股股份，涉及机构为Sunway医疗中心。此举可能影响其股权结构及资本配置。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Sunway Healthcare’s Sungei Way Corp Disposes 15 Million Shares</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
-            <h2>🇮🇳 印度</h2>
-            <span class="count">9 条动态</span>
+            <h2>🇹🇭 泰国</h2>
+            <span class="count">1 条动态</span>
         </div>
 
         <div class="entity-section">
             <div class="entity-header">
-                <h3>📍 Apollo Hospitals (6 条)</h3>
+                <h3>📍 Bumrungrad International Hospital (1 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">1小时前</span>
+                    <span class="entity-tag">Bumrungrad International Hospital</span>
+                    <span class="date-tag">17小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/ahel-makes-strong-recovery-in-mvt-from-bangladesh-revenue-to-hit-%E2%82%B9450cr/" target="_blank">阿波罗医院集团从孟加拉国医疗旅游业务强劲复苏</a></h4>
-                <div class="news-summary">阿波罗医院集团来自孟加拉国的医疗旅游业务显著复苏，预计该国相关收入将达45亿印度卢比。</div>
-                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">AHEL makes strong recovery in MVT from Bangladesh, revenue to hit ₹450cr</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.business-standard.com/amp/markets/news/apollo-hospitals-q2-fy27-results-capacity-expansion-healthco-stock-outlook-126111000308_1.html" target="_blank">阿波罗医院股价受扩张及价值释放推动</a></h4>
-                <div class="news-summary">阿波罗医院2027财年第二季度营收增长23%；床位增加、入住率提升及HealthCo业务改善将支撑增长与利润率。</div>
-                <div class="news-meta"><span class="date-tag">财务业绩</span><span class="date-tag">Apollo Hospitals stock supported by expansion, value unlocking triggers</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-chennai-launches-multidisciplinary-centre-for-memory-care-and-healthy-ageing" target="_blank">阿波罗医院金奈院区启动记忆照护与健康老龄化多学科中心</a></h4>
-                <div class="news-summary">阿波罗医院金奈格里姆斯路院区启动记忆照护与健康老龄化中心，整合神经病学等多学科力量。此举提升了当地老年认知障碍综合诊疗能力。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Apollo Hospitals Chennai Launches Multidisciplinary Centre for Memory Care and Healthy Ageing</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">2小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.apollohospitals.com/apollo-in-the-news/apollo-womens-and-childrens-hospitals-win-honours-at-cii-tamil-nadu-medclave-2026" target="_blank">阿波罗妇女儿童医院获印度工商联合会泰米尔纳德邦MedClave 2026荣誉</a></h4>
-                <div class="news-summary">阿波罗妇女医院与阿波罗儿童医院于2026年10月24日在金奈举行的印度工商联合会泰米尔纳德邦MedClave 2026上荣获表彰。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Apollo Women’s and Children’s Hospitals Win Honours at CII Tamil Nadu MedClave 2026</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.bwpeople.in/article/apollo-hospitals-appoints-ritu-mittal-garg-to-lead-multi-regional-operations-as-ceo-632869" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversee 四个区域及合作伙伴医院网络。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Ritu Mittal Garg To Lead Multi-regional Operations As CEO</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Apollo Hospitals</span>
-                    <span class="date-tag">4小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://hrtoday.in/apollo-hospitals-appoints-dr-ritu-mittal-garg-as-chief-executive-officer-multi-regions/" target="_blank">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官</a></h4>
-                <div class="news-summary">阿波罗医院任命丽图·米塔尔·加尔格博士为多区域首席执行官，负责 oversight 四个印度区域及合作医院；此前她曾在Fortis担任高级职务。</div>
-                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Apollo Hospitals Appoints Dr Ritu Mittal Garg as Chief Executive Officer – Multi Regions</span></div>
-            </div>
-        </div>
-        <div class="entity-section">
-            <div class="entity-header">
-                <h3>📍 Aster DM Healthcare (3 条)</h3>
-            </div>
-
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">6小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://medicalbuyer.co.in/aster-dm-quality-care-invests-%E2%82%B9600cr-in-medical-technology-in-18-months/" target="_blank">Aster DM医疗保健公司18个月内投资600亿卢比升级医疗技术</a></h4>
-                <div class="news-summary">Aster DM医疗保健公司在截至2026年9月30日的18个月内投资超600亿卢比用于医疗技术，第二季度新增8台设备。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Aster DM Quality Care invests ₹600cr in medical technology in 18 months</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">19小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.arnnewscentre.ae/news/uae/nominations-open-for-aster-guardians-global-nursing-award/" target="_blank">Aster Guardians全球护理奖提名启动</a></h4>
-                <div class="news-summary">Aster DM Healthcare启动第六届Aster Guardians全球护理奖提名，面向全球注册护士开放。该奖项旨在表彰杰出护理人员，提升护理职业影响力。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Nominations open for Aster Guardians Global Nursing Award</span></div>
-            </div>
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag">Aster DM Healthcare</span>
-                    <span class="date-tag">23小时前</span>
-                </div>
-                <h4 class="news-title"><a href="https://www.tipranks.com/news/company-announcements/aster-certifies-fractional-share-payments-after-quality-care-merger" target="_blank">Aster认证分额支付方案，完成与Quality Care合并</a></h4>
-                <div class="news-summary">Aster DM Healthcare旗下Aster DM Quality Care Limited宣布其审计委员会及独立董事已批准分额支付方案。此举标志着与Quality Care的合并进入新阶段，将支持更灵活的医疗费用支付模式。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Aster Certifies Fractional-Share Payments After Quality Care Merger</span></div>
+                <h4 class="news-title"><a href="https://www.kaohooninternational.com/markets/596023" target="_blank">德勤表彰泰国2026年度最佳管理公司，博伦格拉德国际医院上榜</a></h4>
+                <div class="news-summary">博伦格拉德国际医院入选泰国2026年度最佳管理公司榜单，彰显其在医疗领域的持续卓越经营。</div>
+                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">Deloitte Celebrates Sustained Business Excellence at Thailand’s Best Managed Companies 2026</span></div>
             </div>
         </div>
     </div>
     <div class="group-section">
         <div class="group-header">
             <h2>📊 行业动态</h2>
-            <span class="count">4 条动态</span>
+            <span class="count">8 条动态</span>
         </div>
 
         <div class="entity-section sea-health-section">
             <div class="entity-header">
-                <h3>🌏 行业/卫生动态 (4 条)</h3>
+                <h3>🌏 行业/卫生动态 (8 条)</h3>
             </div>
 
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">技术/创新</span>
-                    <span class="date-tag">24分钟前</span>
+                    <span class="entity-tag sea-tag">人事变动</span>
+                    <span class="date-tag">36分钟前</span>
                 </div>
-                <h4 class="news-title"><a href="https://indonesiaexpat.id/lifestyle/sports-health/mayapada-healthcare-brings-global-advances-in-cancer-care-to-indonesia/" target="_blank">玛雅帕达医疗将全球癌症诊疗前沿技术引入印尼</a></h4>
-                <div class="news-summary">玛雅帕达HOPE 2026展示机器人手术、精准肿瘤学和核医学进展，以提升印尼癌症诊疗水平。</div>
-                <div class="news-meta"><span class="date-tag">技术/创新</span><span class="date-tag">Mayapada Healthcare Brings Global Advances in Cancer Care to Indonesia</span></div>
+                <h4 class="news-title"><a href="https://healthcareasiamagazine.com/healthcare/news/thomson-medical-names-cassandra-loh-ceo-its-singapore-operations" target="_blank">汤姆森医疗任命Cassandra Loh为新加坡业务首席执行官</a></h4>
+                <div class="news-summary">汤姆森医疗任命Cassandra Loh担任其新加坡业务首席执行官。此举旨在加强其在新加坡的领导力与运营管理。</div>
+                <div class="news-meta"><span class="date-tag">人事变动</span><span class="date-tag">Thomson Medical names Cassandra Loh as CEO of its Singapore operations</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">资本运作</span>
+                    <span class="date-tag">4小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.bangkokpost.com/business/general/3366090/hospital-gets-b12bn-sustainable-loan" target="_blank">医院获得12亿新元可持续贷款</a></h4>
+                <div class="news-summary">某医院获得12亿新元可持续发展贷款，用于支持其绿色医疗基础设施升级与低碳运营转型。</div>
+                <div class="news-meta"><span class="date-tag">资本运作</span><span class="date-tag">Hospital gets B1.2bn sustainable loan</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">5小时前</span>
+                    <span class="date-tag">4小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://english.pravda.ru/news/world/172122-singapore-imh-national-centre-mental-health/" target="_blank">新加坡心理卫生学院将于2027年升级为国家心理健康中心</a></h4>
-                <div class="news-summary">新加坡心理卫生学院将于2027年4月更名为国家心理健康中心，统筹四级心理健康照护体系。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Singapore&#x27;s IMH to become National Centre for Mental Health in 2027</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/videos/pharmacy-greene-county-general-hospital-221306647.html" target="_blank">格林县综合医院My Pharmacy药房向公众开放</a></h4>
+                <div class="news-summary">格林县综合医院开设My Pharmacy药房并面向公众开放，提升本地患者用药可及性。</div>
+                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">My Pharmacy at Greene County General Hospital opens to the public</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
-                    <span class="entity-tag sea-tag">扩张/新设</span>
-                    <span class="date-tag">9小时前</span>
+                    <span class="entity-tag sea-tag">合作/合资</span>
+                    <span class="date-tag">6小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.thestar.com.my/metro/metro-news/2026/11/10/haze-fails-to-block-out-rays-of-wellness-in-subang-jaya" target="_blank">雪兰莪州梳邦再也一家私立医院</a></h4>
-                <div class="news-summary">雪兰莪州梳邦再也一家私立医院正扩大社区 outreach，倡导预防性健康。此举有助于提升当地居民的疾病预防意识。</div>
-                <div class="news-meta"><span class="date-tag">扩张/新设</span><span class="date-tag">Haze fails to block out rays of wellness in Subang Jaya</span></div>
+                <h4 class="news-title"><a href="https://www.yahoo.com/news/articles/warren-general-hospital-partners-ob-195136712.html" target="_blank">沃伦综合医院与伊利妇产科协会合作</a></h4>
+                <div class="news-summary">沃伦综合医院与伊利妇产科协会建立合作关系，旨在提升当地妇产科医疗服务能力。</div>
+                <div class="news-meta"><span class="date-tag">合作/合资</span><span class="date-tag">Warren General Hospital partners with OB/GYN Associates of Erie</span></div>
             </div>
             <div class="news-item">
                 <div class="news-meta">
                     <span class="entity-tag sea-tag">认证/荣誉</span>
-                    <span class="date-tag">21小时前</span>
+                    <span class="date-tag">9小时前</span>
                 </div>
-                <h4 class="news-title"><a href="https://www.bhpioneer.com/national_news/aster-dm-healthcare/image_aaf5bac5-1821-5a14-865c-9a3d9d253082.html" target="_blank">ASTER全球护理奖</a></h4>
-                <div class="news-summary">ASTER守护者全球护理奖揭晓，一名护士将获得25万美元奖金及奖杯。该奖项旨在表彰杰出护理人员。</div>
-                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">ASTER-DM-HEALTHCARE</span></div>
+                <h4 class="news-title"><a href="https://www.bwhealthcareworld.com/article/bw-businessworld-healthnext-india-summit-and-awards-2026-recognises-healthcare-excellence-636522" target="_blank">BW商业周刊HealthNext印度峰会暨2026年度医疗大奖表彰医疗卓越成就</a></h4>
+                <div class="news-summary">BW商业周刊主办HealthNext印度峰会暨2026年度医疗大奖，表彰印度医疗领域的卓越成就。此举旨在推动行业标杆建设与最佳实践传播。</div>
+                <div class="news-meta"><span class="date-tag">认证/荣誉</span><span class="date-tag">BW BusinessWorld HealthNext India Summit and Awards 2026 Recognises Healthcare Excellence</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">政策法规</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.zaobao.com.sg/en/news/singapore/healthcare-providers-and-public-welcome-overseas-medisave-expansion-raise-concerns-over-follow-care" target="_blank">医疗保健提供者和公众欢迎海外MediSave使用范围扩大，但担忧后续护理</a></h4>
+                <div class="news-summary">新加坡医疗保健提供者及公众支持MediSave用于海外医疗支出，但对其后续护理衔接表示担忧。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Healthcare providers and public welcome overseas MediSave expansion, raise concerns over follow-up care</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">医疗旅游</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.freemalaysiatoday.com/category/nation/2026/12/03/s-poreans-may-soon-use-medisave-for-scans-at-malaysian-hospitals" target="_blank">新加坡人或 soon 可使用健保储蓄金在马来西亚医院进行扫描检查</a></h4>
+                <div class="news-summary">新加坡人或将获准使用MediSave支付在马来西亚医院的医学影像检查费用，便利跨境医疗并可能降低自费负担。</div>
+                <div class="news-meta"><span class="date-tag">医疗旅游</span><span class="date-tag">S’poreans may soon use MediSave for scans at Malaysian hospitals</span></div>
+            </div>
+            <div class="news-item">
+                <div class="news-meta">
+                    <span class="entity-tag sea-tag">政策法规</span>
+                    <span class="date-tag">12小时前</span>
+                </div>
+                <h4 class="news-title"><a href="https://www.zaobao.com.sg/en/news/singapore/singapore-residents-may-use-medisave-diagnostic-scans-malaysia-early-mid-next-year" target="_blank">新加坡居民或自明年年中起可用健保储蓄账户支付马来西亚诊断扫描费用</a></h4>
+                <div class="news-summary">新加坡居民将可使用Medisave在马来西亚进行诊断扫描，预计最早于明年年中实施，有助于降低跨境医疗成本。</div>
+                <div class="news-meta"><span class="date-tag">政策法规</span><span class="date-tag">Singapore residents may use Medisave for diagnostic scans in Malaysia from as early as mid-next year</span></div>
             </div>
         </div>
     </div>
     </div>
+
+    <!-- 二代新增：表格视图 -->
+
+    <div id="table-view" class="tab-content" style="display:none;">
+
+    <div class="dashboard-section">
+        <h2 class="section-title">📋 新闻详情表（今日 8 条）</h2>
+        <div class="table-wrapper">
+            <table class="news-table">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>事件类型</th>
+                        <th>集团</th>
+                        <th>事件要点</th>
+                        <th>分析判断</th>
+                        <th>来源</th>
+                        <th>链接</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td>2026-12-04 09:42</td>
+                <td>人事变动</td>
+                <td>行业动态</td>
+                <td>汤姆森医疗任命Cassandra Loh为新加坡业务首席执行官（汤姆森医疗任命Cassandra Loh担任其新加坡业务首席执行官。此举旨在加强其在新加坡的领导力与运营管理。）</td>
+                <td>Thomson Medical任命新CEO</td>
+                <td>healthcareasiamagazine.com</td>
+                <td><a href="https://healthcareasiamagazine.com/healthcare/news/thomson-medical-names-cassandra-loh-ceo-its-singapore-operations" target="_blank">Thomson Medical names Cassandra Loh as CEO of its </a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 06:18</td>
+                <td>资本运作</td>
+                <td>行业动态</td>
+                <td>医院获得12亿新元可持续贷款（某医院获得12亿新元可持续发展贷款，用于支持其绿色医疗基础设施升级与低碳运营转型。）</td>
+                <td>医院获得可持续贷款属融资行为</td>
+                <td>bangkokpost.com</td>
+                <td><a href="https://www.bangkokpost.com/business/general/3366090/hospital-gets-b12bn-sustainable-loan" target="_blank">Hospital gets B1.2bn sustainable loan</a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 06:18</td>
+                <td>扩张/新设</td>
+                <td>行业动态</td>
+                <td>格林县综合医院My Pharmacy药房向公众开放（格林县综合医院开设My Pharmacy药房并面向公众开放，提升本地患者用药可及性。）</td>
+                <td>医院新开药房属机构业务扩张</td>
+                <td>yahoo.com</td>
+                <td><a href="https://www.yahoo.com/news/videos/pharmacy-greene-county-general-hospital-221306647.html" target="_blank">My Pharmacy at Greene County General Hospital open</a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 04:18</td>
+                <td>合作/合资</td>
+                <td>行业动态</td>
+                <td>沃伦综合医院与伊利妇产科协会合作（沃伦综合医院与伊利妇产科协会建立合作关系，旨在提升当地妇产科医疗服务能力。）</td>
+                <td>医院与妇产科协会建立合作伙伴关系</td>
+                <td>yahoo.com</td>
+                <td><a href="https://www.yahoo.com/news/articles/warren-general-hospital-partners-ob-195136712.html" target="_blank">Warren General Hospital partners with OB/GYN Assoc</a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 02:18</td>
+                <td>政策法规</td>
+                <td>Fortis Healthcare</td>
+                <td>Fortis Healthcare向NCLT申请驳回Shivinder Singh破产申请（Fortis Healthcare向印度国家公司法法庭（NCLT）提出申请，要求驳回Shivinder Singh的破产申请。此举可能影响其债务重组进程及公司治理稳定性。）</td>
+                <td>Fortis向NCLT申请驳回破产请求，属司法监管动态</td>
+                <td>legal.economictimes.indiatimes.com</td>
+                <td><a href="https://legal.economictimes.indiatimes.com/news/litigation/fortis-healthcare-moves-nclt-seeking-rejection-of-shivinder-singhs-insolvency-plea/136425808" target="_blank">Fortis Healthcare moves NCLT seeking rejection of </a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 02:18</td>
+                <td>资本运作</td>
+                <td>Fortis Healthcare</td>
+                <td>Fortis Healthcare 向国家公司法法庭申请驳回 Shivinder Mohan Singh 的破产申请（Fortis Healthcare 向印度国家公司法法庭（NCLT）提出反对，要求驳回 Shivinder Mohan Singh 的破产申请。此举可能影响其对 Fortis 控制权及债务重组进程。）</td>
+                <td>Fortis主动向NCLT提出反对破产申请</td>
+                <td>indiaipo.in</td>
+                <td><a href="https://www.indiaipo.in/news/detail/fortis-healthcare-moves-nclt-to-oppose-shivinder-mohan-singhs-insolvency-plea-seeks-rejection" target="_blank">Fortis Healthcare moves NCLT to oppose Shivinder M</a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 01:18</td>
+                <td>认证/荣誉</td>
+                <td>行业动态</td>
+                <td>BW商业周刊HealthNext印度峰会暨2026年度医疗大奖表彰医疗卓越成就（BW商业周刊主办HealthNext印度峰会暨2026年度医疗大奖，表彰印度医疗领域的卓越成就。此举旨在推动行业标杆建设与最佳实践传播。）</td>
+                <td>印度医疗峰会颁奖活动</td>
+                <td>bwhealthcareworld.com</td>
+                <td><a href="https://www.bwhealthcareworld.com/article/bw-businessworld-healthnext-india-summit-and-awards-2026-recognises-healthcare-excellence-636522" target="_blank">BW BusinessWorld HealthNext India Summit and Award</a></td>
+            </tr>
+            <tr>
+                <td>2026-12-04 00:18</td>
+                <td>财务业绩</td>
+                <td>Fortis Healthcare</td>
+                <td>Fortis Healthcare还是Aster DM：哪家公司将从印度医疗保健业获益更多（Fortis Healthcare作为印度主要医疗机构，其股价走势将受印度医疗保健行业发展影响。）</td>
+                <td>对比Fortis与Aster股价表现</td>
+                <td>flipit.money</td>
+                <td><a href="https://flipit.money/flips/fortis-healthcare-or-aster-dm-which-stock-will-gain-more-from-indias-healthcare" target="_blank">Fortis Healthcare or Aster DM: Which Stock Will Ga</a></td>
+            </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+
     <script>
         const statsData = {
-            today: { label: '今日动态', value: '19 条新闻' },
-            last3days: { label: '近3天动态', value: '19 条新闻' },
-            lastweek: { label: '近1周动态', value: '19 条新闻' }
+            today: { label: '今日动态', value: '8 条新闻' },
+            last3days: { label: '近3天动态', value: '18 条新闻' },
+            lastweek: { label: '近1周动态', value: '18 条新闻' }
         };
         const locationCounts = {
-            today: {"IHH集团": 3, "新加坡": 2, "马来西亚": 1, "泰国": 0, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 9, "行业动态": 4, "其他": 0},
-            last3days: {"IHH集团": 3, "新加坡": 2, "马来西亚": 1, "泰国": 0, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 9, "行业动态": 4, "其他": 0},
-            lastweek: {"IHH集团": 3, "新加坡": 2, "马来西亚": 1, "泰国": 0, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 9, "行业动态": 4, "其他": 0}
+            today: {"IHH集团": 3, "新加坡": 0, "马来西亚": 0, "泰国": 0, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 0, "行业动态": 5, "其他": 0},
+            last3days: {"IHH集团": 4, "新加坡": 0, "马来西亚": 5, "泰国": 1, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 0, "行业动态": 8, "其他": 0},
+            lastweek: {"IHH集团": 4, "新加坡": 0, "马来西亚": 5, "泰国": 1, "印尼": 0, "越南": 0, "菲律宾": 0, "印度": 0, "行业动态": 8, "其他": 0}
         };
 let currentView = 'list';
         let currentFilter = null;
@@ -1695,6 +1679,40 @@ let currentView = 'list';
             if (currentFilter) clearFilter();
         }
 
+
+        // 二代新增：表格视图切换
+        function switchView(view, btn) {
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const listView = document.querySelector('.tabs').parentElement.querySelector('.tab-content');
+            const mapView = document.getElementById('map-view');
+            const tableView = document.getElementById('table-view');
+
+            // 隐藏所有 tab-content
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                if (view !== 'table') {
+                    el.style.display = el.classList.contains('active') ? 'block' : 'none';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+
+            if (view === 'list') {
+                mapView.style.display = 'none';
+                tableView.style.display = 'none';
+                document.querySelector('.tabs').style.display = 'flex';
+                document.querySelector('[id^="tab-"].active').style.display = 'block';
+            } else if (view === 'map') {
+                mapView.style.display = 'block';
+                tableView.style.display = 'none';
+                document.querySelector('.tabs').style.display = 'flex';
+            } else if (view === 'table') {
+                mapView.style.display = 'none';
+                tableView.style.display = 'block';
+                document.querySelector('.tabs').style.display = 'none';
+            }
+        }
     </script>
 </body>
 </html>
