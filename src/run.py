@@ -1,19 +1,18 @@
 """
-主流程（二代）。每天跑一次。
+主流程。每天跑一次。
 
     抓取 -> 筛选 -> 富化
       -> 合并进 data/articles.json（7天滚动窗口）
       -> 写飞书（全量底稿，append-only）
-      -> 生成每日要点总结 data/daily_summary.json
-      -> 生成热度看板 data/heat_map.json
-      -> 生成 site/index.html（含要点总结 + 热度 + 表格视图）
+      -> 生成 site/index.html（7天视图）
       -> 审计落盘 data/audit/YYYY-MM-DD.jsonl
     任一硬失败 -> 发飞书告警 + 非零退出（Actions 红叉）
 
-二代新增：
-  1. summarize.generate() — 每日要点总结（按国家/集团）
-  2. heat.generate() — 每家集团当日搜索热度
-  3. site.py 扩展 — 新增表格视图、要点总结卡片、热度看板
+设计原则（贯穿整个项目）：失败要响亮。
+  旧系统每一步都 except: pass，跑挂了还报绿灯，产出英文页面没人发现。
+  新系统反过来：任何一步出问题就停、就告警、就红叉。
+  data/articles.json 和 data/audit/ 由 workflow commit 回仓
+  —— runner 无状态，不 commit 回来，明天就没有 7 天历史。
 """
 
 import json
@@ -29,8 +28,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 import llm                                         # noqa: E402
 from pipeline import collect                       # noqa: E402
 from sinks import feishu, site                     # noqa: E402
-import summarize                                   # noqa: E402
-import heat                                        # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 UTC = timezone.utc
@@ -51,15 +48,6 @@ def load_store(path: Path) -> list:
     except Exception as e:
         log(f"⚠️ 读取 {path.name} 失败（当空处理）: {e}")
         return []
-
-
-def load_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
 
 
 def merge_window(old: list, new: list, max_days: int, now: datetime) -> tuple:
@@ -87,7 +75,7 @@ def merge_window(old: list, new: list, max_days: int, now: datetime) -> tuple:
             continue
         if u not in by_url:
             added += 1
-        by_url[u] = it   # 新数据覆盖旧
+        by_url[u] = it   # 新数据覆盖旧（published_at 可能更准）
 
     merged, expired = [], 0
     for it in by_url.values():
@@ -109,12 +97,21 @@ def merge_window(old: list, new: list, max_days: int, now: datetime) -> tuple:
 def main():
     t0 = datetime.now(UTC)
     log("=" * 60)
-    log(f"海外医疗集团动态分析看板 · {t0.astimezone(CN).strftime('%Y-%m-%d %H:%M')} (北京)")
+    log(f"海外医疗动态监测 · {t0.astimezone(CN).strftime('%Y-%m-%d %H:%M')} (北京)")
     log("=" * 60)
 
     S = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     F = yaml.safe_load((ROOT / "config" / "filters.yaml").read_text(encoding="utf-8"))
     max_days = F.get("retention", {}).get("max_days", 7)
+
+    # ---- 0. 真实搜索热度（Actions 中必需；本地无密钥时保留现有演示数据） ----
+    if os.environ.get("HEAT_REQUIRED") == "1" or os.environ.get("SERPAPI_API_KEY"):
+        import search_heat
+        log("真实热度：开始采集 Google Trends（SerpApi）")
+        heat_result = search_heat.collect()
+        log(f"真实热度：{heat_result['date']}，{len(heat_result['items'])} 家机构")
+    else:
+        log("真实热度：未配置 SERPAPI_API_KEY，本次保留现有热度文件")
 
     # ---- 1. 抓取 + 筛选 + 富化 ----
     llm.reset_usage()
@@ -150,6 +147,7 @@ def main():
     log(f"审计: {len(audit)} 条记录（入库 {kept} / 过滤 {len(audit) - kept}）→ {audit_path.name}")
 
     # ---- 4. 写飞书（全量底稿，只写今天入库的新条目）----
+    # 飞书写入失败不应阻断网页生成
     fb_err = None
     if os.environ.get("FEISHU_APP_ID") and os.environ.get("FEISHU_APP_SECRET"):
         try:
@@ -163,45 +161,18 @@ def main():
     else:
         log("飞书: 未配置密钥，跳过写入（仅生成网页）")
 
-    # ---- 5. 每日要点总结（二代新增）----
-    summary_path = ROOT / "data" / "daily_summary.json"
-    try:
-        summary_data = summarize.generate(merged, S, model="qwen-plus")
-        summarize.write(summary_data, summary_path)
-        log(f"要点总结: {len(summary_data.get('boards', {}))} 个板块 → {summary_path.name}")
-        summary_usage = dict(llm.USAGE)
-        log(f"  要点总结成本: {summary_usage['calls'] - usage['calls']} 次调用, "
-            f"{summary_usage['prompt_tokens'] + summary_usage['completion_tokens'] - usage['prompt_tokens'] - usage['completion_tokens']} tokens")
-        usage = summary_usage
-    except Exception as e:
-        log(f"⚠️ 要点总结生成失败: {e}")
-        summary_data = load_json(summary_path)
-
-    # ---- 6. 热度看板（二代新增）----
-    heat_path = ROOT / "data" / "heat_map.json"
-    try:
-        heat_data = heat.generate(merged, S, model="qwen-plus")
-        heat.write(heat_data, heat_path)
-        log(f"热度看板: {sum(1 for e in heat_data['entities'] if e['news_count'] > 0)} 家机构有动态 → {heat_path.name}")
-        heat_usage = dict(llm.USAGE)
-        log(f"  热度看板成本: {heat_usage['calls'] - usage['calls']} 次调用, "
-            f"{heat_usage['prompt_tokens'] + heat_usage['completion_tokens'] - usage['prompt_tokens'] - usage['completion_tokens']} tokens")
-    except Exception as e:
-        log(f"⚠️ 热度看板生成失败: {e}")
-        heat_data = load_json(heat_path)
-
-    # ---- 7. 生成网页（7天窗口全量 + 要点 + 热度 + 表格）----
+    # ---- 5. 生成网页（7天窗口全量）----
     site_path = ROOT / "site" / "index.html"
-    n = site.write(merged, S, site_path,
-                   summary_data=summary_data, heat_data=heat_data)
-    log(f"网页: {site_path.relative_to(ROOT)} ({n:,} 字节, {len(merged)} 条)")
+    n = site.write(merged, S, site_path)
+    site.write(merged, S, ROOT / "index.html")
+    log(f"网页: {site_path.relative_to(ROOT)} + index.html ({n:,} 字节, {len(merged)} 条)")
 
-    # ---- 8. 统计 → Step Summary ----
+    # ---- 6. 统计 → Step Summary ----
     if gs := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(gs, "a", encoding="utf-8") as f:
             f.write("## 每日运行\n\n```\n" + "\n".join(SUMMARY) + "\n```\n")
 
-    # 飞书写入报错视为硬失败
+    # 飞书写入报错视为硬失败（数据没进底稿）
     if fb_err:
         raise RuntimeError(f"飞书写入有 {len(fb_err)} 条失败")
 
@@ -215,11 +186,12 @@ if __name__ == "__main__":
         tb = traceback.format_exc()
         log(f"\n❌ 流水线失败: {e}")
         print(tb, flush=True)
+        # 发告警（尽力而为，失败不掩盖原始错误）
         try:
             from sinks import feishu
             when = datetime.now(CN).strftime("%m-%d %H:%M")
             feishu.send_alert(
-                f"🔴 海外医疗集团动态分析看板流水线失败\n\n"
+                f"🔴 海外医疗监测流水线失败\n\n"
                 f"时间: {when}\n"
                 f"错误: {e}\n\n"
                 f"详情见 GitHub Actions 运行日志。"
