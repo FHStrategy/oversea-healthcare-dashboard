@@ -1,16 +1,12 @@
-"""
-网页 sink（二代 v2）。
+"""二代网页 sink：每日要点、搜索热度与结构化事件表。
 
-改动：
-  1. 删除排行榜，热度看板替代（移到数据概览区）
-  2. 表格拆列：事件标题 + 事件摘要（原"事件要点"一列太挤）
-  3. 分析判断改为战略分析（LLM 生成，针对集团战略和未来发展）
-  4. 来源列用中文媒体名（域名→中文名映射）
+沿用一代的 articles.json 与 sources.yaml，不增加新的新闻抓取依赖。
+搜索热度从 data/search-heat.json 读取；其中的演示标记会原样展示在页面上。
 """
 
-import html
-import json as _j
-from collections import Counter, defaultdict
+import json
+import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
@@ -18,15 +14,35 @@ from urllib.parse import urlparse
 
 UTC = timezone.utc
 CST = timezone(timedelta(hours=8))
-TPL_DIR = Path(__file__).resolve().parent.parent.parent / "templates"
+ROOT = Path(__file__).resolve().parent.parent.parent
+TPL_DIR = ROOT / "templates"
+TABS = [("today", "今日", 1), ("last3days", "近3天", 3), ("lastweek", "近7天", 7)]
+COUNTRY_CODES = {
+    "新加坡": "SG", "马来西亚": "MY", "泰国": "TH", "印尼": "ID",
+    "越南": "VN", "菲律宾": "PH", "印度": "IN", "土耳其": "TR",
+    "跨市场": "GL", "其他": "OT",
+}
 
-TABS = [("today", "📅 今天", 1), ("last3days", "📆 近3天", 3), ("lastweek", "📋 近1周", 7)]
 
-# ---------------------------------------------------------------------------
+def _entity_of(item: Dict[str, Any], emap: Dict[str, Any]) -> str:
+    """沿用一代的严格实体匹配，避免把仅由查询召回的行业新闻误归集团。"""
+    candidate = item.get("matched_entity") or ""
+    return candidate if candidate in emap else ""
+
+
+def _split_summary(item: Dict[str, Any]) -> tuple[str, str]:
+    """将中文摘要拆成事件补充与分析判断，避免表格两列完全重复。"""
+    summary = (item.get("summary_zh") or "").strip()
+    parts = [p.strip() for p in re.findall(r"[^。！？]+[。！？]?", summary) if p.strip()]
+    detail = parts[0] if parts else ""
+    analysis = "".join(parts[1:]).strip() if len(parts) > 1 else ""
+    if not analysis:
+        analysis = (item.get("_model_reason") or "建议结合原文与后续公告持续复核。").strip()
+    return detail, analysis
+
+
 # 域名 → 中文媒体名映射
-# ---------------------------------------------------------------------------
 DOMAIN_CN_MAP = {
-    # 新闻媒体
     "channelnewsasia.com": "亚洲新闻台",
     "straitstimes.com": "海峡时报",
     "bangkokpost.com": "曼谷邮报",
@@ -48,29 +64,20 @@ DOMAIN_CN_MAP = {
     "livemint.com": "Mint（印度）",
     "ndtv.com": "NDTV",
     "timesofindia.indiatimes.com": "印度时报",
-    # 医疗行业媒体
     "healthcareasia.asia": "亚洲医疗",
     "healthcareasiamagazine.com": "亚洲医疗杂志",
-    "sbr.com.sg": "新加坡商业评论",
-    "etnownews.com": "ETN世界新闻",
-    "indiaipo.in": "印度IPO网",
-    "bwhealthcareworld.com": "BW医疗世界",
-    "flipit.money": "FlipIt财经",
-    "yahoo.com": "雅虎新闻",
-    "news.yahoo.com": "雅虎新闻",
     "hospitalmanagement.net": "医院管理网",
     "healthcareglobal.com": "全球医疗",
     "medicaltourismassociation.com": "医疗旅游协会",
-    # 财经媒体
     "reuters.com": "路透社",
     "bloomberg.com": "彭博社",
     "finance.yahoo.com": "雅虎财经",
     "news.yahoo.com": "雅虎新闻",
+    "yahoo.com": "雅虎新闻",
     "msn.com": "MSN",
     "news.google.com": "谷歌新闻",
     "investing.com": "英为财情",
     "marketscreener.com": "市场观察",
-    # 综合
     "abc.net.au": "澳洲广播公司",
     "bbc.com": "BBC",
     "scmp.com": "南华早报",
@@ -81,564 +88,253 @@ DOMAIN_CN_MAP = {
     "cnbctv18.com": "CNBC TV18",
     "healthcareradius.in": "医疗半径（印度）",
     "expresshealthcare.in": "快递医疗（印度）",
+    "sbr.com.sg": "新加坡商业评论",
+    "etnownews.com": "ETN世界新闻",
+    "indiaipo.in": "印度IPO网",
+    "bwhealthcareworld.com": "BW医疗世界",
+    "flipit.money": "FlipIt财经",
 }
 
 
-def _domain_to_cn(url: str) -> str:
-    """把 URL 的域名转成中文媒体名。"""
-    try:
-        d = urlparse(url).netloc.lower().replace("www.", "")
-        # 先精确匹配
-        if d in DOMAIN_CN_MAP:
-            return DOMAIN_CN_MAP[d]
-        # 再后缀匹配（子域名）
-        for domain, cn in DOMAIN_CN_MAP.items():
-            if d.endswith("." + domain):
-                return cn
-        # 没匹配上的，取主域名返回
-        return d
-    except Exception:
-        return ""
+def _source_of(url: str) -> str:
+    domain = urlparse(url or "").netloc.lower()
+    domain = domain[4:] if domain.startswith("www.") else domain
+    if not domain:
+        return "来源未标注"
+    # 精确匹配
+    if domain in DOMAIN_CN_MAP:
+        return DOMAIN_CN_MAP[domain]
+    # 后缀匹配（子域名）
+    for d, cn in DOMAIN_CN_MAP.items():
+        if domain.endswith("." + d):
+            return cn
+    return domain
 
 
-def _e(s: Any) -> str:
-    return html.escape(str(s or ""), quote=True)
-
-
-def _rel(dt: datetime, now: datetime) -> str:
-    d = now - dt
-    sec = d.total_seconds()
-    if sec < 60:
-        return "刚刚"
-    if sec < 3600:
-        return f"{int(sec // 60)}分钟前"
-    if sec < 86400:
-        return f"{int(sec // 3600)}小时前"
-    days = int(sec // 86400)
-    if days == 1:
-        return "昨天"
-    if days < 7:
-        return f"{days}天前"
-    if days < 30:
-        return f"{days // 7}周前"
-    return dt.strftime("%Y-%m-%d")
-
-
-def _board_of(item: Dict[str, Any], emap: Dict[str, Any], default: str) -> str:
-    e = emap.get(item.get("matched_entity") or "")
-    if e:
-        return "IHH集团" if e.get("group") == "IHH Healthcare" else e.get("country", default)
-    return item.get("board") or item.get("_query_owner") or default
-
-
-def _news_item(it: Dict[str, Any], now: datetime) -> str:
-    dt = datetime.fromisoformat(it["published_at"])
-    tag = it.get("matched_entity") or it.get("event_type") or "行业动态"
-    sea_cls = "" if it.get("matched_entity") else " sea-tag"
-    review = ' <span class="date-tag">🔍待复核</span>' if it.get("needs_review") else ""
-    return f"""
-            <div class="news-item">
-                <div class="news-meta">
-                    <span class="entity-tag{sea_cls}">{_e(tag)}</span>
-                    <span class="date-tag">{_e(_rel(dt, now))}</span>{review}
-                </div>
-                <h4 class="news-title"><a href="{_e(it.get('url'))}" target="_blank">{_e(it.get('title_zh') or it.get('title'))}</a></h4>
-                <div class="news-summary">{_e(it.get('summary_zh'))}</div>
-                <div class="news-meta"><span class="date-tag">{_e(it.get('event_type'))}</span><span class="date-tag">{_e((it.get('title') or '')[:110])}</span></div>
-            </div>"""
-
-
-def _groups(items: List[Dict], boards: List[Dict], emap: Dict, now: datetime) -> str:
-    by_board = defaultdict(list)
-    for it in items:
-        by_board[_board_of(it, emap, "其他")].append(it)
-
-    parts = []
-    for b in boards:
-        rows = by_board.get(b["name"], [])
-        if not rows:
-            continue
-        by_ent = defaultdict(list)
-        for it in rows:
-            by_ent[it.get("matched_entity") or "__sea__"].append(it)
-
-        secs = []
-        for ent, its in sorted(by_ent.items(), key=lambda x: (x[0] == "__sea__", -len(x[1]))):
-            is_sea = ent == "__sea__"
-            head = "🌏 行业/卫生动态" if is_sea else f"📍 {_e(ent)}"
-            secs.append(f"""
-        <div class="entity-section{' sea-health-section' if is_sea else ''}">
-            <div class="entity-header">
-                <h3>{head} ({len(its)} 条)</h3>
-            </div>
-{''.join(_news_item(i, now) for i in its)}
-        </div>""")
-
-        parts.append(f"""
-    <div class="group-section">
-        <div class="group-header">
-            <h2>{b['flag']} {_e(b['name'])}</h2>
-            <span class="count">{len(rows)} 条动态</span>
-        </div>
-{''.join(secs)}
-    </div>""")
-
-    return "".join(parts) or """
-    <div class="empty-state"><div class="icon">📭</div><div>该时间段暂无动态</div></div>"""
-
-
-# ---------------------------------------------------------------------------
-# 板块 1：每日要点总结
-# ---------------------------------------------------------------------------
-
-def _summary_section(summary_data: Dict[str, Any]) -> str:
-    if not summary_data or not summary_data.get("boards"):
-        return ""
-
-    boards = summary_data["boards"]
-    date = summary_data.get("date", "")
-
-    cards = []
-    for board_name, text in boards.items():
-        cards.append(f"""
-            <div class="summary-card">
-                <div class="summary-card-title">{_e(board_name)}</div>
-                <div class="summary-card-text">{_e(text)}</div>
-            </div>""")
-
-    return f"""
-    <div class="dashboard-section">
-        <h2 class="section-title">📝 每日要点总结（{_e(date)}）</h2>
-        <div class="summary-grid">{''.join(cards)}
-        </div>
-    </div>"""
-
-
-# ---------------------------------------------------------------------------
-# 板块 2：热度看板（替代原排行榜）
-# ---------------------------------------------------------------------------
-
-def _heat_section(heat_data: Dict[str, Any]) -> str:
-    if not heat_data or not heat_data.get("entities"):
-        return ""
-
-    entities = heat_data["entities"]
-    date = heat_data.get("date", "")
-
-    active = [e for e in entities if e["news_count"] > 0]
-    if not active:
-        return f"""
-    <div class="dashboard-section">
-        <h2 class="section-title">🔥 今日搜索热度（{_e(date)}）</h2>
-        <div class="empty-state"><div class="icon">📭</div><div>今日暂无机构动态</div></div>
-    </div>"""
-
-    rows = []
-    for e in active:
-        heat = e.get("heat_level", "—")
-        note = e.get("heat_note", "")
-        name = e["name"]
-        country = e.get("country", "")
-        count = e["news_count"]
-        rows.append(f"""
-            <div class="heat-item">
-                <span class="heat-level">{heat}</span>
-                <span class="heat-entity">{_e(name)}</span>
-                <span class="heat-country">{_e(country)}</span>
-                <span class="heat-count">{count} 条</span>
-                <span class="heat-note">{_e(note)}</span>
-            </div>""")
-
-    return f"""
-    <div class="dashboard-section">
-        <h2 class="section-title">🔥 今日搜索热度（{_e(date)}）</h2>
-        <div class="heat-list">{''.join(rows)}
-        </div>
-    </div>"""
-
-
-# ---------------------------------------------------------------------------
-# 板块 3：新闻表格视图（改进版）
-# ---------------------------------------------------------------------------
-
-def _table_section(items: List[Dict[str, Any]], emap: Dict[str, Any],
-                   now: datetime, max_rows: int = 100) -> str:
-    """渲染新闻表格视图。列：日期/事件类型/集团/事件标题/事件摘要/战略分析/来源/链接"""
-    today_midnight = now.astimezone(CST).replace(hour=0, minute=0, second=0, microsecond=0)
-
-    today_items = []
-    for it in items:
-        pa = it.get("published_at")
-        if not pa:
-            continue
-        try:
-            dt = datetime.fromisoformat(pa).astimezone(CST)
-            if dt >= today_midnight:
-                today_items.append((dt, it))
-        except Exception:
-            continue
-
-    today_items.sort(key=lambda x: x[0], reverse=True)
-    today_items = today_items[:max_rows]
-
-    if not today_items:
-        return """
-    <div class="dashboard-section">
-        <h2 class="section-title">📋 新闻详情表</h2>
-        <div class="empty-state"><div class="icon">📭</div><div>今日暂无新闻</div></div>
-    </div>"""
-
-    rows_html = []
-    for dt, it in today_items:
-        date_str = dt.strftime("%Y-%m-%d %H:%M")
-        evt_type = it.get("event_type", "")
-        entity = it.get("matched_entity") or "行业动态"
-        # 事件标题 = 中文标题（独立一列，简洁）
-        event_title = it.get("title_zh") or it.get("title", "")
-        # 事件摘要 = 中文摘要（独立一列）
-        event_summary = it.get("summary_zh", "")
-        # 战略分析 = LLM 生成的战略判断（新字段 strategic_analysis）
-        analysis = it.get("strategic_analysis", "")
-        # 来源 = 中文媒体名
-        source_cn = _domain_to_cn(it.get("url", ""))
-        url = it.get("url", "")
-        link_text = "查看原文"
-        rows_html.append(f"""
-            <tr>
-                <td>{_e(date_str)}</td>
-                <td>{_e(evt_type)}</td>
-                <td>{_e(entity)}</td>
-                <td>{_e(event_title)}</td>
-                <td>{_e(event_summary)}</td>
-                <td>{_e(analysis)}</td>
-                <td>{_e(source_cn)}</td>
-                <td><a href="{_e(url)}" target="_blank">{link_text}</a></td>
-            </tr>""")
-
-    return f"""
-    <div class="dashboard-section">
-        <h2 class="section-title">📋 新闻详情表（今日 {len(today_items)} 条）</h2>
-        <div class="table-wrapper">
-            <table class="news-table">
-                <thead>
-                    <tr>
-                        <th>日期</th>
-                        <th>事件类型</th>
-                        <th>集团</th>
-                        <th>事件标题</th>
-                        <th>事件摘要</th>
-                        <th>战略分析</th>
-                        <th>来源</th>
-                        <th>链接</th>
-                    </tr>
-                </thead>
-                <tbody>{''.join(rows_html)}
-                </tbody>
-            </table>
-        </div>
-    </div>"""
-
-
-# ---------------------------------------------------------------------------
-# 主渲染函数
-# ---------------------------------------------------------------------------
-
-def render(items: List[Dict[str, Any]], sources: Dict[str, Any],
-           now: datetime = None,
-           summary_data: Dict[str, Any] = None,
-           heat_data: Dict[str, Any] = None) -> str:
-    now = now or datetime.now(UTC)
-    boards = sources["boards"]
+def _normalize(items: List[Dict[str, Any]], sources: Dict[str, Any]) -> List[Dict[str, Any]]:
     emap = {e["name"]: e for e in sources["entities"]}
-    items = [i for i in items if i.get("published_at")]
+    rows = []
+    for index, item in enumerate(items):
+        if not item.get("published_at"):
+            continue
+        entity_name = _entity_of(item, emap)
+        entity = emap.get(entity_name, {})
+        group = entity.get("group") or entity_name or "行业动态"
+        country = entity.get("country") or "跨市场"
+        detail, analysis = _split_summary(item)
+        dt = datetime.fromisoformat(item["published_at"]).astimezone(CST)
+        rows.append({
+            "id": f"event-{index + 1}",
+            "title": item.get("title_zh") or item.get("title") or "未命名事件",
+            "originalTitle": item.get("title") or "",
+            "detail": detail,
+            "analysis": analysis,
+            "url": item.get("url") or "",
+            "source": _source_of(item.get("url") or ""),
+            "publishedAt": item["published_at"],
+            "timestamp": int(dt.timestamp()),
+            "date": dt.strftime("%Y-%m-%d"),
+            "dateShort": dt.strftime("%m-%d"),
+            "time": dt.strftime("%H:%M"),
+            "eventType": item.get("event_type") or "行业新闻",
+            "entity": entity_name or "行业动态",
+            "group": group,
+            "country": country,
+            "countryCode": COUNTRY_CODES.get(country, "OT"),
+            "needsReview": bool(item.get("needs_review")),
+        })
+    rows.sort(key=lambda row: row["publishedAt"], reverse=True)
+    return rows
 
+
+def _heat_payload(sources: Dict[str, Any]) -> Dict[str, Any]:
+    path = ROOT / "data" / "search-heat.json"
+    if not path.exists():
+        return {"date": None, "isDemo": True, "status": "unconfigured", "source": "尚未接入搜索指数", "items": []}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    emap = {e["name"]: e for e in sources["entities"]}
+    values = {x["entity"]: x for x in raw.get("items", [])}
+    rows = []
+    for entity in sources["entities"]:
+        value = values.get(entity["name"], {})
+        rows.append({
+            "entity": entity["name"],
+            "group": entity.get("group") or entity["name"],
+            "country": entity["country"],
+            "countryCode": COUNTRY_CODES.get(entity["country"], "OT"),
+            "value": value.get("value"),
+            "delta": value.get("delta"),
+            "trend": value.get("trend") or [],
+            "status": value.get("status") or "unknown",
+            "query": value.get("query") or "",
+            "rawValue": value.get("raw_value"),
+        })
+    rows.sort(key=lambda row: (row["value"] is not None, row["value"] or -1), reverse=True)
+    return {
+        "date": raw.get("date"),
+        "isDemo": bool(raw.get("is_demo", True)),
+        "status": raw.get("status") or ("demo" if raw.get("is_demo", True) else "unknown"),
+        "source": raw.get("source") or "来源未标注",
+        "fetchedAt": raw.get("fetched_at"),
+        "geoLabel": raw.get("geo_label") or "未标注",
+        "dateRange": raw.get("date_range") or "未标注",
+        "anchorEntity": raw.get("anchor_entity") or "",
+        "calibration": raw.get("calibration") or "",
+        "items": rows,
+    }
+
+
+def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime = None) -> str:
+    now = now or datetime.now(UTC)
+    articles = _normalize(items, sources)
     cst_now = now.astimezone(CST)
-    today_midnight = cst_now.replace(hour=0, minute=0, second=0, microsecond=0)
-    cutoffs = {k: today_midnight - timedelta(days=d - 1) for k, _, d in TABS}
-    buckets = {k: [i for i in items
-                   if datetime.fromisoformat(i["published_at"]).astimezone(CST) >= cutoffs[k]]
-               for k, _, _ in TABS}
-    for v in buckets.values():
-        v.sort(key=lambda i: i["published_at"], reverse=True)
-
-    labels = {"today": "今日动态", "last3days": "近3天动态", "lastweek": "近1周动态"}
-
-    loc_counts = {}
-    for k in buckets:
-        c = defaultdict(int)
-        for it in buckets[k]:
-            c[_board_of(it, emap, "其他")] += 1
-        loc_counts[k] = {b["name"]: c.get(b["name"], 0) for b in boards}
-
+    today = cst_now.strftime("%Y-%m-%d")
+    midnight = cst_now.replace(hour=0, minute=0, second=0, microsecond=0)
+    counts = {
+        key: sum(datetime.fromisoformat(a["publishedAt"]).astimezone(CST) >= midnight - timedelta(days=days - 1) for a in articles)
+        for key, _, days in TABS
+    }
+    groups = sorted({e.get("group") or e["name"] for e in sources["entities"]})
+    countries = list(dict.fromkeys(e["country"] for e in sources["entities"]))
+    heat = _heat_payload(sources)
+    payload = {
+        "generatedAt": cst_now.isoformat(),
+        "generatedLabel": cst_now.strftime("%Y年%m月%d日 %H:%M"),
+        "today": today,
+        "todayLabel": cst_now.strftime("%m月%d日"),
+        "cutoffs": {key: (midnight - timedelta(days=days - 1)).isoformat() for key, _, days in TABS},
+        "counts": counts,
+        "articles": articles,
+        "groups": groups,
+        "countries": countries + ["跨市场"],
+        "entities": [{"name": e["name"], "group": e.get("group") or e["name"], "country": e["country"]} for e in sources["entities"]],
+        "stats": {"institutions": len(sources["entities"]), "groups": len(groups)},
+        "heat": heat,
+    }
+    data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     css = (TPL_DIR / "style.css").read_text(encoding="utf-8")
     js = (TPL_DIR / "app.js").read_text(encoding="utf-8")
-
-    stats_js = ",\n            ".join(
-        f"{k}: {{ label: '{labels[k]}', value: '{len(buckets[k])} 条新闻' }}" for k in buckets)
-    loc_js = ",\n            ".join(f"{k}: {_j.dumps(v, ensure_ascii=False)}" for k, v in loc_counts.items())
-
-    tab_btns = "".join(f"""
-        <button class="tab-btn{' active' if i == 0 else ''}" onclick="showTab('{k}', this)">
-            {lbl} <span class="count">{len(buckets[k])}</span>
-        </button>""" for i, (k, lbl, _) in enumerate(TABS))
-
-    map_tabs = "".join(f"""
-            <button class="map-tab{' active' if i == 0 else ''}" onclick="selectMapTime('{k}', this)">
-                {lbl} <span class="count">{len(buckets[k])}</span>
-            </button>""" for i, (k, lbl, _) in enumerate(TABS))
-
-    cards = "".join(f"""
-            <div class="region-card {'has-news' if loc_counts['today'][b['name']] else 'no-news'}" data-location="{_e(b['name'])}" onclick="filterByLocation('{_e(b['name'])}')">
-                <div class="region-flag">{b['flag']}</div>
-                <div class="region-name">{_e(b['name'])}</div>
-                <div class="region-count"><span class="count-num">{loc_counts['today'][b['name']]}</span> 条动态</div>
-            </div>""" for b in boards)
-
-    contents = "".join(f"""
-    <div id="tab-{k}" class="tab-content{' active' if i == 0 else ''}">
-{_groups(buckets[k], boards, emap, now)}
-    </div>""" for i, (k, _, _) in enumerate(TABS))
-
-    # 新增板块
-    summary_html = _summary_section(summary_data)
-    heat_html = _heat_section(heat_data)
-    table_html = _table_section(items, emap, now)
-
-    # 视图切换：列表 / 地图 / 表格
-    view_toggle = """
-    <div class="view-toggle">
-        <button class="view-btn active" onclick="switchView('list', this)">📋 列表视图</button>
-        <button class="view-btn" onclick="switchView('map', this)">🗺️ 地图视图</button>
-        <button class="view-btn" onclick="switchView('table', this)">📊 表格视图</button>
-    </div>"""
-
-    # 表格视图内容（独立 div）
-    table_view = f"""
-    <div id="table-view" class="tab-content" style="display:none;">
-{table_html}
-    </div>"""
+    top_types = Counter(a["eventType"] for a in articles if a["date"] == today)
+    focus = " · ".join(f"{name} {count}" for name, count in top_types.most_common(3)) or "今日暂无新增事件"
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海外医疗集团动态分析看板</title>
-    <style>
-{css}
-        /* 二代新增样式 */
-        .dashboard-section {{
-            background: rgba(255,255,255,0.95);
-            padding: 22px 28px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            border-left: 5px solid #003B83;
-        }}
-        .section-title {{
-            color: #003B83;
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }}
-        /* 要点总结卡片 */
-        .summary-grid {{
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }}
-        .summary-card {{
-            background: #f0f7ff;
-            border-radius: 10px;
-            padding: 16px;
-            border: 1px solid #d0e3ff;
-        }}
-        .summary-card-title {{
-            color: #003B83;
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }}
-        .summary-card-text {{
-            color: #333;
-            font-size: 14px;
-            line-height: 1.6;
-        }}
-        /* 热度看板 */
-        .heat-list {{
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }}
-        .heat-item {{
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            background: #f0f7ff;
-            border-radius: 8px;
-            border: 1px solid #d0e3ff;
-        }}
-        .heat-level {{
-            font-size: 18px;
-            min-width: 60px;
-        }}
-        .heat-entity {{
-            color: #003B83;
-            font-weight: 600;
-            font-size: 14px;
-            min-width: 180px;
-        }}
-        .heat-country {{
-            color: #666;
-            font-size: 13px;
-            min-width: 80px;
-        }}
-        .heat-count {{
-            color: #0052B8;
-            font-size: 13px;
-            font-weight: 600;
-            min-width: 50px;
-        }}
-        .heat-note {{
-            color: #555;
-            font-size: 13px;
-        }}
-        /* 新闻表格 */
-        .table-wrapper {{
-            overflow-x: auto;
-        }}
-        .news-table {{
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }}
-        .news-table th {{
-            background: #003B83;
-            color: white;
-            padding: 10px 12px;
-            text-align: left;
-            position: sticky;
-            top: 0;
-            white-space: nowrap;
-        }}
-        .news-table td {{
-            padding: 8px 12px;
-            border-bottom: 1px solid #e3f2fd;
-            vertical-align: top;
-            max-width: 250px;
-        }}
-        .news-table tr:nth-child(even) {{
-            background: #f8fbff;
-        }}
-        .news-table tr:hover {{
-            background: #e3f2fd;
-        }}
-        .news-table a {{
-            color: #0052B8;
-            text-decoration: none;
-        }}
-        .news-table a:hover {{
-            text-decoration: underline;
-        }}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12141f">
+  <meta name="description" content="海外医疗集团每日要点、机构搜索热度与新闻事件监测。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312141f'/%3E%3Cpath d='M28 12h8v16h16v8H36v16h-8V36H12v-8h16z' fill='%2327b3a2'/%3E%3C/svg%3E">
+  <title>海外医疗集团动态监测 · 二代</title>
+  <style>{css}</style>
 </head>
 <body>
-    <h1>🏥 海外医疗集团动态分析看板</h1>
-    <div class="summary">
-        <div class="summary-title">📊 数据概览</div>
-        <div class="summary-stats">
-            <div class="stat-item">
-                <span class="stat-label">更新时间</span>
-                <span class="stat-value">{now.astimezone(CST).strftime('%Y年%m月%d日 %H:%M')}</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">监测范围</span>
-                <span class="stat-value">{len(sources['entities'])} 家机构</span>
-            </div>
-            <div class="stat-item" id="stat-active">
-                <span class="stat-label" id="stat-label">今日动态</span>
-                <span class="stat-value" id="stat-value">{len(buckets['today'])} 条新闻</span>
-            </div>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="返回页面顶部">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span><strong>海外医疗集团动态监测</strong><small>OVERSEA HEALTHCARE INTELLIGENCE</small></span>
+      </a>
+      <div class="live-state"><span class="live-dot" aria-hidden="true"></span>每日监测<span class="version">二代</span></div>
+    </div>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#daily">每日要点</a><a href="#heat">搜索热度</a><a href="#events">新闻事件</a>
+    </nav>
+  </header>
+
+  <div class="focus-ticker" aria-label="今日事件类型概览">
+    <span class="ticker-label">今日焦点</span>
+    <div class="ticker-window"><div class="ticker-track"><span>{focus}</span><span aria-hidden="true">{focus}</span></div></div>
+    <span class="ticker-date">{cst_now.strftime('%Y.%m.%d')}</span>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="overline">DAILY INTELLIGENCE / ASIA PACIFIC</p>
+        <h1 id="page-title">从新闻流，到每日决策要点。</h1>
+        <p>以国家或集团归纳当日变化，结合机构热度与结构化事件表，快速定位值得跟进的海外医疗动态。</p>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>今日事件</dt><dd id="today-total">{counts['today']}</dd></div>
+        <div><dt>监测机构</dt><dd>{len(sources['entities'])}</dd></div>
+        <div><dt>覆盖集团</dt><dd>{len(groups)}</dd></div>
+        <div><dt>近7日事件</dt><dd>{counts['lastweek']}</dd></div>
+      </dl>
+      <div class="update-line"><span>数据更新</span><strong>{cst_now.strftime('%Y年%m月%d日 %H:%M')}</strong><span>北京时间</span></div>
+    </section>
+
+    <section class="section daily-section" id="daily" aria-labelledby="daily-title">
+      <div class="section-heading">
+        <div><h2 id="daily-title">每日要点总结</h2><p>仅提炼当日新增事件；点击条目可联动查看下方新闻。</p></div>
+        <div class="segmented" role="group" aria-label="每日要点切分方式">
+          <button type="button" class="active" data-summary-mode="country" aria-pressed="true">按国家</button>
+          <button type="button" data-summary-mode="group" aria-pressed="false">按集团</button>
         </div>
-    </div>
+      </div>
+      <div class="briefing-meta"><span id="summary-date">{cst_now.strftime('%m月%d日')} · 今日</span><button type="button" id="toggle-empty" aria-pressed="false">显示无动态条目</button></div>
+      <div id="summary-grid" class="summary-grid" aria-live="polite"></div>
+    </section>
 
-    <!-- 每日要点总结 -->
-{summary_html}
+    <section class="section heat-section" id="heat" aria-labelledby="heat-title">
+      <div class="section-heading heat-heading">
+        <div><h2 id="heat-title">机构每日搜索热度</h2><p id="heat-method">相对搜索兴趣，用于观察关注变化，不代表实际搜索次数。</p></div>
+        <span id="heat-status" class="data-status"></span>
+      </div>
+      <div class="heat-note" id="heat-note"></div>
+      <div class="heat-table" role="table" aria-label="机构当日搜索热度排行">
+        <div class="heat-header" role="row"><span>排名</span><span>机构 / 所属集团</span><span>相对热度</span><span>指数</span><span>较前日</span></div>
+        <div id="heat-list"></div>
+      </div>
+      <button type="button" class="text-button heat-more" id="heat-more" aria-expanded="false">展开全部机构</button>
+    </section>
 
-    <!-- 热度看板（替代原排行榜）-->
-{heat_html}
-
-{view_toggle}
-
-    <div id="map-view" class="map-container">
-        <div class="map-title">🌏 选择国家/地区查看动态</div>
-        <div class="map-tabs">{map_tabs}
+    <section class="section events-section" id="events" aria-labelledby="events-title">
+      <div class="section-heading events-heading">
+        <div><h2 id="events-title">新闻事件表</h2><p>事件要点与分析判断分栏呈现，保留原始来源与链接。</p></div>
+        <button type="button" class="export-button" id="export-csv">导出当前结果 CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="event-controls">
+        <div class="time-tabs" role="group" aria-label="事件时间范围">
+          <button type="button" class="active" data-range="today" aria-pressed="true">今日 <span>{counts['today']}</span></button>
+          <button type="button" data-range="last3days" aria-pressed="false">近3天 <span>{counts['last3days']}</span></button>
+          <button type="button" data-range="lastweek" aria-pressed="false">近7天 <span>{counts['lastweek']}</span></button>
         </div>
-        <div class="region-grid" id="region-grid">{cards}
+        <div class="filter-grid">
+          <label class="search-field"><span class="sr-only">搜索事件</span><input id="search-input" type="search" placeholder="搜索机构、事件或来源" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+          <label><span class="sr-only">按国家筛选</span><select id="country-filter"><option value="">全部国家</option></select></label>
+          <label><span class="sr-only">按集团筛选</span><select id="group-filter"><option value="">全部集团</option></select></label>
+          <label><span class="sr-only">按事件类型筛选</span><select id="type-filter"><option value="">全部事件类型</option></select></label>
+          <button type="button" class="reset-button" id="reset-filters">重置</button>
         </div>
-    </div>
+      </div>
+      <div class="result-line"><p id="result-count" aria-live="polite"></p><div id="active-filter"></div></div>
+      <div class="event-table table-scroll" role="table" aria-label="海外医疗新闻事件">
+        <div class="event-header" role="row">
+          <span role="columnheader">日期</span><span role="columnheader">事件类型</span><span role="columnheader">集团</span><span role="columnheader">事件要点</span><span role="columnheader">分析判断</span><span role="columnheader">来源</span><span role="columnheader">链接</span>
+        </div>
+        <div id="event-list" role="rowgroup"></div>
+      </div>
+      <div id="empty-state" class="empty-state" hidden><strong>没有符合条件的事件</strong><p>尝试放宽时间范围或清除筛选条件。</p><button type="button" id="empty-reset">清除全部筛选</button></div>
+      <button type="button" class="load-more" id="load-more">加载更多事件</button>
+    </section>
+  </main>
 
-    <div id="country-filter" class="country-filter">
-        <span id="filter-name"></span>
-        <button onclick="clearFilter()">✕ 清除筛选</button>
-    </div>
-
-    <div class="tabs">{tab_btns}
-    </div>
-{contents}
-
-    <!-- 表格视图 -->
-{table_view}
-
-    <script>
-        const statsData = {{
-            {stats_js}
-        }};
-        const locationCounts = {{
-            {loc_js}
-        }};
-{js}
-
-        function switchView(view, btn) {{
-            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const mapView = document.getElementById('map-view');
-            const tableView = document.getElementById('table-view');
-
-            document.querySelectorAll('[id^="tab-"]').forEach(el => {{
-                if (view !== 'table') {{
-                    el.style.display = el.classList.contains('active') ? 'block' : 'none';
-                }} else {{
-                    el.style.display = 'none';
-                }}
-            }});
-
-            if (view === 'list') {{
-                mapView.style.display = 'none';
-                tableView.style.display = 'none';
-                document.querySelector('.tabs').style.display = 'flex';
-                document.querySelector('[id^="tab-"].active').style.display = 'block';
-            }} else if (view === 'map') {{
-                mapView.style.display = 'block';
-                tableView.style.display = 'none';
-                document.querySelector('.tabs').style.display = 'flex';
-            }} else if (view === 'table') {{
-                mapView.style.display = 'none';
-                tableView.style.display = 'block';
-                document.querySelector('.tabs').style.display = 'none';
-            }}
-        }}
-    </script>
+  <footer>
+    <p>新闻内容沿用原项目每日抓取与中文处理结果；分析判断为自动归纳，请结合原文复核。</p>
+    <p>搜索热度的数据状态已在对应模块明确标注。页面时间均为北京时间。</p>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script id="monitor-data" type="application/json">{data_js}</script>
+  <script>{js}</script>
 </body>
 </html>"""
 
 
-def write(items: List[Dict[str, Any]], sources: Dict[str, Any], out_path: Path,
-          summary_data: Dict[str, Any] = None,
-          heat_data: Dict[str, Any] = None) -> int:
+def write(items: List[Dict[str, Any]], sources: Dict[str, Any], out_path: Path) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    h = render(items, sources, summary_data=summary_data, heat_data=heat_data)
-    out_path.write_text(h, encoding="utf-8")
-    return len(h)
+    page = render(items, sources)
+    out_path.write_text(page, encoding="utf-8")
+    return len(page)
