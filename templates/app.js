@@ -68,11 +68,9 @@ let currentView = 'list';
             activeTab.style.display = 'block';
             document.querySelector('.tab-btn[onclick*="' + currentTab + '"]').classList.add('active');
             
-            // 更新统计和排行榜
+            // 更新统计
             document.getElementById('stat-label').textContent = statsData[currentTab].label;
             document.getElementById('stat-value').textContent = statsData[currentTab].value;
-            const rankingHtml = document.getElementById('ranking-' + currentTab + '-data').innerHTML;
-            document.getElementById('ranking-container').innerHTML = rankingHtml;
             
             // 显示国家筛选提示
             document.getElementById('country-filter').classList.add('active');
@@ -114,9 +112,6 @@ let currentView = 'list';
             
             document.getElementById('stat-label').textContent = statsData[tabName].label;
             document.getElementById('stat-value').textContent = statsData[tabName].value;
-            
-            const rankingHtml = document.getElementById('ranking-' + tabName + '-data').innerHTML;
-            document.getElementById('ranking-container').innerHTML = rankingHtml;
             
             if (currentFilter) clearFilter();
         }
