@@ -16,9 +16,9 @@ permissions:
 
 jobs:
   run:
-    name: 抓取 → 筛选 → 富化 → 分析 → 看板
+    name: 抓取 → 筛选 → 富化 → 网页
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +29,9 @@ jobs:
       - run: pip install requests pyyaml
 
       - name: 运行流水线
+        id: pipeline
         env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           FEISHU_APP_ID:     ${{ secrets.FEISHU_APP_ID }}
@@ -38,13 +40,13 @@ jobs:
           FEISHU_TABLE_ID:   ${{ secrets.FEISHU_TABLE_ID }}
         run: python src/run.py
 
-      # 把 7 天窗口数据 + 审计日志 + 要点总结 + 热度看板 commit 回仓
+      # 把 7 天窗口数据 + 审计日志 commit 回仓
       - name: 提交数据
         if: always()
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ site/
+          git add data/ site/ index.html
           if git diff --staged --quiet; then
             echo "无数据变更"
           else
@@ -64,7 +66,7 @@ jobs:
             done
           fi
 
-      # 更新 gh-pages 分支（带重试）
+      # 更新 gh-pages 分支（带重试，防止 Pages 构建锁导致 force push 被拒）
       - name: 部署到 gh-pages
         if: always()
         run: |
@@ -95,7 +97,7 @@ jobs:
     needs: run
     if: failure()
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -110,6 +112,7 @@ jobs:
 
       - name: 运行流水线（重试 1）
         env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           FEISHU_APP_ID:     ${{ secrets.FEISHU_APP_ID }}
@@ -123,7 +126,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ site/
+          git add data/ site/ index.html
           if git diff --staged --quiet; then
             echo "无数据变更"
           else
@@ -165,7 +168,7 @@ jobs:
     needs: retry-1
     if: failure()
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -180,6 +183,7 @@ jobs:
 
       - name: 运行流水线（重试 2）
         env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           FEISHU_APP_ID:     ${{ secrets.FEISHU_APP_ID }}
@@ -193,7 +197,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ site/
+          git add data/ site/ index.html
           if git diff --staged --quiet; then
             echo "无数据变更"
           else
