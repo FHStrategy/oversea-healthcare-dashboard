@@ -62,13 +62,13 @@ targets:
       - {name: "Samitivej Sukhumvit Hospital（Bangkok）", query: "Samitivej Sukhumvit Hospital Bangkok Thailand", title: "samitivej sukhumvit", address: "bangkok", gl: "th"}
   - entity: "Bangkok Hospital Group"
     locations:
-      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital Phetchaburi Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
+      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital 2 Soi Soonvijai Phetchaburi Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
   - entity: "MedPark Hospital"
     locations:
       - {name: "MedPark Hospital（Bangkok）", query: "MedPark Hospital Bangkok Thailand", title: "medpark", address: "bangkok", gl: "th"}
   - entity: "BDMS (Bangkok Dusit Medical Services)"
     locations:
-      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital Phetchaburi Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
+      - {name: "Bangkok International Hospital", query: "Bangkok International Hospital Huai Khwang Thailand", title: "bangkok international", address: "huai khwang", gl: "th"}
   - entity: "Thonburi Hospital"
     locations:
       - {name: "Thonburi Hospital（Bangkok）", query: "Thonburi Hospital Bangkok Thailand", title: "thonburi hospital", address: "bangkok", gl: "th"}
