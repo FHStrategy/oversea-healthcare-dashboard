@@ -3,7 +3,7 @@
   const data = JSON.parse(document.getElementById("monitor-data").textContent);
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const state = { summaryMode: "country", showEmpty: false, heatExpanded: false, range: "today", country: "", group: "", type: "", query: "", entity: "", visible: 20 };
+  const state = { summaryMode: "country", showEmpty: false, heatExpanded: false, range: "today", country: "", group: "", type: "", query: "", entity: "", visible: 20, reputationView: "ratings", reviewCountry: "", reviewEntity: "", reviewSentiment: "", reviewQuery: "", reviewNewOnly: false, reputationVisible: 12, commentVisible: 12 };
   let toastTimer;
 
   const esc = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
@@ -153,6 +153,145 @@
     showToast(`已导出 ${rows.length} 条事件`);
   }
 
+  function reviewCountryOf(review) {
+    return data.entities.find((entity) => entity.name === review.entity)?.country || "其他";
+  }
+
+  function filteredReputationItems() {
+    if (!data.reputation.configured) return [];
+    const query = state.reviewQuery.toLowerCase();
+    return data.reputation.items.filter((item) => {
+      const haystack = `${item.entity} ${item.group} ${item.country} ${item.locations.map((location) => `${location.name} ${location.title || ""} ${location.address || ""}`).join(" ")}`.toLowerCase();
+      return (!state.reviewCountry || item.country === state.reviewCountry) && (!state.reviewEntity || item.entity === state.reviewEntity) && (!query || haystack.includes(query));
+    });
+  }
+
+  function filteredReputationReviews() {
+    if (!data.reputation.configured) return [];
+    const query = state.reviewQuery.toLowerCase();
+    return data.reputation.reviews.filter((review) => {
+      const haystack = `${review.entity} ${review.location} ${review.text} ${review.textZh} ${(review.themes || []).join(" ")}`.toLowerCase();
+      return (!state.reviewCountry || reviewCountryOf(review) === state.reviewCountry)
+        && (!state.reviewEntity || review.entity === state.reviewEntity)
+        && (!state.reviewSentiment || review.sentiment === state.reviewSentiment)
+        && (!state.reviewNewOnly || review.isNew)
+        && (!query || haystack.includes(query));
+    });
+  }
+
+  function formatReviewDate(value) {
+    if (!value) return "日期未提供";
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return String(value).slice(0, 10);
+    return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(parsed);
+  }
+
+  function ratingDelta(value) {
+    if (typeof value !== "number") return '<span class="reputation-delta">—</span>';
+    const className = value > 0 ? "up" : value < 0 ? "down" : "";
+    return `<span class="reputation-delta ${className}">${value > 0 ? "+" : ""}${value.toFixed(2)}</span>`;
+  }
+
+  function renderReputation() {
+    const reputation = data.reputation;
+    const stale = reputation.configured && reputation.date && reputation.date < data.today;
+    const status = !reputation.configured ? "等待首次采集" : stale ? "真实数据 · 非当日" : reputation.status === "partial" ? "真实数据 · 部分失败" : "真实数据";
+    $("#reputation-status").textContent = status;
+    $("#reputation-status").classList.toggle("stale", Boolean(stale || reputation.status === "partial"));
+    const stats = reputation.stats || {};
+    $("#reputation-locations").textContent = stats.locations ?? "—";
+    $("#reputation-entities").textContent = stats.entities ?? "—";
+    $("#reputation-new").textContent = stats.newReviews ?? "—";
+    $("#reputation-low").textContent = stats.lowRatings ?? "—";
+    const translation = { translated: "中文翻译已生成", current: "中文翻译已是最新", unconfigured: "未配置评论翻译", disabled: "评论翻译已关闭", failed: "部分评论翻译失败" }[reputation.translationStatus] || "翻译状态未标注";
+    $("#reputation-source").textContent = reputation.configured
+      ? `数据日期：${reputation.date || "未标注"}；采集时间：${reputation.fetchedAt || "未标注"}；来源：${reputation.source}。${translation}。${reputation.baseline ? "本次为首次基线，新收录包含抓取的近期历史评论。" : ""}${reputation.errors?.length ? ` 有 ${reputation.errors.length} 项采集或处理异常，失败地点保留旧值并标记。` : ""}${stale ? " 最近任务可能未成功，请检查每日任务。" : ""}`
+      : "尚未运行患者口碑真实采集。配置 SERPAPI_API_KEY 并运行每日任务后，才会显示具体院区的真实评分与评论；当前页面没有任何演示评分。";
+
+    const ratingRows = filteredReputationItems();
+    const visibleRatings = ratingRows.slice(0, state.reputationVisible);
+    $("#reputation-list").innerHTML = visibleRatings.map((item) => {
+      const locations = item.locations.length ? item.locations.map((location) => {
+        const name = location.mapsUrl ? `<a href="${esc(location.mapsUrl)}" target="_blank" rel="noopener noreferrer">${esc(location.name)} ↗</a>` : esc(location.name);
+        const detail = location.status === "error" || location.status === "stale" ? `未更新：${esc(location.error || "采集失败")}` : `${location.rating ?? "—"} 分 · ${location.reviewCount ?? "—"} 条`;
+        return `<div class="location-line">${name}<span class="${location.status === "error" || location.status === "stale" ? "location-error" : ""}">${detail}</span></div>`;
+      }).join("") : `<small>${esc(item.note || "集团或品牌没有单一地图评分")}</small>`;
+      const countDelta = typeof item.reviewCountDelta === "number" ? `${item.reviewCountDelta > 0 ? "+" : ""}${item.reviewCountDelta}` : "—";
+      return `<article class="reputation-row" role="row">
+        <div class="reputation-cell reputation-entity" role="cell" data-label="机构 / 国家"><strong>${esc(item.entity)}</strong><small>${esc(item.country)} · ${esc(item.group)}</small></div>
+        <div class="reputation-cell reputation-locations" role="cell" data-label="监测院区">${locations}<small>${esc(item.aggregation)}</small></div>
+        <div class="reputation-cell" role="cell" data-label="当前评分"><span class="reputation-score">${typeof item.rating === "number" ? item.rating.toFixed(2) : "—"}</span>${typeof item.rating === "number" ? "<small>满分 5 分</small>" : ""}</div>
+        <div class="reputation-cell" role="cell" data-label="评论总数"><span class="reputation-count">${item.reviewCount ?? "—"}</span><small>较前次 ${countDelta}</small></div>
+        <div class="reputation-cell" role="cell" data-label="评分较前次">${item.locations.length > 1 ? '<span class="reputation-delta">按院区</span>' : ratingDelta(item.ratingDelta)}</div>
+        <div class="reputation-cell" role="cell" data-label="今日新收录"><span class="reputation-new-count">${item.newReviewCount ?? "—"}</span>${item.lowRatingNewCount ? `<small class="low-rating-note">其中 ${item.lowRatingNewCount} 条低星</small>` : ""}</div>
+      </article>`;
+    }).join("");
+    $("#reputation-empty").hidden = ratingRows.length !== 0;
+    $("#reputation-empty strong").textContent = reputation.configured ? "没有符合条件的机构" : "尚未有真实患者口碑数据";
+    $("#reputation-empty p").textContent = reputation.configured ? "尝试清除国家、机构或关键词筛选。" : "运行每日采集后显示评分与变化；不会使用演示评分填充。";
+    $("#reputation-more").hidden = !ratingRows.length || visibleRatings.length >= ratingRows.length;
+    $("#reputation-more").textContent = `加载更多机构（剩余 ${Math.max(0, ratingRows.length - visibleRatings.length)} 个）`;
+
+    const comments = filteredReputationReviews();
+    const visibleComments = comments.slice(0, state.commentVisible);
+    $("#comment-result-count").textContent = `共 ${comments.length} 条留存评论 · 当前显示 ${visibleComments.length} 条`;
+    $("#comment-list").innerHTML = visibleComments.map((review) => {
+      const mainText = review.textZh || review.text || "仅评分，未留下文字评论。";
+      const original = review.textZh && review.text && review.textZh !== review.text ? `<details class="comment-original"><summary>查看原文</summary><p>${esc(review.text)}</p></details>` : "";
+      return `<article class="comment-item">
+        <div class="comment-top"><div class="comment-place"><strong>${esc(review.entity)}</strong><small>${esc(review.location)} · Google 用户（已脱敏）</small></div><span class="comment-rating">${typeof review.rating === "number" ? `${review.rating.toFixed(1)} / 5` : "未评分"}</span></div>
+        <div class="comment-meta"><span>${esc(formatReviewDate(review.publishedAt))}</span>${review.isNew ? '<span class="comment-badge">本次新收录</span>' : ""}${review.isUpdated ? '<span class="comment-badge updated">内容有更新</span>' : ""}<span>Google Maps</span></div>
+        <p class="comment-text">${esc(mainText)}</p>${original}
+        ${review.themes?.length ? `<div class="comment-tags">${review.themes.map((tag) => `<span>${esc(tag)}</span>`).join("")}</div>` : ""}
+        <div class="comment-actions">${review.url ? `<a href="${esc(review.url)}" target="_blank" rel="noopener noreferrer">查看原始评论 ↗</a>` : ""}</div>
+      </article>`;
+    }).join("");
+    $("#comment-empty").hidden = comments.length !== 0;
+    $("#comment-more").hidden = !comments.length || visibleComments.length >= comments.length;
+    $("#comment-more").textContent = `加载更多评论（剩余 ${Math.max(0, comments.length - visibleComments.length)} 条）`;
+
+    const commentsView = state.reputationView === "comments";
+    $("#reputation-ratings-panel").hidden = commentsView;
+    $("#reputation-comments-panel").hidden = !commentsView;
+    $("#review-sentiment-wrap").hidden = !commentsView;
+    $("#review-new-only").hidden = !commentsView;
+    $$('[data-reputation-view]').forEach((button) => {
+      const active = button.dataset.reputationView === state.reputationView;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("#review-country").value = state.reviewCountry;
+    $("#review-entity").value = state.reviewEntity;
+    $("#review-sentiment").value = state.reviewSentiment;
+    $("#review-search").value = state.reviewQuery;
+    $("#review-new-only").setAttribute("aria-pressed", String(state.reviewNewOnly));
+    $("#export-reviews").disabled = commentsView ? !comments.length : !ratingRows.length;
+  }
+
+  function exportReputation() {
+    const commentsView = state.reputationView === "comments";
+    const quote = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+    let header, rows;
+    if (commentsView) {
+      header = ["评论日期", "机构", "院区", "评分", "倾向", "中文翻译", "原文", "主题", "本次新收录", "内容更新", "来源", "链接"];
+      rows = filteredReputationReviews().map((review) => [formatReviewDate(review.publishedAt), review.entity, review.location, review.rating, review.sentiment, review.textZh, review.text, (review.themes || []).join(" / "), review.isNew ? "是" : "否", review.isUpdated ? "是" : "否", review.source, review.url]);
+    } else {
+      header = ["机构", "国家", "集团", "监测院区", "当前评分", "评论总数", "评分较前次", "评论数较前次", "今日新收录", "新增低星", "汇总口径"];
+      rows = filteredReputationItems().map((item) => [item.entity, item.country, item.group, item.locations.map((location) => location.name).join(" / "), item.rating, item.reviewCount, item.ratingDelta, item.reviewCountDelta, item.newReviewCount, item.lowRatingNewCount, item.aggregation]);
+    }
+    if (!rows.length) { showToast("当前没有可导出的患者口碑数据"); return; }
+    const csv = [header, ...rows].map((row) => row.map(quote).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `患者口碑_${commentsView ? "评论" : "评分"}_${data.reputation.date || data.today}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast(`已导出 ${rows.length} 条记录`);
+  }
+
   $$('[data-summary-mode]').forEach((button) => button.addEventListener("click", () => { state.summaryMode = button.dataset.summaryMode; renderSummary(); }));
   $("#toggle-empty").addEventListener("click", () => { state.showEmpty = !state.showEmpty; renderSummary(); });
   $("#summary-grid").addEventListener("click", (event) => {
@@ -186,9 +325,24 @@
   $("#load-more").addEventListener("click", () => { state.visible += 20; renderEvents(); });
   $("#export-csv").addEventListener("click", exportCsv);
   $("#active-filter").addEventListener("click", (event) => { if (event.target.closest("#clear-entity")) { state.entity = ""; renderEvents(); } });
+  $$('[data-reputation-view]').forEach((button) => button.addEventListener("click", () => { state.reputationView = button.dataset.reputationView; renderReputation(); }));
+  $("#review-country").addEventListener("change", (event) => { state.reviewCountry = event.target.value; state.reputationVisible = 12; state.commentVisible = 12; renderReputation(); });
+  $("#review-entity").addEventListener("change", (event) => { state.reviewEntity = event.target.value; state.reputationVisible = 12; state.commentVisible = 12; renderReputation(); });
+  $("#review-sentiment").addEventListener("change", (event) => { state.reviewSentiment = event.target.value; state.commentVisible = 12; renderReputation(); });
+  $("#review-search").addEventListener("input", (event) => { state.reviewQuery = event.target.value.trim(); state.reputationVisible = 12; state.commentVisible = 12; renderReputation(); });
+  $("#review-new-only").addEventListener("click", () => { state.reviewNewOnly = !state.reviewNewOnly; state.commentVisible = 12; renderReputation(); });
+  $("#review-reset").addEventListener("click", () => { Object.assign(state, { reviewCountry: "", reviewEntity: "", reviewSentiment: "", reviewQuery: "", reviewNewOnly: false, reputationVisible: 12, commentVisible: 12 }); renderReputation(); showToast("已重置患者口碑筛选"); });
+  $("#reputation-more").addEventListener("click", () => { state.reputationVisible += 12; renderReputation(); });
+  $("#comment-more").addEventListener("click", () => { state.commentVisible += 12; renderReputation(); });
+  $("#export-reviews").addEventListener("click", exportReputation);
+
+  const addReviewOptions = (selector, values) => $(selector).insertAdjacentHTML("beforeend", values.map((value) => `<option value="${esc(value)}">${esc(value)}</option>`).join(""));
+  addReviewOptions("#review-country", [...new Set(data.entities.map((entity) => entity.country))].sort((a, b) => a.localeCompare(b, "zh-CN")));
+  addReviewOptions("#review-entity", data.entities.map((entity) => entity.name));
 
   populateFilters();
   renderSummary();
   renderHeat();
+  renderReputation();
   renderEvents();
 })();
