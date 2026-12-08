@@ -15,18 +15,22 @@ settings:
   translate_reviews: true
   translation_batch_size: 8
 
-# mode=group_only：集团／品牌本身没有单一地图评分，不伪造评分。
 # locations：每个地点必须有明确查询词及标题、地址校验词，避免同名错配。
 # 首次运行会缓存地点 data_id；更换 query 或校验词后会重新核验地点。
+# 集团／品牌无单一地图评分时，取其下属第一个代表医院作为评分来源。
 targets:
-  - {entity: "IHH Healthcare", mode: group_only, note: "集团总部无单一患者评分；请查看其下属具体医院。"}
+  - entity: "IHH Healthcare"
+    locations:
+      - {name: "Gleneagles Hospital Singapore", query: "Gleneagles Hospital Singapore", title: "gleneagles", address: "singapore", gl: "sg"}
   - entity: "Mount Elizabeth Hospital"
     locations:
       - {name: "Mount Elizabeth Hospital（Orchard）", query: "Mount Elizabeth Hospital Orchard Singapore", title: "mount elizabeth", address: "singapore", gl: "sg"}
   - entity: "Parkway East Hospital"
     locations:
       - {name: "Parkway East Hospital", query: "Parkway East Hospital Singapore", title: "parkway east", address: "singapore", gl: "sg"}
-  - {entity: "Parkway Pantai", mode: group_only, note: "运营品牌无单一地图地点；不将任一分院评分冒充品牌评分。"}
+  - entity: "Parkway Pantai"
+    locations:
+      - {name: "Gleneagles Hospital Kuala Lumpur", query: "Gleneagles Hospital Kuala Lumpur Malaysia", title: "gleneagles", address: "kuala lumpur", gl: "my"}
   - entity: "Pantai Hospitals"
     locations:
       - {name: "Pantai Hospital Kuala Lumpur", query: "Pantai Hospital Kuala Lumpur Malaysia", title: "pantai hospital kuala lumpur", address: "kuala lumpur", gl: "my"}
@@ -38,7 +42,7 @@ targets:
       - {name: "Subang Jaya Medical Centre", query: "Subang Jaya Medical Centre Malaysia", title: "subang jaya medical", address: "subang jaya", gl: "my"}
   - entity: "Island Hospital"
     locations:
-      - {name: "Island Hospital Penang", query: "Island Hospital Penang Malaysia", title: "island hospital", address: "penang", gl: "my"}
+      - {name: "Island Hospital Penang", query: "Island Hospital Penang Malaysia", title: "island", address: "penang", gl: "my"}
   - entity: "Prince Court Medical Centre"
     locations:
       - {name: "Prince Court Medical Centre", query: "Prince Court Medical Centre Kuala Lumpur Malaysia", title: "prince court", address: "kuala lumpur", gl: "my"}
@@ -58,11 +62,13 @@ targets:
       - {name: "Samitivej Sukhumvit Hospital（Bangkok）", query: "Samitivej Sukhumvit Hospital Bangkok Thailand", title: "samitivej sukhumvit", address: "bangkok", gl: "th"}
   - entity: "Bangkok Hospital Group"
     locations:
-      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital Headquarters Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
+      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital Phetchaburi Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
   - entity: "MedPark Hospital"
     locations:
       - {name: "MedPark Hospital（Bangkok）", query: "MedPark Hospital Bangkok Thailand", title: "medpark", address: "bangkok", gl: "th"}
-  - {entity: "BDMS (Bangkok Dusit Medical Services)", mode: group_only, note: "集团总部无单一患者评分；请查看 Bangkok Hospital、MedPark 等具体院区。"}
+  - entity: "BDMS (Bangkok Dusit Medical Services)"
+    locations:
+      - {name: "Bangkok Hospital Headquarters", query: "Bangkok Hospital Phetchaburi Thailand", title: "bangkok hospital", address: "bangkok", gl: "th"}
   - entity: "Thonburi Hospital"
     locations:
       - {name: "Thonburi Hospital（Bangkok）", query: "Thonburi Hospital Bangkok Thailand", title: "thonburi hospital", address: "bangkok", gl: "th"}
@@ -75,20 +81,20 @@ targets:
       - {name: "Phyathai 2 Hospital（Bangkok）", query: "Phyathai 2 Hospital Bangkok Thailand", title: "phyathai 2", address: "bangkok", gl: "th"}
   - entity: "Sunway Medical Centre"
     locations:
-      - {name: "Sunway Medical Centre（Bandar Sunway）", query: "Sunway Medical Centre Bandar Sunway Malaysia", title: "sunway medical centre", address: "selangor", gl: "my"}
+      - {name: "Sunway Medical Centre（Bandar Sunway）", query: "Sunway Medical Centre Bandar Sunway Malaysia", title: "sunway", address: "selangor", gl: "my"}
   - entity: "KPJ Healthcare"
     locations:
-      - {name: "KPJ Damansara Specialist Hospital", query: "KPJ Damansara Specialist Hospital Malaysia", title: "kpj damansara", address: "petaling jaya", gl: "my"}
-      - {name: "KPJ Ampang Puteri Specialist Hospital", query: "KPJ Ampang Puteri Specialist Hospital Malaysia", title: "kpj ampang", address: "ampang", gl: "my"}
+      - {name: "KPJ Damansara Specialist Hospital", query: "Damansara Specialist Hospital Malaysia", title: "damansara", address: "petaling jaya", gl: "my"}
+      - {name: "KPJ Ampang Puteri Specialist Hospital", query: "Ampang Puteri Specialist Hospital Malaysia", title: "ampang", address: "ampang", gl: "my"}
   - entity: "Mahkota Medical Centre"
     locations:
-      - {name: "Mahkota Medical Centre（Melaka）", query: "Mahkota Medical Centre Melaka Malaysia", title: "mahkota medical", address: "melaka", gl: "my"}
+      - {name: "Mahkota Medical Centre（Melaka）", query: "Mahkota Medical Centre Melaka Malaysia", title: "mahkota", address: "melaka", gl: "my"}
   - entity: "Raffles Medical Group"
     locations:
       - {name: "Raffles Hospital（Singapore）", query: "Raffles Hospital Singapore", title: "raffles hospital", address: "singapore", gl: "sg"}
   - entity: "Singapore General Hospital"
     locations:
-      - {name: "Singapore General Hospital", query: "Singapore General Hospital Singapore", title: "singapore general hospital", address: "singapore", gl: "sg"}
+      - {name: "Singapore General Hospital", query: "Singapore General Hospital Outram Road Singapore", title: "singapore general", address: "outram", gl: "sg"}
   - entity: "Apollo Hospitals"
     locations:
       - {name: "Apollo Hospitals（Greams Road, Chennai）", query: "Apollo Hospitals Greams Road Chennai India", title: "apollo", address: "chennai", gl: "in"}
