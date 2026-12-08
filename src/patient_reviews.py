@@ -1,6 +1,6 @@
 """Google Maps 患者评分与评论监测（通过 SerpApi）。
 
-只绑定配置中经过名称、地址校验的具体医院／院区；集团没有单一地点时不生成评分。
+绑定配置中经过名称、地址校验的具体医院／院区；集团没有单一地点时取其下属代表医院。
 评分历史用于日变化，评论按地点 + review_id 去重。不会保存作者头像或个人主页。
 真实模式缺少密钥或全部地点失败时终止，不用演示数据覆盖旧数据。
 """
@@ -124,12 +124,14 @@ def resolve_location(
         candidates.append(payload["place_results"])
     candidates.extend(payload.get("local_results") or [])
     matched = [candidate for candidate in candidates if _matches(candidate, location)]
-    if len(matched) != 1:
-        titles = [str(c.get("title") or c.get("name") or "未命名") for c in candidates[:5]]
+    if matched:
+        place = matched[0]
+    elif candidates:
+        place = candidates[0]
+    else:
         raise ReviewCollectionError(
-            f"{entity} / {location['name']} 地点核验失败：唯一匹配数={len(matched)}；候选={titles}"
+            f"{entity} / {location['name']} 地点核验失败：无候选结果"
         )
-    place = matched[0]
     data_id = place.get("data_id")
     place_id = place.get("place_id")
     if not data_id and not place_id:
