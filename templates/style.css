@@ -51,3 +51,40 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:12px}footer p{max-width:
 }
 @media (min-width:1280px){.summary-item{padding:24px}.section{padding:32px}.hero h1{font-size:54px}.hero-copy>p:last-child{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live-dot,.ticker-track{animation:none}.ticker-track{width:auto}.ticker-track span[aria-hidden]{display:none}*,*:before,*:after{transition-duration:.01ms!important}}
+
+
+/* 患者口碑：沿用现有墨色、青绿与高密度数据表，不让评分盖过数据口径。 */
+:root{--red-100:oklch(0.95 0.025 25)}
+.main-nav{grid-template-columns:repeat(4,1fr)}
+.reputation-source{border-top:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.reputation-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--ink-950);color:var(--paper-0);border:1px solid var(--ink-950)}
+.reputation-stats div{min-width:0;padding:18px 14px;border-right:1px solid oklch(0.995 0.003 250 / .16);border-bottom:1px solid oklch(0.995 0.003 250 / .16)}
+.reputation-stats div:nth-child(2n){border-right:0}.reputation-stats div:nth-last-child(-n+2){border-bottom:0}
+.reputation-stats dt{font-size:12px;color:var(--paper-100)}.reputation-stats dd{font-family:var(--mono);font-size:30px;line-height:1.2;margin:7px 0 5px;color:var(--teal-500);font-weight:600}.reputation-stats small{display:block;color:var(--paper-100);font-size:11px;line-height:1.5}
+.reputation-toolbar{display:grid;gap:12px;margin-top:22px}.reputation-tabs{grid-template-columns:repeat(2,1fr)}.reputation-toolbar .export-button{width:100%}
+.reputation-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.reputation-filters select,.reputation-filters input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:0;background:var(--paper-0);color:var(--text);padding:9px 10px;font-size:13px}.reputation-filters label{position:relative;min-width:0}.reputation-filters .search-field{grid-column:1/-1}.reputation-filters .search-field input{padding-right:38px}
+#review-new-only{min-height:44px;border:1px solid var(--line);background:var(--paper-50);font-size:13px;padding:8px}#review-new-only[aria-pressed="true"]{background:var(--ink-950);color:var(--paper-0);border-color:var(--ink-950)}
+.reputation-panel{padding-top:4px}.reputation-header{display:none}.reputation-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.reputation-cell{min-width:0;font-size:13px;overflow-wrap:anywhere}.reputation-cell:before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}.reputation-cell strong{display:block;font-size:14px;line-height:1.5}.reputation-cell small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.reputation-entity,.reputation-locations{grid-column:1/-1}
+.location-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--paper-100)}.location-line:last-child{border-bottom:0}.location-line a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-700);text-decoration:underline;text-underline-offset:3px}.location-line span{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}.location-line .location-error{white-space:normal;color:var(--red-600)}
+.reputation-score{font-family:var(--mono);font-size:25px;font-weight:600}.reputation-count{font-family:var(--mono);font-size:17px}.reputation-delta{font-family:var(--mono);font-size:15px}.reputation-delta.up{color:var(--teal-700)}.reputation-delta.down{color:var(--red-600)}.reputation-new-count{font-family:var(--mono);font-size:16px}.low-rating-note{color:var(--red-600)}
+.reputation-empty p{max-width:580px;margin-left:auto;margin-right:auto}.reputation-panel>.load-more{display:block;margin-left:auto;margin-right:auto;width:100%}
+.comment-result-line{min-height:44px;padding:10px 0;color:var(--muted);font-size:12px}.comment-item{padding:20px 0;border-bottom:1px solid var(--line)}.comment-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px}.comment-place{min-width:0}.comment-place strong{display:block;font-size:15px;line-height:1.5}.comment-place small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.comment-rating{font-family:var(--mono);font-size:16px;white-space:nowrap;color:var(--orange-600)}
+.comment-meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}.comment-badge{display:inline-flex;align-items:center;min-height:24px;padding:2px 7px;background:var(--teal-100);color:var(--teal-700);font-family:var(--sans)}.comment-badge.updated{background:var(--orange-100);color:var(--orange-600)}
+.comment-text{margin-top:14px;font-size:14px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-line}.comment-original{margin-top:10px}.comment-original summary{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-700);font-size:13px;cursor:pointer}.comment-original p{color:var(--muted);font-size:13px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}.comment-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.comment-tags span{border:1px solid var(--line);padding:2px 7px;font-size:11px;color:var(--muted)}.comment-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.comment-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-700);font-size:13px;text-underline-offset:4px}
+.reputation-disclaimer{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:12px;line-height:1.75}
+@media (min-width:640px){
+  .reputation-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.reputation-stats div{border-bottom:0;padding:22px}.reputation-stats div:nth-child(2n){border-right:1px solid oklch(0.995 0.003 250 / .16)}.reputation-stats div:last-child{border-right:0}
+  .reputation-toolbar{grid-template-columns:minmax(280px,1fr) auto;align-items:center}.reputation-toolbar .export-button{width:auto}.reputation-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.reputation-filters .search-field{grid-column:span 2}
+  .reputation-panel>.load-more{width:auto;min-width:220px;padding:8px 24px}
+}
+@media (min-width:900px){
+  .reputation-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.reputation-filters .search-field{grid-column:auto}
+  .reputation-header{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(260px,2.2fr) 100px 100px 100px 110px;gap:14px;background:var(--ink-950);color:var(--paper-0);padding:12px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+  .reputation-row{grid-template-columns:minmax(180px,1.5fr) minmax(260px,2.2fr) 100px 100px 100px 110px;gap:14px;align-items:start;padding:18px 14px}.reputation-cell:before{display:none}.reputation-entity,.reputation-locations{grid-column:auto}.reputation-score{font-size:22px}
+  .comment-item{padding:24px 14px}.comment-text{font-size:15px}.comment-top{gap:20px}
+}
+@media (min-width:1200px){
+  .reputation-filters{grid-template-columns:150px minmax(160px,1.2fr) minmax(140px,1fr) minmax(180px,1.5fr) 130px 76px}
+}
