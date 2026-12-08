@@ -9,7 +9,7 @@
   "anchor_entity": "Bumrungrad International Hospital",
   "anchor_query": "Bumrungrad Hospital",
   "calibration": "各批次共同锚点在完整窗口内的均值=100；校准值可超过100",
-  "fetched_at": "2026-12-08T02:33:21.739873+00:00",
+  "fetched_at": "2026-12-08T03:00:29.666592+00:00",
   "days": [
     {
       "date": "2026-11-08",
