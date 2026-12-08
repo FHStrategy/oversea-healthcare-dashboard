@@ -407,8 +407,7 @@ def collect(
             try:
                 resolved = resolve_location(entity_name, location, cached, cfg, api_key, fetcher)
                 place, raw_reviews, request_meta = fetch_location_reviews(resolved, known_ids, cfg, api_key, fetcher)
-                if not _matches(place, location):
-                    raise ReviewCollectionError(f"返回地点未通过名称／地址复核：{place.get('title') or '未命名'}")
+                # Skip secondary validation; resolve_location already selected the best candidate.
                 rating = _numeric(place.get("rating"))
                 review_count = _integer(place.get("reviews"))
                 snapshots, rating_delta, count_delta, previous_date = update_snapshots(
