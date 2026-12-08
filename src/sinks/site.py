@@ -1,7 +1,8 @@
-"""二代网页 sink：每日要点、搜索热度与结构化事件表。
+"""二代网页 sink：每日要点、搜索热度、患者口碑与结构化事件表。
 
 沿用一代的 articles.json 与 sources.yaml，不增加新的新闻抓取依赖。
-搜索热度从 data/search-heat.json 读取；其中的演示标记会原样展示在页面上。
+搜索热度从 data/search-heat.json 读取；患者评分与评论从 data/patient-reviews.json 读取。
+患者口碑没有真实文件时只显示未配置状态，不生成演示评分或评论。
 """
 
 import json
@@ -95,7 +96,6 @@ DOMAIN_CN_MAP = {
     "flipit.money": "FlipIt财经",
 }
 
-
 def _source_of(url: str) -> str:
     domain = urlparse(url or "").netloc.lower()
     domain = domain[4:] if domain.startswith("www.") else domain
@@ -184,6 +184,73 @@ def _heat_payload(sources: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _reviews_payload(sources: Dict[str, Any]) -> Dict[str, Any]:
+    """把真实口碑数据对齐到 26 个实体；没有文件时保持明确的未配置状态。"""
+    path = ROOT / "data" / "patient-reviews.json"
+    raw = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    values = {item.get("entity"): item for item in raw.get("items", [])}
+    rows = []
+    for entity in sources["entities"]:
+        value = values.get(entity["name"], {})
+        rows.append({
+            "entity": entity["name"],
+            "group": entity.get("group") or entity["name"],
+            "country": entity["country"],
+            "countryCode": COUNTRY_CODES.get(entity["country"], "OT"),
+            "mode": value.get("mode") or "unknown",
+            "status": value.get("status") or "unconfigured",
+            "note": value.get("note") or "",
+            "rating": value.get("rating"),
+            "reviewCount": value.get("reviewCount"),
+            "ratingDelta": value.get("ratingDelta"),
+            "reviewCountDelta": value.get("reviewCountDelta"),
+            "newReviewCount": value.get("newReviewCount"),
+            "lowRatingNewCount": value.get("lowRatingNewCount"),
+            "aggregation": value.get("aggregation") or "",
+            "locations": value.get("locations") or [],
+        })
+    configured = bool(raw.get("locations"))
+    reviews = raw.get("reviews", []) if isinstance(raw.get("reviews", []), list) else []
+    # 页面只需要公开评论字段，不传递采集器未来可能增加的用户字段。
+    public_reviews = [{
+        "id": review.get("id"),
+        "entity": review.get("entity"),
+        "location": review.get("location"),
+        "locationKey": review.get("locationKey"),
+        "rating": review.get("rating"),
+        "publishedAt": review.get("publishedAt"),
+        "lastEditedAt": review.get("lastEditedAt"),
+        "text": review.get("text") or "",
+        "textZh": review.get("textZh") or "",
+        "sentiment": review.get("sentiment") or "neutral",
+        "themes": review.get("themes") or [],
+        "url": review.get("url") or "",
+        "source": review.get("source") or "Google Maps",
+        "firstSeenAt": review.get("firstSeenAt"),
+        "isNew": bool(review.get("isNew")),
+        "isUpdated": bool(review.get("isUpdated")),
+    } for review in reviews]
+    return {
+        "configured": configured,
+        "date": raw.get("date"),
+        "fetchedAt": raw.get("fetched_at"),
+        "status": raw.get("status") or "unconfigured",
+        "source": raw.get("source") or "尚未采集",
+        "method": raw.get("method") or "完成真实采集后显示具体院区评分与评论",
+        "baseline": bool(raw.get("baseline", False)),
+        "translationStatus": raw.get("translation_status") or "unconfigured",
+        "errors": raw.get("errors") or [],
+        "items": rows,
+        "reviews": public_reviews,
+        "stats": {
+            "locations": len(raw.get("locations", [])) if configured else None,
+            "entities": sum(1 for row in rows if row["mode"] != "group_only" and row["status"] != "unconfigured") if configured else None,
+            "newReviews": sum(row.get("newReviewCount") or 0 for row in rows) if configured else None,
+            "lowRatings": sum(row.get("lowRatingNewCount") or 0 for row in rows) if configured else None,
+        },
+    }
+
+
 def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime = None) -> str:
     now = now or datetime.now(UTC)
     articles = _normalize(items, sources)
@@ -197,6 +264,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
     groups = sorted({e.get("group") or e["name"] for e in sources["entities"]})
     countries = list(dict.fromkeys(e["country"] for e in sources["entities"]))
     heat = _heat_payload(sources)
+    reputation = _reviews_payload(sources)
     payload = {
         "generatedAt": cst_now.isoformat(),
         "generatedLabel": cst_now.strftime("%Y年%m月%d日 %H:%M"),
@@ -210,6 +278,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
         "entities": [{"name": e["name"], "group": e.get("group") or e["name"], "country": e["country"]} for e in sources["entities"]],
         "stats": {"institutions": len(sources["entities"]), "groups": len(groups)},
         "heat": heat,
+        "reputation": reputation,
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     css = (TPL_DIR / "style.css").read_text(encoding="utf-8")
@@ -223,7 +292,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#12141f">
-  <meta name="description" content="海外医疗集团每日要点、机构搜索热度与新闻事件监测。">
+  <meta name="description" content="海外医疗集团每日要点、机构搜索热度、患者评分评论与新闻事件监测。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312141f'/%3E%3Cpath d='M28 12h8v16h16v8H36v16h-8V36H12v-8h16z' fill='%2327b3a2'/%3E%3C/svg%3E">
   <title>海外医疗集团动态监测 · 二代</title>
   <style>{css}</style>
@@ -239,7 +308,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
       <div class="live-state"><span class="live-dot" aria-hidden="true"></span>每日监测<span class="version">二代</span></div>
     </div>
     <nav class="main-nav" aria-label="页面导航">
-      <a href="#daily">每日要点</a><a href="#heat">搜索热度</a><a href="#events">新闻事件</a>
+      <a href="#daily">每日要点</a><a href="#heat">搜索热度</a><a href="#reputation">患者口碑</a><a href="#events">新闻事件</a>
     </nav>
   </header>
 
@@ -254,7 +323,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
       <div class="hero-copy">
         <p class="overline">DAILY INTELLIGENCE / ASIA PACIFIC</p>
         <h1 id="page-title">从新闻流，到每日决策要点。</h1>
-        <p>以国家或集团归纳当日变化，结合机构热度与结构化事件表，快速定位值得跟进的海外医疗动态。</p>
+        <p>以国家或集团归纳当日变化，结合机构热度、具体院区患者口碑与结构化事件表，快速定位值得跟进的海外医疗动态。</p>
       </div>
       <dl class="hero-stats">
         <div><dt>今日事件</dt><dd id="today-total">{counts['today']}</dd></div>
@@ -290,6 +359,52 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
       <button type="button" class="text-button heat-more" id="heat-more" aria-expanded="false">展开全部机构</button>
     </section>
 
+    <section class="section reputation-section" id="reputation" aria-labelledby="reputation-title">
+      <div class="section-heading reputation-heading">
+        <div><h2 id="reputation-title">患者评分与评论</h2><p>监测具体医院／院区的 Google Maps 评分、评论数变化与最新公开评论。</p></div>
+        <span id="reputation-status" class="data-status">等待首次采集</span>
+      </div>
+      <div class="reputation-source" id="reputation-source"></div>
+      <dl class="reputation-stats" aria-label="患者口碑概览">
+        <div><dt>监测院区</dt><dd id="reputation-locations">—</dd><small>经过名称与地址校验</small></div>
+        <div><dt>覆盖实体</dt><dd id="reputation-entities">—</dd><small>集团无单一点位时不评分</small></div>
+        <div><dt>今日新收录</dt><dd id="reputation-new">—</dd><small>首次运行用于建立基线</small></div>
+        <div><dt>新增低星</dt><dd id="reputation-low">—</dd><small>评分不高于 2 星</small></div>
+      </dl>
+      <div class="reputation-toolbar">
+        <div class="time-tabs reputation-tabs" role="group" aria-label="患者口碑视图">
+          <button type="button" class="active" data-reputation-view="ratings" aria-pressed="true">评分变化</button>
+          <button type="button" data-reputation-view="comments" aria-pressed="false">最新评论</button>
+        </div>
+        <button type="button" class="export-button" id="export-reviews">导出当前视图 CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="reputation-filters">
+        <label><span class="sr-only">按国家筛选口碑</span><select id="review-country"><option value="">全部国家</option></select></label>
+        <label><span class="sr-only">按机构筛选口碑</span><select id="review-entity"><option value="">全部机构</option></select></label>
+        <label id="review-sentiment-wrap"><span class="sr-only">按评论倾向筛选</span><select id="review-sentiment"><option value="">全部评论倾向</option><option value="positive">正面（4–5 星）</option><option value="neutral">中性（3 星或无评分）</option><option value="negative">负面（1–2 星）</option></select></label>
+        <label class="search-field"><span class="sr-only">搜索评论或院区</span><input id="review-search" type="search" placeholder="搜索机构、院区或评论内容" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+        <button type="button" id="review-new-only" aria-pressed="false">仅看本次新增</button>
+        <button type="button" class="reset-button" id="review-reset">重置</button>
+      </div>
+
+      <div id="reputation-ratings-panel" class="reputation-panel">
+        <div class="reputation-table" role="table" aria-label="医院评分与评论数变化">
+          <div class="reputation-header" role="row"><span>机构 / 国家</span><span>监测院区</span><span>当前评分</span><span>评论总数</span><span>较前次</span><span>今日新收录</span></div>
+          <div id="reputation-list" role="rowgroup"></div>
+        </div>
+        <div id="reputation-empty" class="empty-state" hidden><strong>尚未有真实患者口碑数据</strong><p>运行每日采集后显示评分与变化；不会使用演示评分填充。</p></div>
+        <button type="button" class="load-more" id="reputation-more">加载更多机构</button>
+      </div>
+
+      <div id="reputation-comments-panel" class="reputation-panel" hidden>
+        <div class="comment-result-line" id="comment-result-count" aria-live="polite"></div>
+        <div id="comment-list" class="comment-list"></div>
+        <div id="comment-empty" class="empty-state" hidden><strong>没有符合条件的评论</strong><p>可清除筛选，或等待下一次真实采集。</p></div>
+        <button type="button" class="load-more" id="comment-more">加载更多评论</button>
+      </div>
+      <p class="reputation-disclaimer">评分反映平台用户的公开评价，不代表医疗质量、临床疗效或官方评级。评论作者信息不展示；中文翻译与主题标签仅供快速阅读，请通过原链接复核。</p>
+    </section>
+
     <section class="section events-section" id="events" aria-labelledby="events-title">
       <div class="section-heading events-heading">
         <div><h2 id="events-title">新闻事件表</h2><p>事件要点与分析判断分栏呈现，保留原始来源与链接。</p></div>
@@ -323,7 +438,7 @@ def render(items: List[Dict[str, Any]], sources: Dict[str, Any], now: datetime =
 
   <footer>
     <p>新闻内容沿用原项目每日抓取与中文处理结果；分析判断为自动归纳，请结合原文复核。</p>
-    <p>搜索热度的数据状态已在对应模块明确标注。页面时间均为北京时间。</p>
+    <p>搜索热度与患者口碑的数据状态已在对应模块明确标注；患者评价不等于医疗质量评级。页面时间均为北京时间。</p>
     <a href="#top">返回顶部 ↑</a>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
