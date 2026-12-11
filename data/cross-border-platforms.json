@@ -1,27 +1,18 @@
 {
   "meta": {
-    "asOf": "2026-12-11",
+    "asOf": "2026-12-12",
     "publicStatus": "公开资料整理",
     "demoStatus": "演示数据 · 非真实经营指标",
     "demoPeriod": "2026-11-09 至 2026-12-06",
     "demoCurrency": "美元",
     "note": "平台新闻、产品进展与功能状态来自公开报道或官网，保留原始链接。海外投放与使用数据没有采用公开经营口径，当前数值仅用于展示未来的监测界面。",
     "method": "“未披露”仅表示本次检索到的公开资料未说明，不等于平台不支持该功能。规划、试点与已上线状态分开标注。",
-    "lastAttemptAt": "2026-12-11T01:51:00.420650+00:00",
+    "lastAttemptAt": "2026-12-11T16:43:05.923565+00:00",
     "publicProvider": "Google News RSS · 无需密钥",
-    "collectionStatus": "partial",
-    "collectionErrors": [
-      {
-        "platform": "pingan-globalcare",
-        "error": "RSS HTTP 429；RSS HTTP 429"
-      },
-      {
-        "platform": "lumalink-global",
-        "error": "RSS HTTP 429"
-      }
-    ],
+    "collectionStatus": "ok",
+    "collectionErrors": [],
     "publicNote": "公开动态由 RSS 与人工核验资料合并；自动条目请打开来源复核。核心功能与上线状态不凭标题自动变更。",
-    "fetchedAt": "2026-12-11T01:51:00.420650+00:00"
+    "fetchedAt": "2026-12-11T16:43:05.923565+00:00"
   },
   "platforms": [
     {
@@ -100,6 +91,46 @@
           "summary": "蚂蚁阿福亮相非洲，当地创业者期待AI带来医疗普惠 新浪财经",
           "source": "新浪财经",
           "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZm5nVnlTS0xVamxjVVAxdmJxTV9mRVgwa3ZOcFJKdEdqMGpmcFVLeTE5QmtKSzFZZ2gyelNkbzhuTk1JVE5qZlBuZlltdVZuanQyY1VlVGR3NG53bXFHamJteDdfZk16cUNNYVRfazFEMndhRWJ0LThBckF2Sk9VYmlkQmFRT05oVTNFRVBCNFZ1dmp4MTNHQkUtLUktdnFGRVZma2szUU5GQVk1OU5aLWpXbnNUbTFIZ1BiUGVCbmdHc1E3Z3hlaHpBVzY4bW5HWDVr?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-12-03",
+          "displayDate": "2026-12-03",
+          "type": "平台新闻",
+          "title": "火到非洲！中国的“蚂蚁阿福”现象，激发非洲健康AI热 - Jiemian.com",
+          "summary": "火到非洲！中国的“蚂蚁阿福”现象，激发非洲健康AI热 Jiemian.com",
+          "source": "Jiemian.com",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9jVnV5RFZpN256THJIYjNRaVNCNlEwWGhRWERBaVhkX3JjWHBtanVYNnl1aWVpTmloemdqN3BoVnR1ZWFIWGNETkRCMVJYb2lweUMyVDF3?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-28",
+          "displayDate": "2026-11-28",
+          "type": "APP／产品进展",
+          "title": "蚂蚁阿福上线“视频看健康”，医疗AI万亿蓝海争夺战打响 - 第一财经",
+          "summary": "蚂蚁阿福上线“视频看健康”，医疗AI万亿蓝海争夺战打响 第一财经",
+          "source": "第一财经",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ETnZDMmpqYmxrci1jcE54YW11QnhfSGZFQ0dsN3N0SzNtNlMteWtxR3JpWGtPNmpPdGFleGZmRzhteXVpbEU1U3VIOHNuaGN0M2Zz?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-28",
+          "displayDate": "2026-11-28",
+          "type": "APP／产品进展",
+          "title": "中国公司全球化周报｜商米发布商业物理AI L1-L5分级体系 / 淘宝成为韩国增速最快的电商平台 - 36Kr",
+          "summary": "中国公司全球化周报｜商米发布商业物理AI L1-L5分级体系 / 淘宝成为韩国增速最快的电商平台 36Kr",
+          "source": "36Kr",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9Cd1NhMmNoSndYNU1tZWVrZl9JRjdtT2JwLUpOSm9rNXNUYnl6X2Q0c3FrR1VvMUxHU3RDS2dQRFhDN0pMdk5qYmpnZDNDUQ?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-27",
+          "displayDate": "2026-11-27",
+          "type": "平台新闻",
+          "title": "阿里健康与蚂蚁阿福达成战略合作 履约能力接入进行中 - Sohu",
+          "summary": "阿里健康与蚂蚁阿福达成战略合作 履约能力接入进行中 Sohu",
+          "source": "Sohu",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNkd2ampJdkU1cG9JanFacmFkSlRUUEN6VVM0VzdQYl9EeFNDazMwemhiU0FNUW1YNU9kZkdCZ0Rwb0JxYlExcWR1ODdYdTNhQ2o5WVNpZFZReG84WHZ3RDdXektfLXUyeEptdDh1d0dQY2FXQUotSU50RlNJRUc2dTJwaGlFVmJs?oc=5",
           "collection": "public_rss"
         }
       ],
@@ -194,6 +225,46 @@
           "source": "投资界",
           "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBhMXF4M1dXVm5LbU5rMmRPTnpqWVVmWTl2anVpY2JldXpsNlBmQnNYaEQtRzlYWEZOSTJzWXVoR00zQW9GNHlqZUJhZGNHanZWUE1GbDFR?oc=5",
           "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-20",
+          "displayDate": "2026-11-20",
+          "type": "平台新闻",
+          "title": "健康消费新需求呼唤新供给 - 中国经济网",
+          "summary": "健康消费新需求呼唤新供给 中国经济网",
+          "source": "中国经济网",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlV2xnUGlCc3hlX2F1dnltV0pFNWRRMWdqRS1ncFZBOGpOMzEzQ1pTenFtaWRGZXNxWXpSNEFfZUNCQVM4M1dPSS05UGttMHZDVVpzX3lNSmxRU0hpSDE4bGZHSmFndHVJMDZj?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-17",
+          "displayDate": "2026-11-17",
+          "type": "APP／产品进展",
+          "title": "京东健康发布2026年Q3业绩：单季首发新药超50款 AI交互量增超5倍 - 腾讯新闻",
+          "summary": "京东健康发布2026年Q3业绩：单季首发新药超50款 AI交互量增超5倍 腾讯新闻",
+          "source": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE55T2dIQ2UzczlQc2dLNFY2Ym83TV85Zlh1ZVR5aF9laWJmNGpxaUR2WWc2eFA3TV9ULUNGNDd6M21aZkxvVlQ5cFh6SHZtOGV0OG5YYUNB?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-17",
+          "displayDate": "2026-11-17",
+          "type": "APP／产品进展",
+          "title": "京东健康发布2026年第三季度业绩：AI+供应链双轮驱动，进博会“全球朋友圈”再扩容 - 腾讯新闻",
+          "summary": "京东健康发布2026年第三季度业绩：AI+供应链双轮驱动，进博会“全球朋友圈”再扩容 腾讯新闻",
+          "source": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzVXJwQVNwZkdvNVdFV3dCZXlzS1lXTGp5RXUwUzBfRVhFb1hiMTVxc0ZiUnp2VVN2RlF3YV9VZ0lwWXN3XzQ5T1l1Uks2Und0RWpuQTdR?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-16",
+          "displayDate": "2026-11-16",
+          "type": "平台新闻",
+          "title": "京东健康 | 亮相「进博会」，搭建全球医药健康协同新通路 - Sohu",
+          "summary": "京东健康 | 亮相「进博会」，搭建全球医药健康协同新通路 Sohu",
+          "source": "Sohu",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY0xVWEl2OEMtNmRrQ0lIN3VWajlybjhSdGFqWlBCWk9WYW9oZndPbXdsSm10dkZpNW05MXJtNU9Cb2gtOGlFX3VpSzA4U1RSbTIxU2FnSXU0blB3WUVpUmhWX0RuQzJOTlJ0MGctUHBhNzJoQ21ab1c0NjFFVlIzVHl2aVNLY1JZMDFkMw?oc=5",
+          "collection": "public_rss"
         }
       ],
       "demo": {
@@ -222,7 +293,7 @@
       "stage": "深圳地区试点",
       "stageTone": "pilot",
       "channel": "H5／小程序扫码接入，无需下载 App",
-      "updated": "2026-11-11",
+      "updated": "2026-11-24",
       "summary": "以低门槛扫码入口、多语言实时互译和线上线下衔接为特色；公开资料明确深圳试点、19 种语言及 198 个国家和地区手机号登录支持。",
       "highlights": [
         "深圳试点",
@@ -247,6 +318,46 @@
           "summary": "公开展会报道将其定位为面向在华外籍人士的医疗服务，提供线上音视频问诊、专车接送和线下全程陪诊，并明确深圳地区试点口径。",
           "source": "经济观察网",
           "url": "https://www.eeo.com.cn/2026/0907/1026877.shtml"
+        },
+        {
+          "date": "2026-11-24",
+          "displayDate": "2026-11-24",
+          "type": "平台新闻",
+          "title": "一只候鸟，一位远方的客人，和一份承诺约定 中国平安的APEC时间：30秒、15分钟，与20年 - 经济观察网",
+          "summary": "一只候鸟，一位远方的客人，和一份承诺约定 中国平安的APEC时间：30秒、15分钟，与20年 经济观察网",
+          "source": "经济观察网",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TEh3a1B5N3hKeDUwN3ljNjZab01VXzgzcmRJTW9CaDk1c2RjTGpEaHNWYVJKZ3FKcUZjSkJsVFVTQ2hWQl8yWEpZQ2ZMdUJXempCVFJ3?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-12",
+          "displayDate": "2026-11-12",
+          "type": "平台新闻",
+          "title": "刘强东放大招，盯上「来华就医」的跨境生意 - 投资界",
+          "summary": "刘强东放大招，盯上「来华就医」的跨境生意 投资界",
+          "source": "投资界",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE85blE2LVhNXzJMeWlKZkczLUZWS2lCbERKa19EVnF3YW0wbFJKak5kTkpGVlZ5UTFteGV5TEh6VVhjZ0xTZEpXb1AxSEY1SmdiRTFkMmtR?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-11",
+          "displayDate": "2026-11-11",
+          "type": "APP／产品进展",
+          "title": "平安好医生推出跨境健康服务，支持19种语言问诊 - Sohu",
+          "summary": "平安好医生推出跨境健康服务，支持19种语言问诊 Sohu",
+          "source": "Sohu",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1kM1NDUHpOVnotZTBRb1FzeWI2TU5PX2hWWTVuLXh6QmxIQ0R5YlJmdERqdkxuUjlwLXA3V09xbDF3dU1DS2FLdzU3dkgydWFpNERpWU9B?oc=5",
+          "collection": "public_rss"
+        },
+        {
+          "date": "2026-11-04",
+          "displayDate": "2026-11-04",
+          "type": "平台新闻",
+          "title": "中国平安成为APEC会议官方赞助商，提供超4亿元保险保障 - 腾讯新闻",
+          "summary": "中国平安成为APEC会议官方赞助商，提供超4亿元保险保障 腾讯新闻",
+          "source": "腾讯新闻",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tY3FXMlVBNENtT05KMk5uYlpKRTN4X3hkd0pqSEZkbV9iMXUzRWtyTmkyYl9UOFR3d1BpbUhyU1l3ZUdWWnp5VXBEVlVNdkFlN1NCdW1n?oc=5",
+          "collection": "public_rss"
         }
       ],
       "demo": {
