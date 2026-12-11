@@ -577,5 +577,34 @@ def main() -> None:
     )
 
 
+
+def mark_collection_failure(exc: Exception) -> None:
+    """热度/口碑采集失败时，在数据文件中标注失败状态，不中断流水线。"""
+    try:
+        import json
+        from pathlib import Path
+        from datetime import datetime, timezone, timedelta
+        CST = timezone(timedelta(hours=8))
+        path = ROOT / "data" / "patient-reviews.json"
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            data = {"date": datetime.now(CST).strftime("%Y-%m-%d"), "items": [], "locations": [], "reviews": [], "errors": []}
+        data["status"] = "partial"
+        data["lastError"] = str(exc)[:300]
+        data["updatedAt"] = datetime.now(CST).isoformat()
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Google Maps 患者评分与评论监测")
+    parser.add_argument("--date", help="指定日期 YYYY-MM-DD")
+    args = parser.parse_args()
+    result = collect(date=args.date)
+    print(f"{result['date']}: {len(result.get('locations', []))} 个院区, {len(result.get('reviews', []))} 条评论")
+
 if __name__ == "__main__":
     main()
