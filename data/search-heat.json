@@ -12,7 +12,7 @@
   "fetched_at": "2026-12-08T11:59:24.127111+00:00",
   "date": "2026-12-07",
   "is_demo": false,
-  "status": "partial",
+  "status": "stale",
   "source": "Google Trends · SerpApi（全球，网页搜索，共同锚点校准）",
   "items": [
     {
@@ -1086,5 +1086,8 @@
       "anchor_mean": 47.0667,
       "scale": 2.12464589
     }
-  ]
+  ],
+  "collection_status": "failed",
+  "last_attempt_at": "2026-12-11T01:53:37.915432+00:00",
+  "collection_error": "Google Trends 时间序列 HTTP 429（公开端点限流）"
 }
