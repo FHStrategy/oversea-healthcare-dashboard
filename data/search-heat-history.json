@@ -9,143 +9,8 @@
   "anchor_entity": "Bumrungrad International Hospital",
   "anchor_query": "Bumrungrad Hospital",
   "calibration": "各批次共同锚点在完整窗口内的均值=100；校准值可超过100",
-  "fetched_at": "2026-12-22T07:44:09.061712+00:00",
+  "fetched_at": "2026-12-23T07:32:48.122589+00:00",
   "days": [
-    {
-      "date": "2026-11-22",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 28.0,
-          "value": 338.7
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 11.0,
-          "value": 133.1
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 50.0,
-          "value": 152.4
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 82.0,
-          "value": 522.3
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 27.0,
-          "value": 276.5
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 55.0,
-          "value": 280.6
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        }
-      ]
-    },
     {
       "date": "2026-11-23",
       "items": [
@@ -171,13 +36,13 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 52.0,
-          "value": 629.0
+          "raw_value": 55.0,
+          "value": 785.7
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 15.0,
-          "value": 181.5
+          "raw_value": 17.0,
+          "value": 242.9
         },
         {
           "entity": "Subang Jaya Medical Centre",
@@ -196,8 +61,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 34.0,
-          "value": 144.9
+          "raw_value": 27.0,
+          "value": 188.8
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -206,8 +71,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 45.0,
+          "value": 162.7
         },
         {
           "entity": "Samitivej Hospitals",
@@ -216,8 +81,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 91.0,
-          "value": 579.6
+          "raw_value": 70.0,
+          "value": 670.9
         },
         {
           "entity": "MedPark Hospital",
@@ -246,13 +111,13 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 53.0,
-          "value": 542.7
+          "raw_value": 54.0,
+          "value": 686.4
         },
         {
           "entity": "KPJ Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 14.0,
+          "value": 178.0
         },
         {
           "entity": "Mahkota Medical Centre",
@@ -266,13 +131,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 28.0,
-          "value": 142.9
+          "raw_value": 26.0,
+          "value": 181.8
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 80.0,
-          "value": 408.2
+          "raw_value": 68.0,
+          "value": 475.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -306,13 +171,13 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 41.0,
-          "value": 496.0
+          "raw_value": 53.0,
+          "value": 757.1
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 14.0,
-          "value": 169.4
+          "raw_value": 17.0,
+          "value": 242.9
         },
         {
           "entity": "Subang Jaya Medical Centre",
@@ -341,8 +206,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 79.0,
-          "value": 240.9
+          "raw_value": 63.0,
+          "value": 227.7
         },
         {
           "entity": "Samitivej Hospitals",
@@ -351,8 +216,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 68.0,
-          "value": 433.1
+          "raw_value": 64.0,
+          "value": 613.4
         },
         {
           "entity": "MedPark Hospital",
@@ -381,8 +246,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 59.0,
-          "value": 604.1
+          "raw_value": 55.0,
+          "value": 699.2
         },
         {
           "entity": "KPJ Healthcare",
@@ -401,13 +266,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 26.0,
-          "value": 132.7
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 81.0,
-          "value": 413.3
+          "raw_value": 75.0,
+          "value": 524.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -441,8 +306,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 51.0,
-          "value": 616.9
+          "raw_value": 53.0,
+          "value": 757.1
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -456,8 +321,8 @@
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 10.0,
-          "value": 121.0
+          "raw_value": 13.0,
+          "value": 185.7
         },
         {
           "entity": "Prince Court Medical Centre",
@@ -466,8 +331,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 32.0,
-          "value": 136.4
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -486,8 +351,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 100.0,
-          "value": 636.9
+          "raw_value": 80.0,
+          "value": 766.8
         },
         {
           "entity": "MedPark Hospital",
@@ -516,8 +381,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 64.0,
-          "value": 655.3
+          "raw_value": 63.0,
+          "value": 800.8
         },
         {
           "entity": "KPJ Healthcare",
@@ -536,13 +401,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 25.0,
-          "value": 127.6
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 64.0,
-          "value": 326.5
+          "raw_value": 77.0,
+          "value": 538.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -576,13 +441,13 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 47.0,
-          "value": 568.5
+          "raw_value": 45.0,
+          "value": 642.9
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 14.0,
-          "value": 169.4
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Subang Jaya Medical Centre",
@@ -616,13 +481,13 @@
         },
         {
           "entity": "Samitivej Hospitals",
-          "raw_value": 32.0,
-          "value": 136.4
+          "raw_value": 30.0,
+          "value": 209.8
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 75.0,
-          "value": 477.7
+          "raw_value": 61.0,
+          "value": 584.7
         },
         {
           "entity": "MedPark Hospital",
@@ -651,8 +516,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 46.0,
-          "value": 471.0
+          "raw_value": 48.0,
+          "value": 610.2
         },
         {
           "entity": "KPJ Healthcare",
@@ -676,8 +541,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 65.0,
-          "value": 331.6
+          "raw_value": 66.0,
+          "value": 461.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -691,8 +556,8 @@
       "items": [
         {
           "entity": "IHH Healthcare",
-          "raw_value": 46.0,
-          "value": 140.2
+          "raw_value": 50.0,
+          "value": 180.7
         },
         {
           "entity": "Mount Elizabeth Hospital",
@@ -711,8 +576,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 44.0,
-          "value": 532.3
+          "raw_value": 45.0,
+          "value": 642.9
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -736,8 +601,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 31.0,
-          "value": 132.1
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -746,8 +611,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 44.0,
-          "value": 134.1
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Samitivej Hospitals",
@@ -756,8 +621,143 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 69.0,
-          "value": 439.5
+          "raw_value": 53.0,
+          "value": 508.0
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 33.0,
+          "value": 419.5
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 67.0,
+          "value": 468.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 0.0,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 77.0,
+          "value": 278.3
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 38.0,
+          "value": 542.9
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 61.0,
+          "value": 584.7
         },
         {
           "entity": "MedPark Hospital",
@@ -787,7 +787,7 @@
         {
           "entity": "Sunway Medical Centre",
           "raw_value": 35.0,
-          "value": 358.4
+          "value": 444.9
         },
         {
           "entity": "KPJ Healthcare",
@@ -811,143 +811,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 75.0,
-          "value": 382.7
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        }
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 37.0,
-          "value": 447.6
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 75.0,
-          "value": 477.7
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 46.0,
-          "value": 471.0
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 49.0,
-          "value": 250.0
+          "raw_value": 58.0,
+          "value": 405.6
         },
         {
           "entity": "Aster DM Healthcare",
@@ -981,8 +846,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 32.0,
-          "value": 387.1
+          "raw_value": 37.0,
+          "value": 528.6
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1016,8 +881,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 60.0,
-          "value": 182.9
+          "raw_value": 52.0,
+          "value": 188.0
         },
         {
           "entity": "Samitivej Hospitals",
@@ -1026,8 +891,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 64.0,
-          "value": 407.6
+          "raw_value": 67.0,
+          "value": 642.2
         },
         {
           "entity": "MedPark Hospital",
@@ -1056,8 +921,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 29.0,
-          "value": 296.9
+          "raw_value": 32.0,
+          "value": 406.8
         },
         {
           "entity": "KPJ Healthcare",
@@ -1081,8 +946,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 39.0,
-          "value": 199.0
+          "raw_value": 43.0,
+          "value": 300.7
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1116,13 +981,13 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 56.0,
-          "value": 677.4
+          "raw_value": 61.0,
+          "value": 871.4
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 11.0,
-          "value": 133.1
+          "raw_value": 16.0,
+          "value": 228.6
         },
         {
           "entity": "Subang Jaya Medical Centre",
@@ -1141,8 +1006,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 39.0,
-          "value": 166.2
+          "raw_value": 29.0,
+          "value": 202.8
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -1151,8 +1016,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 63.0,
-          "value": 192.1
+          "raw_value": 52.0,
+          "value": 188.0
         },
         {
           "entity": "Samitivej Hospitals",
@@ -1161,8 +1026,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 76.0,
-          "value": 484.1
+          "raw_value": 70.0,
+          "value": 670.9
         },
         {
           "entity": "MedPark Hospital",
@@ -1192,7 +1057,7 @@
         {
           "entity": "Sunway Medical Centre",
           "raw_value": 50.0,
-          "value": 511.9
+          "value": 635.6
         },
         {
           "entity": "KPJ Healthcare",
@@ -1216,8 +1081,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 74.0,
-          "value": 377.6
+          "raw_value": 65.0,
+          "value": 454.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1252,7 +1117,7 @@
         {
           "entity": "Pantai Hospitals",
           "raw_value": 54.0,
-          "value": 653.2
+          "value": 771.4
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1266,8 +1131,8 @@
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 12.0,
-          "value": 145.2
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Prince Court Medical Centre",
@@ -1286,8 +1151,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 52.0,
-          "value": 158.5
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Samitivej Hospitals",
@@ -1296,8 +1161,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 69.0,
-          "value": 439.5
+          "raw_value": 58.0,
+          "value": 555.9
         },
         {
           "entity": "MedPark Hospital",
@@ -1326,8 +1191,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 73.0,
-          "value": 747.4
+          "raw_value": 60.0,
+          "value": 762.7
         },
         {
           "entity": "KPJ Healthcare",
@@ -1346,13 +1211,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 36.0,
-          "value": 183.7
+          "raw_value": 30.0,
+          "value": 209.8
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 90.0,
-          "value": 459.2
+          "raw_value": 86.0,
+          "value": 601.4
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1386,23 +1251,23 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 41.0,
-          "value": 496.0
+          "raw_value": 44.0,
+          "value": 628.6
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 14.0,
+          "value": 200.0
         },
         {
           "entity": "Subang Jaya Medical Centre",
-          "raw_value": 14.0,
-          "value": 169.4
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 12.0,
+          "value": 171.4
         },
         {
           "entity": "Prince Court Medical Centre",
@@ -1421,8 +1286,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 72.0,
-          "value": 219.5
+          "raw_value": 66.0,
+          "value": 238.6
         },
         {
           "entity": "Samitivej Hospitals",
@@ -1431,8 +1296,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 70.0,
-          "value": 445.9
+          "raw_value": 56.0,
+          "value": 536.7
         },
         {
           "entity": "MedPark Hospital",
@@ -1461,8 +1326,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 48.0,
-          "value": 491.5
+          "raw_value": 45.0,
+          "value": 572.0
         },
         {
           "entity": "KPJ Healthcare",
@@ -1486,8 +1351,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 72.0,
-          "value": 367.3
+          "raw_value": 68.0,
+          "value": 475.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1521,8 +1386,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 42.0,
-          "value": 508.1
+          "raw_value": 49.0,
+          "value": 700.0
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1546,8 +1411,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 71.0,
-          "value": 302.6
+          "raw_value": 60.0,
+          "value": 419.6
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -1561,13 +1426,13 @@
         },
         {
           "entity": "Samitivej Hospitals",
-          "raw_value": 46.0,
-          "value": 196.0
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 91.0,
-          "value": 579.6
+          "raw_value": 64.0,
+          "value": 613.4
         },
         {
           "entity": "MedPark Hospital",
@@ -1596,8 +1461,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 46.0,
-          "value": 471.0
+          "raw_value": 44.0,
+          "value": 559.3
         },
         {
           "entity": "KPJ Healthcare",
@@ -1616,13 +1481,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 23.0,
+          "value": 160.8
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 89.0,
-          "value": 454.1
+          "raw_value": 90.0,
+          "value": 629.4
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1657,7 +1522,7 @@
         {
           "entity": "Pantai Hospitals",
           "raw_value": 35.0,
-          "value": 423.4
+          "value": 500.0
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1681,8 +1546,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 35.0,
-          "value": 149.1
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -1691,8 +1556,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 52.0,
-          "value": 158.5
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Samitivej Hospitals",
@@ -1701,8 +1566,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 82.0,
-          "value": 522.3
+          "raw_value": 69.0,
+          "value": 661.3
         },
         {
           "entity": "MedPark Hospital",
@@ -1731,8 +1596,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 56.0,
-          "value": 573.4
+          "raw_value": 61.0,
+          "value": 775.4
         },
         {
           "entity": "KPJ Healthcare",
@@ -1756,8 +1621,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 54.0,
-          "value": 275.5
+          "raw_value": 41.0,
+          "value": 286.7
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1791,8 +1656,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 36.0,
-          "value": 435.5
+          "raw_value": 35.0,
+          "value": 500.0
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1806,8 +1671,8 @@
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
+          "raw_value": 17.0,
+          "value": 242.9
         },
         {
           "entity": "Prince Court Medical Centre",
@@ -1836,8 +1701,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 70.0,
-          "value": 445.9
+          "raw_value": 57.0,
+          "value": 546.3
         },
         {
           "entity": "MedPark Hospital",
@@ -1866,8 +1731,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 46.0,
-          "value": 471.0
+          "raw_value": 41.0,
+          "value": 521.2
         },
         {
           "entity": "KPJ Healthcare",
@@ -1891,8 +1756,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 67.0,
-          "value": 341.8
+          "raw_value": 55.0,
+          "value": 384.6
         },
         {
           "entity": "Aster DM Healthcare",
@@ -1926,8 +1791,8 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 38.0,
-          "value": 459.7
+          "raw_value": 41.0,
+          "value": 585.7
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
@@ -1971,8 +1836,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 52.0,
-          "value": 331.2
+          "raw_value": 46.0,
+          "value": 440.9
         },
         {
           "entity": "MedPark Hospital",
@@ -2001,8 +1866,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 37.0,
-          "value": 378.8
+          "raw_value": 29.0,
+          "value": 368.6
         },
         {
           "entity": "KPJ Healthcare",
@@ -2026,8 +1891,8 @@
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 40.0,
-          "value": 204.1
+          "raw_value": 51.0,
+          "value": 356.6
         },
         {
           "entity": "Aster DM Healthcare",
@@ -2061,13 +1926,13 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 66.0,
-          "value": 798.4
+          "raw_value": 64.0,
+          "value": 914.3
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 12.0,
-          "value": 145.2
+          "raw_value": 18.0,
+          "value": 257.1
         },
         {
           "entity": "Subang Jaya Medical Centre",
@@ -2086,8 +1951,8 @@
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 60.0,
-          "value": 255.7
+          "raw_value": 40.0,
+          "value": 279.7
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -2096,8 +1961,8 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 45.0,
-          "value": 137.2
+          "raw_value": 67.0,
+          "value": 242.2
         },
         {
           "entity": "Samitivej Hospitals",
@@ -2106,8 +1971,8 @@
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 78.0,
-          "value": 496.8
+          "raw_value": 69.0,
+          "value": 661.3
         },
         {
           "entity": "MedPark Hospital",
@@ -2136,8 +2001,8 @@
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 47.0,
-          "value": 481.2
+          "raw_value": 45.0,
+          "value": 572.0
         },
         {
           "entity": "KPJ Healthcare",
@@ -2156,13 +2021,13 @@
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 27.0,
-          "value": 137.8
+          "raw_value": 31.0,
+          "value": 216.8
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 68.0,
-          "value": 346.9
+          "raw_value": 67.0,
+          "value": 468.5
         },
         {
           "entity": "Aster DM Healthcare",
@@ -2176,18 +2041,18 @@
       "items": [
         {
           "entity": "IHH Healthcare",
-          "raw_value": 65.0,
-          "value": 198.2
+          "raw_value": 86.0,
+          "value": 310.8
         },
         {
           "entity": "Mount Elizabeth Hospital",
-          "raw_value": 21.0,
-          "value": 64.0
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Parkway East Hospital",
-          "raw_value": 7.0,
-          "value": 21.3
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Parkway Pantai",
@@ -2196,33 +2061,33 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 74.0,
-          "value": 895.2
+          "raw_value": 94.0,
+          "value": 1342.9
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 6.0,
-          "value": 72.6
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Prince Court Medical Centre",
-          "raw_value": 15.0,
-          "value": 63.9
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Fortis Healthcare",
           "raw_value": 100.0,
-          "value": 426.1
+          "value": 699.3
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -2231,23 +2096,23 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 37.0,
-          "value": 112.8
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Samitivej Hospitals",
-          "raw_value": 15.0,
-          "value": 63.9
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 74.0,
-          "value": 471.3
+          "raw_value": 76.0,
+          "value": 728.4
         },
         {
           "entity": "MedPark Hospital",
-          "raw_value": 7.0,
-          "value": 44.6
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "BDMS (Bangkok Dusit Medical Services)",
@@ -2256,53 +2121,53 @@
         },
         {
           "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Phyathai Hospital Group",
-          "raw_value": 1.0,
-          "value": 10.2
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 51.0,
-          "value": 522.2
+          "raw_value": 62.0,
+          "value": 788.1
         },
         {
           "entity": "KPJ Healthcare",
-          "raw_value": 5.0,
-          "value": 51.2
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Mahkota Medical Centre",
-          "raw_value": 8.0,
-          "value": 40.8
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Raffles Medical Group",
-          "raw_value": 7.0,
-          "value": 35.7
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 18.0,
-          "value": 91.8
+          "raw_value": 0.0,
+          "value": 0.0
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 67.0,
-          "value": 341.8
+          "raw_value": 51.0,
+          "value": 356.6
         },
         {
           "entity": "Aster DM Healthcare",
-          "raw_value": 29.0,
-          "value": 70.3
+          "raw_value": 0.0,
+          "value": 0.0
         }
       ]
     },
@@ -2311,18 +2176,18 @@
       "items": [
         {
           "entity": "IHH Healthcare",
-          "raw_value": 25.0,
-          "value": 76.2
+          "raw_value": 28.0,
+          "value": 101.2
         },
         {
           "entity": "Mount Elizabeth Hospital",
-          "raw_value": 25.0,
-          "value": 76.2
+          "raw_value": 26.0,
+          "value": 94.0
         },
         {
           "entity": "Parkway East Hospital",
           "raw_value": 9.0,
-          "value": 27.4
+          "value": 32.5
         },
         {
           "entity": "Parkway Pantai",
@@ -2331,33 +2196,33 @@
         },
         {
           "entity": "Pantai Hospitals",
-          "raw_value": 49.0,
-          "value": 592.7
+          "raw_value": 52.0,
+          "value": 742.9
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
           "raw_value": 8.0,
-          "value": 96.8
+          "value": 114.3
         },
         {
           "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
+          "raw_value": 6.0,
+          "value": 85.7
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 6.0,
-          "value": 72.6
+          "raw_value": 7.0,
+          "value": 100.0
         },
         {
           "entity": "Prince Court Medical Centre",
-          "raw_value": 9.0,
-          "value": 38.4
+          "raw_value": 7.0,
+          "value": 49.0
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 48.0,
-          "value": 204.5
+          "raw_value": 37.0,
+          "value": 258.7
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -2366,23 +2231,23 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 31.0,
-          "value": 94.5
+          "raw_value": 35.0,
+          "value": 126.5
         },
         {
           "entity": "Samitivej Hospitals",
-          "raw_value": 14.0,
-          "value": 59.7
+          "raw_value": 11.0,
+          "value": 76.9
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 65.0,
-          "value": 414.0
+          "raw_value": 54.0,
+          "value": 517.6
         },
         {
           "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
+          "raw_value": 5.0,
+          "value": 47.9
         },
         {
           "entity": "BDMS (Bangkok Dusit Medical Services)",
@@ -2392,52 +2257,52 @@
         {
           "entity": "Thonburi Hospital",
           "raw_value": 1.0,
-          "value": 6.4
+          "value": 9.6
         },
         {
           "entity": "Praram 9 Hospital",
           "raw_value": 1.0,
-          "value": 10.2
+          "value": 12.7
         },
         {
           "entity": "Phyathai Hospital Group",
           "raw_value": 3.0,
-          "value": 30.7
+          "value": 38.1
         },
         {
           "entity": "Sunway Medical Centre",
-          "raw_value": 50.0,
-          "value": 511.9
+          "raw_value": 51.0,
+          "value": 648.3
         },
         {
           "entity": "KPJ Healthcare",
           "raw_value": 6.0,
-          "value": 61.4
+          "value": 76.3
         },
         {
           "entity": "Mahkota Medical Centre",
-          "raw_value": 7.0,
-          "value": 35.7
+          "raw_value": 6.0,
+          "value": 42.0
         },
         {
           "entity": "Raffles Medical Group",
           "raw_value": 4.0,
-          "value": 20.4
+          "value": 28.0
         },
         {
           "entity": "Singapore General Hospital",
-          "raw_value": 16.0,
-          "value": 81.6
+          "raw_value": 15.0,
+          "value": 104.9
         },
         {
           "entity": "Apollo Hospitals",
-          "raw_value": 70.0,
-          "value": 357.1
+          "raw_value": 64.0,
+          "value": 447.6
         },
         {
           "entity": "Aster DM Healthcare",
-          "raw_value": 35.0,
-          "value": 84.9
+          "raw_value": 43.0,
+          "value": 104.5
         }
       ]
     },
@@ -2446,1503 +2311,18 @@
       "items": [
         {
           "entity": "IHH Healthcare",
-          "raw_value": 29.0,
-          "value": 88.4
+          "raw_value": 31.0,
+          "value": 112.0
         },
         {
           "entity": "Mount Elizabeth Hospital",
           "raw_value": 22.0,
-          "value": 67.1
+          "value": 79.5
         },
         {
           "entity": "Parkway East Hospital",
           "raw_value": 6.0,
-          "value": 18.3
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 44.0,
-          "value": 532.3
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 7.0,
-          "value": 84.7
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 35.0,
-          "value": 149.1
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 30.0,
-          "value": 91.5
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 14.0,
-          "value": 59.7
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 63.0,
-          "value": 401.3
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 5.0,
-          "value": 31.8
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 48.0,
-          "value": 491.5
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 9.0,
-          "value": 92.2
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 8.0,
-          "value": 40.8
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 4.0,
-          "value": 20.4
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 16.0,
-          "value": 81.6
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 75.0,
-          "value": 382.7
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 25.0,
-          "value": 60.6
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 25.0,
-          "value": 76.2
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 21.0,
-          "value": 64.0
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 6.0,
-          "value": 18.3
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 42.0,
-          "value": 508.1
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 4.0,
-          "value": 48.4
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 9.0,
-          "value": 38.4
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 38.0,
-          "value": 161.9
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 32.0,
-          "value": 97.6
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 13.0,
-          "value": 55.4
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 63.0,
-          "value": 401.3
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 4.0,
-          "value": 25.5
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 3.0,
-          "value": 19.1
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 38.0,
-          "value": 389.1
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 18.0,
-          "value": 184.3
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 8.0,
-          "value": 40.8
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 6.0,
-          "value": 30.6
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 15.0,
-          "value": 76.5
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 68.0,
-          "value": 346.9
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 26.0,
-          "value": 63.1
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 18.0,
-          "value": 54.9
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 17.0,
-          "value": 51.8
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 5.0,
-          "value": 15.2
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 34.0,
-          "value": 411.3
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 6.0,
-          "value": 72.6
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 4.0,
-          "value": 48.4
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 6.0,
-          "value": 72.6
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 7.0,
-          "value": 29.8
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 8.0,
-          "value": 34.1
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 35.0,
-          "value": 106.7
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 69.0,
-          "value": 439.5
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 5.0,
-          "value": 31.8
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 35.0,
-          "value": 358.4
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 6.0,
-          "value": 61.4
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 6.0,
-          "value": 30.6
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 12.0,
-          "value": 61.2
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 58.0,
-          "value": 295.9
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 16.0,
-          "value": 38.8
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 15.0,
-          "value": 45.7
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 14.0,
-          "value": 42.7
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 6.0,
-          "value": 18.3
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 30.0,
-          "value": 362.9
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 6.0,
-          "value": 72.6
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 2.0,
-          "value": 24.2
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 4.0,
-          "value": 48.4
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 6.0,
-          "value": 25.6
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 12.0,
-          "value": 51.1
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 29.0,
-          "value": 88.4
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 12.0,
-          "value": 51.1
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 64.0,
-          "value": 407.6
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 31.0,
-          "value": 317.4
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 4.0,
-          "value": 41.0
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 7.0,
-          "value": 35.7
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 11.0,
-          "value": 56.1
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 48.0,
-          "value": 244.9
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 21.0,
-          "value": 50.9
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 29.0,
-          "value": 88.4
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 22.0,
-          "value": 67.1
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 10.0,
-          "value": 30.5
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 45.0,
-          "value": 544.4
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 9.0,
-          "value": 108.9
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 9.0,
-          "value": 108.9
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 12.0,
-          "value": 51.1
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 38.0,
-          "value": 161.9
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 36.0,
-          "value": 109.8
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 13.0,
-          "value": 55.4
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 74.0,
-          "value": 471.3
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 1.0,
-          "value": 6.4
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 52.0,
-          "value": 532.4
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 6.0,
-          "value": 61.4
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 10.0,
-          "value": 51.0
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 4.0,
-          "value": 20.4
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 19.0,
-          "value": 96.9
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 79.0,
-          "value": 403.1
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 26.0,
-          "value": 63.1
-        }
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 26.0,
-          "value": 79.3
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 21.0,
-          "value": 64.0
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 11.0,
-          "value": 33.5
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 45.0,
-          "value": 544.4
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 10.0,
-          "value": 42.6
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 35.0,
-          "value": 149.1
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 37.0,
-          "value": 112.8
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 14.0,
-          "value": 59.7
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 73.0,
-          "value": 465.0
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 7.0,
-          "value": 44.6
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 51.0,
-          "value": 522.2
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 5.0,
-          "value": 51.2
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 7.0,
-          "value": 35.7
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 5.0,
-          "value": 25.5
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 14.0,
-          "value": 71.4
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 78.0,
-          "value": 398.0
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 35.0,
-          "value": 84.9
-        }
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 25.0,
-          "value": 76.2
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 21.0,
-          "value": 64.0
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 10.0,
-          "value": 30.5
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 44.0,
-          "value": 532.3
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 14.0,
-          "value": 59.7
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 36.0,
-          "value": 153.4
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 32.0,
-          "value": 97.6
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 66.0,
-          "value": 420.4
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 51.0,
-          "value": 522.2
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 11.0,
-          "value": 112.6
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 8.0,
-          "value": 40.8
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 5.0,
-          "value": 25.5
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 16.0,
-          "value": 81.6
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 73.0,
-          "value": 372.4
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 28.0,
-          "value": 67.9
-        }
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 23.0,
-          "value": 70.1
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 74.0,
-          "value": 225.6
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 7.0,
-          "value": 21.3
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 49.0,
-          "value": 592.7
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 8.0,
-          "value": 96.8
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 13.0,
-          "value": 55.4
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 36.0,
-          "value": 153.4
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 40.0,
-          "value": 122.0
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 67.0,
-          "value": 426.8
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 56.0,
-          "value": 573.4
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 8.0,
-          "value": 81.9
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 11.0,
-          "value": 56.1
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 5.0,
-          "value": 25.5
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 18.0,
-          "value": 91.8
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 75.0,
-          "value": 382.7
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 24.0,
-          "value": 58.2
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 26.0,
-          "value": 79.3
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 33.0,
-          "value": 100.6
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 8.0,
-          "value": 24.4
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 42.0,
-          "value": 508.1
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 7.0,
-          "value": 84.7
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 7.0,
-          "value": 84.7
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 30.0,
-          "value": 127.8
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 34.0,
-          "value": 103.7
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 70.0,
-          "value": 445.9
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 9.0,
-          "value": 57.3
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 50.0,
-          "value": 511.9
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 3.0,
-          "value": 30.7
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 6.0,
-          "value": 30.6
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 4.0,
-          "value": 20.4
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 16.0,
-          "value": 81.6
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 67.0,
-          "value": 341.8
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 27.0,
-          "value": 65.5
-        }
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 14.0,
-          "value": 42.7
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 16.0,
-          "value": 48.8
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 4.0,
-          "value": 12.2
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 33.0,
-          "value": 399.2
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 6.0,
-          "value": 72.6
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 3.0,
-          "value": 36.3
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 8.0,
-          "value": 34.1
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 11.0,
-          "value": 46.9
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 31.0,
-          "value": 94.5
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 9.0,
-          "value": 38.4
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 60.0,
-          "value": 382.2
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 3.0,
-          "value": 19.1
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 32.0,
-          "value": 327.6
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 6.0,
-          "value": 30.6
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 12.0,
-          "value": 61.2
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 60.0,
-          "value": 306.1
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 16.0,
-          "value": 38.8
-        }
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 14.0,
-          "value": 42.7
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 14.0,
-          "value": 42.7
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 7.0,
-          "value": 21.3
-        },
-        {
-          "entity": "Parkway Pantai",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Pantai Hospitals",
-          "raw_value": 30.0,
-          "value": 362.9
-        },
-        {
-          "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 5.0,
-          "value": 60.5
-        },
-        {
-          "entity": "Subang Jaya Medical Centre",
-          "raw_value": 3.0,
-          "value": 36.3
-        },
-        {
-          "entity": "Island Hospital",
-          "raw_value": 4.0,
-          "value": 48.4
-        },
-        {
-          "entity": "Prince Court Medical Centre",
-          "raw_value": 8.0,
-          "value": 34.1
-        },
-        {
-          "entity": "Fortis Healthcare",
-          "raw_value": 10.0,
-          "value": 42.6
-        },
-        {
-          "entity": "Acibadem Healthcare Group",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Bumrungrad International Hospital",
-          "raw_value": 28.0,
-          "value": 85.4
-        },
-        {
-          "entity": "Samitivej Hospitals",
-          "raw_value": 14.0,
-          "value": 59.7
-        },
-        {
-          "entity": "Bangkok Hospital Group",
-          "raw_value": 68.0,
-          "value": 433.1
-        },
-        {
-          "entity": "MedPark Hospital",
-          "raw_value": 4.0,
-          "value": 25.5
-        },
-        {
-          "entity": "BDMS (Bangkok Dusit Medical Services)",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Thonburi Hospital",
-          "raw_value": 2.0,
-          "value": 12.7
-        },
-        {
-          "entity": "Praram 9 Hospital",
-          "raw_value": 0.0,
-          "value": 0.0
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 32.0,
-          "value": 327.6
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 5.0,
-          "value": 25.5
-        },
-        {
-          "entity": "Raffles Medical Group",
-          "raw_value": 2.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Singapore General Hospital",
-          "raw_value": 11.0,
-          "value": 56.1
-        },
-        {
-          "entity": "Apollo Hospitals",
-          "raw_value": 48.0,
-          "value": 244.9
-        },
-        {
-          "entity": "Aster DM Healthcare",
-          "raw_value": 13.0,
-          "value": 31.5
-        }
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "items": [
-        {
-          "entity": "IHH Healthcare",
-          "raw_value": 64.0,
-          "value": 195.1
-        },
-        {
-          "entity": "Mount Elizabeth Hospital",
-          "raw_value": 26.0,
-          "value": 79.3
-        },
-        {
-          "entity": "Parkway East Hospital",
-          "raw_value": 9.0,
-          "value": 27.4
+          "value": 21.7
         },
         {
           "entity": "Parkway Pantai",
@@ -3952,32 +2332,32 @@
         {
           "entity": "Pantai Hospitals",
           "raw_value": 47.0,
-          "value": 568.5
+          "value": 671.4
         },
         {
           "entity": "Gleneagles Kuala Lumpur",
-          "raw_value": 9.0,
-          "value": 108.9
+          "raw_value": 8.0,
+          "value": 114.3
         },
         {
           "entity": "Subang Jaya Medical Centre",
-          "raw_value": 6.0,
-          "value": 72.6
+          "raw_value": 5.0,
+          "value": 71.4
         },
         {
           "entity": "Island Hospital",
-          "raw_value": 5.0,
-          "value": 60.5
+          "raw_value": 7.0,
+          "value": 100.0
         },
         {
           "entity": "Prince Court Medical Centre",
-          "raw_value": 11.0,
-          "value": 46.9
+          "raw_value": 9.0,
+          "value": 62.9
         },
         {
           "entity": "Fortis Healthcare",
-          "raw_value": 34.0,
-          "value": 144.9
+          "raw_value": 27.0,
+          "value": 188.8
         },
         {
           "entity": "Acibadem Healthcare Group",
@@ -3986,23 +2366,23 @@
         },
         {
           "entity": "Bumrungrad International Hospital",
-          "raw_value": 35.0,
-          "value": 106.7
+          "raw_value": 31.0,
+          "value": 112.0
         },
         {
           "entity": "Samitivej Hospitals",
-          "raw_value": 12.0,
-          "value": 51.1
+          "raw_value": 11.0,
+          "value": 76.9
         },
         {
           "entity": "Bangkok Hospital Group",
-          "raw_value": 68.0,
-          "value": 433.1
+          "raw_value": 53.0,
+          "value": 508.0
         },
         {
           "entity": "MedPark Hospital",
-          "raw_value": 6.0,
-          "value": 38.2
+          "raw_value": 4.0,
+          "value": 38.3
         },
         {
           "entity": "BDMS (Bangkok Dusit Medical Services)",
@@ -4012,52 +2392,1672 @@
         {
           "entity": "Thonburi Hospital",
           "raw_value": 2.0,
-          "value": 12.7
+          "value": 19.2
         },
         {
           "entity": "Praram 9 Hospital",
-          "raw_value": 1.0,
-          "value": 10.2
-        },
-        {
-          "entity": "Phyathai Hospital Group",
-          "raw_value": 2.0,
-          "value": 20.5
-        },
-        {
-          "entity": "Sunway Medical Centre",
-          "raw_value": 51.0,
-          "value": 522.2
-        },
-        {
-          "entity": "KPJ Healthcare",
-          "raw_value": 6.0,
-          "value": 61.4
-        },
-        {
-          "entity": "Mahkota Medical Centre",
-          "raw_value": 11.0,
-          "value": 56.1
-        },
-        {
-          "entity": "Raffles Medical Group",
           "raw_value": 0.0,
           "value": 0.0
         },
         {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 49.0,
+          "value": 622.9
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 9.0,
+          "value": 114.4
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
           "entity": "Singapore General Hospital",
-          "raw_value": 16.0,
-          "value": 81.6
+          "raw_value": 14.0,
+          "value": 97.9
         },
         {
           "entity": "Apollo Hospitals",
           "raw_value": 69.0,
-          "value": 352.0
+          "value": 482.5
         },
         {
           "entity": "Aster DM Healthcare",
+          "raw_value": 31.0,
+          "value": 75.4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 26.0,
+          "value": 94.0
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 22.0,
+          "value": 79.5
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 6.0,
+          "value": 21.7
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 43.0,
+          "value": 614.3
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 4.0,
+          "value": 57.1
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 30.0,
+          "value": 209.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 34.0,
+          "value": 122.9
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 49.0,
+          "value": 469.6
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 5.0,
+          "value": 47.9
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 38.0,
+          "value": 483.1
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 18.0,
+          "value": 228.8
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 13.0,
+          "value": 90.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 62.0,
+          "value": 433.6
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 31.0,
+          "value": 75.4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 17.0,
+          "value": 61.4
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 17.0,
+          "value": 61.4
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 5.0,
+          "value": 18.1
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 37.0,
+          "value": 528.6
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 7.0,
+          "value": 49.0
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 34.0,
+          "value": 122.9
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 58.0,
+          "value": 555.9
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 4.0,
+          "value": 38.3
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 1.0,
+          "value": 9.6
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 35.0,
+          "value": 444.9
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 6.0,
+          "value": 76.3
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 5.0,
+          "value": 35.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 3.0,
+          "value": 21.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 11.0,
+          "value": 76.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 54.0,
+          "value": 377.6
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 18.0,
+          "value": 43.8
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 17.0,
+          "value": 61.4
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 15.0,
+          "value": 54.2
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 6.0,
+          "value": 21.7
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 32.0,
+          "value": 457.1
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 3.0,
+          "value": 42.9
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 29.0,
+          "value": 104.8
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 53.0,
+          "value": 508.0
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 6.0,
+          "value": 57.5
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 1.0,
+          "value": 9.6
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 31.0,
+          "value": 394.1
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 4.0,
+          "value": 50.8
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 2.0,
+          "value": 14.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 44.0,
+          "value": 307.7
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 26.0,
+          "value": 63.2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 29.0,
+          "value": 104.8
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 24.0,
+          "value": 86.7
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 10.0,
+          "value": 36.1
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 47.0,
+          "value": 671.4
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 10.0,
+          "value": 142.9
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 10.0,
+          "value": 142.9
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 30.0,
+          "value": 209.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 39.0,
+          "value": 141.0
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 63.0,
+          "value": 603.8
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 6.0,
+          "value": 57.5
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 1.0,
+          "value": 9.6
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 54.0,
+          "value": 686.4
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 6.0,
+          "value": 76.3
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 18.0,
+          "value": 125.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 72.0,
+          "value": 503.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 33.0,
+          "value": 80.2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 26.0,
+          "value": 94.0
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 23.0,
+          "value": 83.1
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 11.0,
+          "value": 39.8
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 3.0,
+          "value": 10.8
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 48.0,
+          "value": 685.7
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 9.0,
+          "value": 128.6
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Fortis Healthcare",
           "raw_value": 27.0,
-          "value": 65.5
+          "value": 188.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 37.0,
+          "value": 133.7
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 11.0,
+          "value": 76.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 62.0,
+          "value": 594.2
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 6.0,
+          "value": 57.5
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 52.0,
+          "value": 661.0
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 6.0,
+          "value": 76.3
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 7.0,
+          "value": 49.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 5.0,
+          "value": 35.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 14.0,
+          "value": 97.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 74.0,
+          "value": 517.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 41.0,
+          "value": 99.7
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 26.0,
+          "value": 94.0
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 23.0,
+          "value": 83.1
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 12.0,
+          "value": 43.4
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 47.0,
+          "value": 671.4
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 11.0,
+          "value": 76.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 28.0,
+          "value": 195.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 33.0,
+          "value": 119.3
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 54.0,
+          "value": 517.6
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 5.0,
+          "value": 47.9
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 52.0,
+          "value": 661.0
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 10.0,
+          "value": 127.1
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 7.0,
+          "value": 49.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 16.0,
+          "value": 111.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 68.0,
+          "value": 475.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 35.0,
+          "value": 85.1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 27.0,
+          "value": 97.6
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 80.0,
+          "value": 289.2
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 10.0,
+          "value": 36.1
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 52.0,
+          "value": 742.9
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 9.0,
+          "value": 128.6
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 11.0,
+          "value": 76.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 28.0,
+          "value": 195.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 43.0,
+          "value": 155.4
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 56.0,
+          "value": 536.7
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 5.0,
+          "value": 47.9
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 1.0,
+          "value": 9.6
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 55.0,
+          "value": 699.2
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 8.0,
+          "value": 101.7
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 17.0,
+          "value": 118.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 70.0,
+          "value": 489.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 30.0,
+          "value": 72.9
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 28.0,
+          "value": 101.2
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 34.0,
+          "value": 122.9
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 10.0,
+          "value": 36.1
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 45.0,
+          "value": 642.9
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 7.0,
+          "value": 100.0
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 24.0,
+          "value": 167.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 35.0,
+          "value": 126.5
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 59.0,
+          "value": 565.5
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 7.0,
+          "value": 67.1
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 50.0,
+          "value": 635.6
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 3.0,
+          "value": 38.1
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 15.0,
+          "value": 104.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 61.0,
+          "value": 426.6
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 35.0,
+          "value": 85.1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 14.0,
+          "value": 50.6
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 18.0,
+          "value": 65.1
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 7.0,
+          "value": 25.3
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 36.0,
+          "value": 514.3
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 2.0,
+          "value": 28.6
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 32.0,
+          "value": 115.7
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 49.0,
+          "value": 469.6
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 5.0,
+          "value": 47.9
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 32.0,
+          "value": 406.8
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 2.0,
+          "value": 14.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 57.0,
+          "value": 398.6
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 19.0,
+          "value": 46.2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 15.0,
+          "value": 54.2
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 14.0,
+          "value": 50.6
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 8.0,
+          "value": 28.9
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 31.0,
+          "value": 442.9
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 6.0,
+          "value": 85.7
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 4.0,
+          "value": 57.1
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 7.0,
+          "value": 49.0
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 31.0,
+          "value": 112.0
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 12.0,
+          "value": 83.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 56.0,
+          "value": 536.7
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 3.0,
+          "value": 28.8
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 33.0,
+          "value": 419.5
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 5.0,
+          "value": 35.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 2.0,
+          "value": 14.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 43.0,
+          "value": 300.7
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 15.0,
+          "value": 36.5
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 63.0,
+          "value": 227.7
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 29.0,
+          "value": 104.8
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 8.0,
+          "value": 28.9
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 51.0,
+          "value": 728.6
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 9.0,
+          "value": 128.6
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 7.0,
+          "value": 100.0
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 27.0,
+          "value": 188.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 39.0,
+          "value": 141.0
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 11.0,
+          "value": 76.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 60.0,
+          "value": 575.1
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 6.0,
+          "value": 57.5
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 2.0,
+          "value": 25.4
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 54.0,
+          "value": 686.4
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 6.0,
+          "value": 76.3
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 10.0,
+          "value": 69.9
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 4.0,
+          "value": 28.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 15.0,
+          "value": 104.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 65.0,
+          "value": 454.5
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 31.0,
+          "value": 75.4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        {
+          "entity": "IHH Healthcare",
+          "raw_value": 47.0,
+          "value": 169.9
+        },
+        {
+          "entity": "Mount Elizabeth Hospital",
+          "raw_value": 21.0,
+          "value": 75.9
+        },
+        {
+          "entity": "Parkway East Hospital",
+          "raw_value": 5.0,
+          "value": 18.1
+        },
+        {
+          "entity": "Parkway Pantai",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Pantai Hospitals",
+          "raw_value": 51.0,
+          "value": 728.6
+        },
+        {
+          "entity": "Gleneagles Kuala Lumpur",
+          "raw_value": 9.0,
+          "value": 128.6
+        },
+        {
+          "entity": "Subang Jaya Medical Centre",
+          "raw_value": 5.0,
+          "value": 71.4
+        },
+        {
+          "entity": "Island Hospital",
+          "raw_value": 8.0,
+          "value": 114.3
+        },
+        {
+          "entity": "Prince Court Medical Centre",
+          "raw_value": 8.0,
+          "value": 55.9
+        },
+        {
+          "entity": "Fortis Healthcare",
+          "raw_value": 24.0,
+          "value": 167.8
+        },
+        {
+          "entity": "Acibadem Healthcare Group",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Bumrungrad International Hospital",
+          "raw_value": 33.0,
+          "value": 119.3
+        },
+        {
+          "entity": "Samitivej Hospitals",
+          "raw_value": 9.0,
+          "value": 62.9
+        },
+        {
+          "entity": "Bangkok Hospital Group",
+          "raw_value": 58.0,
+          "value": 555.9
+        },
+        {
+          "entity": "MedPark Hospital",
+          "raw_value": 5.0,
+          "value": 47.9
+        },
+        {
+          "entity": "BDMS (Bangkok Dusit Medical Services)",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Thonburi Hospital",
+          "raw_value": 2.0,
+          "value": 19.2
+        },
+        {
+          "entity": "Praram 9 Hospital",
+          "raw_value": 0.0,
+          "value": 0.0
+        },
+        {
+          "entity": "Phyathai Hospital Group",
+          "raw_value": 1.0,
+          "value": 12.7
+        },
+        {
+          "entity": "Sunway Medical Centre",
+          "raw_value": 49.0,
+          "value": 622.9
+        },
+        {
+          "entity": "KPJ Healthcare",
+          "raw_value": 5.0,
+          "value": 63.6
+        },
+        {
+          "entity": "Mahkota Medical Centre",
+          "raw_value": 6.0,
+          "value": 42.0
+        },
+        {
+          "entity": "Raffles Medical Group",
+          "raw_value": 3.0,
+          "value": 21.0
+        },
+        {
+          "entity": "Singapore General Hospital",
+          "raw_value": 17.0,
+          "value": 118.9
+        },
+        {
+          "entity": "Apollo Hospitals",
+          "raw_value": 64.0,
+          "value": 447.6
+        },
+        {
+          "entity": "Aster DM Healthcare",
+          "raw_value": 32.0,
+          "value": 77.8
         }
       ]
     }
