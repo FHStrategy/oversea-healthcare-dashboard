@@ -57,7 +57,7 @@ def search_news(
     query: str,
     limit: int = 10,
     tbs: str = "qdr:d,sbd:1",
-    max_retries: int = 5,
+    max_retries: int = 2,
     timeout: int = 90,
 ) -> List[Dict[str, Any]]:
     """
@@ -97,6 +97,10 @@ def search_news(
             time.sleep(wait)
             continue
 
+        # 402 = 额度耗尽，403 = 禁止访问 —— 重试无意义，直接失败
+        if r.status_code in (402, 403):
+            raise FirecrawlError(f"HTTP {r.status_code}: {r.text[:200]}（额度耗尽或权限不足，不重试）")
+
         if r.status_code != 200:
             last_err = f"HTTP {r.status_code}: {r.text[:200]}"
             # 4xx 基本是请求本身有问题，重试没意义
@@ -127,7 +131,7 @@ def search_news(
     query: str,
     limit: int = 10,
     tbs: str = "qdr:d,sbd:1",
-    max_retries: int = 5,
+    max_retries: int = 2,
     timeout: int = 90,
 ) -> List[Dict[str, Any]]:
     """
@@ -165,6 +169,10 @@ def search_news(
             print(f"  ⏳ {query[:40]} 被限流，退避 {wait}s", flush=True)
             time.sleep(wait)
             continue
+
+        # 402 = 额度耗尽，403 = 禁止访问 —— 重试无意义，直接失败
+        if r.status_code in (402, 403):
+            raise FirecrawlError(f"HTTP {r.status_code}: {r.text[:200]}（额度耗尽或权限不足，不重试）")
 
         if r.status_code != 200:
             last_err = f"HTTP {r.status_code}: {r.text[:200]}"
