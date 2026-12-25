@@ -1,23 +1,18 @@
 {
   "meta": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "publicStatus": "公开资料整理",
     "demoStatus": "演示数据 · 非真实经营指标",
     "demoPeriod": "2026-11-09 至 2026-12-06",
     "demoCurrency": "美元",
     "note": "平台新闻、产品进展与功能状态来自公开报道或官网，保留原始链接。海外投放与使用数据没有采用公开经营口径，当前数值仅用于展示未来的监测界面。",
     "method": "“未披露”仅表示本次检索到的公开资料未说明，不等于平台不支持该功能。规划、试点与已上线状态分开标注。",
-    "lastAttemptAt": "2026-12-24T07:36:58.803516+00:00",
+    "lastAttemptAt": "2026-12-25T01:42:29.811924+00:00",
     "publicProvider": "Google News RSS · 无需密钥",
-    "collectionStatus": "partial",
-    "collectionErrors": [
-      {
-        "platform": "pingan-globalcare",
-        "error": "RSS HTTP 429"
-      }
-    ],
+    "collectionStatus": "ok",
+    "collectionErrors": [],
     "publicNote": "公开动态由 RSS 与人工核验资料合并；自动条目请打开来源复核。核心功能与上线状态不凭标题自动变更。",
-    "fetchedAt": "2026-12-24T07:36:58.803516+00:00"
+    "fetchedAt": "2026-12-25T01:42:29.811924+00:00"
   },
   "platforms": [
     {
@@ -298,7 +293,7 @@
       "stage": "深圳地区试点",
       "stageTone": "pilot",
       "channel": "H5／小程序扫码接入，无需下载 App",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "以低门槛扫码入口、多语言实时互译和线上线下衔接为特色；公开资料明确深圳试点、19 种语言及 198 个国家和地区手机号登录支持。",
       "highlights": [
         "深圳试点",
@@ -323,6 +318,16 @@
           "summary": "公开展会报道将其定位为面向在华外籍人士的医疗服务，提供线上音视频问诊、专车接送和线下全程陪诊，并明确深圳地区试点口径。",
           "source": "经济观察网",
           "url": "https://www.eeo.com.cn/2026/0907/1026877.shtml"
+        },
+        {
+          "date": "2026-12-24",
+          "displayDate": "2026-12-24",
+          "type": "平台新闻",
+          "title": "科技赋能跨境医疗服务：金融壹账通携手平安健康险，联合AXA安盛签署战略合作协议 - 新浪网",
+          "summary": "科技赋能跨境医疗服务：金融壹账通携手平安健康险，联合AXA安盛签署战略合作协议 新浪网",
+          "source": "新浪网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ibmpDMjVDV3ZXbldiQnZyXzZsVGJQcGhUS3VaU25NY3dQRlR3TmZ5Umc1bzNpdVpfTWNVRlR6aWh6a2hUazlTNmtZcGxUc0loblRETDdZcEQ5XzdFOXBlQjBOeTczWFNLZTFBNS0xNWJ2WkpaVWRpTTBnLW93ZUk?oc=5",
+          "collection": "public_rss"
         },
         {
           "date": "2026-12-23",
@@ -392,16 +397,6 @@
           "summary": "128万外国人来中国看病，互联网大厂争相杀入600亿跨境医疗赛道 新浪财经",
           "source": "新浪财经",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HMWFnNmRGbnpXZ2o2YzlUbmtYRV9PSzVTXzhpczNYQkUxY3U5emdzRjA4ZS1YaUtFanEyaTZ5Tlk2NnlBXzg1bzRma25keXowZFFNb09qMG1YRkVOdVhqcHBoNkI0SlVMeEhvaHpR?oc=5",
-          "collection": "public_rss"
-        },
-        {
-          "date": "2026-11-24",
-          "displayDate": "2026-11-24",
-          "type": "平台新闻",
-          "title": "一只候鸟，一位远方的客人，和一份承诺约定 中国平安的APEC时间：30秒、15分钟，与20年 - 经济观察网",
-          "summary": "一只候鸟，一位远方的客人，和一份承诺约定 中国平安的APEC时间：30秒、15分钟，与20年 经济观察网",
-          "source": "经济观察网",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02TEh3a1B5N3hKeDUwN3ljNjZab01VXzgzcmRJTW9CaDk1c2RjTGpEaHNWYVJKZ3FKcUZjSkJsVFVTQ2hWQl8yWEpZQ2ZMdUJXempCVFJ3?oc=5",
           "collection": "public_rss"
         }
       ],
