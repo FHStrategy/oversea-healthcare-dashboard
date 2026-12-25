@@ -61,7 +61,12 @@ def collect(S: Dict[str, Any], F: Dict[str, Any], *,
     raw = [x for x in raw if domain_of(x.get("url", ""))]
     stats["raw"] = len(raw)
     if not raw:
-        raise RuntimeError("一条都没抓到 —— 不正常")
+        log("⚠️ 抓取结果为空（可能 Firecrawl 额度耗尽或限流），保留上一期数据")
+        stats["deduped"] = 0
+        stats["filter_rule_dropped"] = 0
+        stats["filter_model_dropped"] = 0
+        stats["enrich_failed"] = 0
+        return [], [], stats
 
     # ---- 2. 规范化 ----
     now = datetime.now(UTC)
